@@ -1,0 +1,41 @@
+# Shared Agent Harness
+
+One execution framework for all LLM agents. Package `harness/`. The harness never decides what is allowed — it asks the PermissionService and receives `allowed_actions` from the Trial Orchestrator.
+
+## Components
+| Component | Responsibility |
+|---|---|
+| RoleInstructions | Versioned prompt templates per policy (system prompt + role card) |
+| ContextBuilder | Builds the **principal-scoped** prompt: record cursor events, own memory, retrieved evidence snippets (already authorized), turn instruction, allowed actions |
+| ScopedMemoryManager | Per-principal stores (workspace, notes, statements). Writes inherit labels; no cross-principal reads |
+| ToolRegistry | Tools with declared scopes; each tool call re-checks authorization server-side |
+| ModelAdapter | `StructuredGenerator` over providers (providers/MODEL_PROVIDERS.md) |
+| StructuredOutput | JSON-schema-constrained generation + Pydantic validation + bounded repair loop |
+| Guardrails | Input wrapping of untrusted text, output scanning for ID formats not in the authorized set, banned-content checks; hidden-truth canary scan |
+| RetrievalIntegration | Calls `case_intelligence.retrieve(principal, query, intent)` — never a vector DB directly |
+| ExecutionLimits | Token/call/time budgets per turn; retrieval round cap (default 3) |
+| ErrorHandling | Typed errors (ProviderTimeout, SchemaFailure, RejectedAction); orchestrator decides retry/pass/escalate |
+| Logging & Evaluation | `model_calls` rows, trace spans, prompt hashes, record/replay cassettes |
+
+## Turn execution (pseudocode)
+```python
+def run_turn(turn: TurnSpec) -> ProposedAction:
+    principal = turn.principal
+    ctx = context_builder.build(principal, turn)        # PermissionService inside
+    for attempt in range(limits.max_attempts):
+        raw = generator.generate(ctx.messages, schema=schema_for(turn.allowed_actions))
+        action = parse_and_repair(raw, schema)           # Pydantic; limited repairs
+        guard.check_output(principal, action)            # unknown IDs, canaries
+        return ProposedAction(turn_id=turn.id, principal=principal, action=action)
+    return ProposedAction.pass_(turn)                    # safe fallback
+```
+The proposal then goes to the ValidationOrchestrator; rejections return as structured errors with bounded retries (max 2), then `pass`.
+
+## Tool scoping
+Each tool declares: `required_permissions`, `reads` (evidence classes), `writes` (always "propose", never direct), `budget`. Examples: `search_evidence` (Prosecutor/Defense/Detective), `get_court_rules` (Judge), `get_claim_history`, `compare_statements`, `build_alternative_timeline` (Defense, derived output stored with label of inputs).
+
+## Record/replay
+Every model call is cassette-recorded (request hash → response). Replay mode returns recorded responses so a trial can be re-executed deterministically for debugging and fair benchmarking.
+
+## What the harness must not do
+Hold unrestricted graph state; cache across principals; log raw private prompts to shared sinks; import `truth/`; choose providers by itself outside the router.

@@ -1,0 +1,35 @@
+# Retrieval Pipeline
+
+## API
+```python
+class RetrievalRequest(BaseModel):
+    principal_id: str; trial_id: str | None; case_id: str
+    query: str; intent: Literal["general","support","contradict","contextualize","timeline","statement_compare"] = "general"
+    claim: ClaimQuery | None = None
+    time_window: TimeWindow | None = None; media_filter: list[str] | None = None
+    budget: RetrievalBudget = RetrievalBudget(max_rounds=3, top_k=8)
+def retrieve(req) -> RetrievalResponse
+```
+
+## Steps
+1. **Scope**: `PermissionService.allowed_evidence_ids(principal, trial, purpose)` → scope keys; if empty → empty response (no hint).
+2. **Query planning (bounded)**: one planner call at most: rewrite into ≤4 queries (vague "Is the witness lying?" → statements by witness, timeline records, location evidence, corroboration). Deterministic fallback = original query.
+3. **Dense search** (BGE-M3) and **sparse/BM25** per query within scope; filter `evidence_id ∈ allowed` injected server-side.
+4. **Fusion**: Reciprocal Rank Fusion, `score = Σ 1/(k + rank_i)` with k=60 (default `UNVERIFIED`, tune on golden case); dedupe by chunk_id.
+5. **Rerank**: cross-encoder (BGE Reranker v2-M3) on top 50 → top_k. Skippable by config for small corpora.
+6. **Post-check**: re-authorize each chunk via PermissionService; drop silently.
+7. **Context assembly**: expand with neighbor chunks and document header (contextual retrieval: prepend `[doc title | source type | page/time | owner label-safe]`), merge adjacent passages, de-duplicate, token budget.
+8. **Citations**: build `Citation(evidence_id, locator, quote≤200 chars)`; verify quote ∈ source text; derived items marked with extractor confidence.
+
+## Specialized retrieval
+- **Claim-oriented**: `ClaimQuery{claim_id, text, type, entities, time_ref, intent}`. Intent `support` retrieves passages entailing/aligned with claim; `contradict` retrieves passages with the same entity/time/place and conflicting attribute (query expansion with negation/alternatives, and structured filters on entity & time); `contextualize` retrieves neighbors and corroborating background. Results typed `RetrievedPassage` + relation hint (retrieval hint, not a judgment).
+- **Temporal**: filter/boost on `event_time` ranges, with separate fields for original/displayed times; supports "before/after/between"; uses time-confidence and clock-offset hypotheses (EVIDENCE_PROVENANCE).
+- **Cross-modal**: text query matched against observation chunks (transcript segments, captions, frame OCR); results return media locators, not just text.
+- **Contradiction-focused**: runs `contradict` intent against a claim set (Defense); output feeds `compare_statements`.
+- **Graph (POST_MVP)**: NetworkX built from entities/claims visible to the principal.
+
+## Budgets
+Per turn: 1 planning call + ≤3 retrieval rounds + ≤1 rerank pass per round. Exceeding → stop with partial results.
+
+## Performance notes (`UNVERIFIED`; measure)
+BGE-M3 and the reranker are heavy for limited GPUs; allow CPU/quantized options and caching of *document* embeddings (index-time) — never cache query results across principals.

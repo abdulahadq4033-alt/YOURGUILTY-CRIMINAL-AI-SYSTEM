@@ -1,0 +1,51 @@
+# Architectural Decisions
+
+Statuses per README. Rationale is short on purpose; open an ADR PR before changing an `APPROVED` row.
+
+| ID | Decision | Status | Notes |
+|---|---|---|---|
+| ADR-001 | Modular monolith, Python 3.12+, FastAPI | APPROVED | Microservices only if a measured need appears |
+| ADR-002 | Trial Orchestrator is deterministic code, not an LLM agent | APPROVED | LangGraph used inside it for agent workflows |
+| ADR-003 | LangGraph for workflows + checkpoints | APPROVED | Version pinning in TASK-FND-001 |
+| ADR-004 | Agents never mutate state; ValidationOrchestrator + Authorized Executor do | APPROVED | |
+| ADR-005 | Permission resolution is server-side, before content enters context; metadata filters are not the boundary | APPROVED | |
+| ADR-006 | Hidden Truth isolated (separate schema/role, no import path from agents) | APPROVED | |
+| ADR-007 | PostgreSQL as main DB; Redis+ARQ/Celery only when long jobs prove necessary | PROPOSED | MVP may run ingestion in an in-process worker |
+| ADR-008 | Qdrant as vector DB (hybrid dense+sparse) | PROPOSED | Chroma acceptable as temporary dev backend |
+| ADR-009 | Embeddings BGE-M3; reranker BGE Reranker v2-M3 | PROPOSED | Compatibility/hardware to be verified (TASK-AUD-002) |
+| ADR-010 | Visibility (grants) and admissibility are separate dimensions | APPROVED | Replaces the 6-state `visibility` enum in the original spec |
+| ADR-011 | Jury advisory vs binding is a configuration (`jury_mode`) | APPROVED | Default `advisory` PROPOSED |
+| ADR-012 | Courtroom renderer: Godot 4 vs React+PixiJS vs React Canvas/CSS | UNDER EVALUATION | Recommendation in frontend/COURTROOM_PRESENTATION.md; decision pending approval |
+| ADR-013 | Dialogic for Godot | UNDER EVALUATION | Only relevant if Godot chosen |
+| ADR-014 | Observability: one tracer first (Langfuse **or** Phoenix) + Pytest + Promptfoo | PROPOSED | See TOOLING_CONFIGURATION.md |
+| ADR-015 | Providers: Groq, xAI, local llama.cpp behind one interface; no dynamic fallback in benchmarks | PROPOSED | |
+| ADR-016 | Truth Engine output is validated deterministically; LLM evaluator is advisory | APPROVED | |
+| ADR-017 | Graph retrieval (NetworkX) | DEFERRED | POST_MVP |
+| ADR-018 | Legal knowledge RAG (India law corpora) | DEFERRED | POST_MVP; see DATASETS doc |
+| ADR-019 | Suspect is a separate agent type sharing the Witness knowledge mechanism | PROPOSED | |
+| ADR-020 | PyMuPDF (AGPL-3.0) usage | UNDER EVALUATION | License implications; alternatives Docling/pypdfium2 `UNVERIFIED` |
+
+## Unresolved decisions
+1. Renderer (ADR-012) and Dialogic (ADR-013).
+2. Jury binding vs advisory default; tie-break rule.
+3. Spectator omniscience: public-only stream vs optional "director view" showing private channels (post-trial reveal is safest).
+4. Redis/ARQ vs in-process worker (ADR-007).
+5. Which tracer: Langfuse vs Phoenix.
+6. Case modalities for MVP: text/PDF/images only, or include audio/video generation (synthetic audio/video cannot be produced by the Truth Engine without a media generator; user-supplied media breaks ground truth).
+7. Cases in India-law context (IPC/BNS naming) vs generic fictional law.
+8. Minimum hardware tier for local models (dev machine has limited VRAM — verify in TASK-AUD-002).
+
+## Contradictions between the original specification and these docs (resolved here)
+| Original spec | Resolution |
+|---|---|
+| "Trial Orchestrator **Agent**" | Deterministic controller, not an LLM agent (ADR-002) |
+| Judge has "trial-phase management requests" and orchestrator controls phases | Judge may *request* phase changes via an action; orchestrator rules decide |
+| Chunk metadata carries `owner`, `visibility`, `allowed_agents` | Metadata is a non-authoritative hint; authoritative ACL resolved from grants at query time (ADR-005, ADR-010) |
+| `visibility` enum conflating exposure and admission | Split into grants + admission status |
+| Court Reporter/Claim Extractor "deterministic" (earlier draft) | Claim extraction is LLM-assisted; only checks on structured fields are deterministic |
+| Spec lists Langfuse and Phoenix, Ragas and DeepEval, Promptfoo | Minimal set first (ADR-014) |
+| Spec lists Qdrant "BM25 / Qdrant full-text" | Use Qdrant sparse vectors for lexical retrieval or a separate BM25 index; decided in TASK-RAG-004 |
+| Spec: pre-built legal embeddings could be reused | Open India Law embeddings use Voyage voyage-4 vectors (1024-d); they are **not** compatible with BGE-M3 (see DATASETS doc) |
+
+## Open issues log (AGY appends here)
+_Empty._

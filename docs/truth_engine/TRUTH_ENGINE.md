@@ -1,0 +1,35 @@
+# Truth Engine
+
+Generates and holds the hidden fictional ground truth; publishes only what each principal is entitled to. Package `truth/`. Offline/pre-trial component. Ordinary agents never receive unrestricted access (INV-03).
+
+## Isolation
+Postgres schema `truth` + role `truth_rw`; `TRUTH_DATABASE_URL` only available to the Truth Engine process/CLI and the evaluation module; import-linter forbids `truth` imports from `agents/harness/governance/case_intelligence/orchestration`. No embeddings or retrieval over the truth store.
+
+## Truth model (typed, not prose)
+```python
+class TrueEvent(BaseModel):
+    event_id: str; t_start: datetime; t_end: datetime | None; place_id: str
+    actors: list[str]; action: str; objects: list[str]; visible_to_witnesses: list[str] = []
+class BeliefRecord(BaseModel):                     # per witness/suspect
+    belief_id: str; holder: str; about_event_ids: list[str]; content: str
+    source: Literal["saw","heard","inferred","told_by"]; confidence: Literal["certain","fairly","unsure"]
+    relation_to_truth: Literal["accurate","mistaken","fabricated","partial"]; motive: str | None
+class EvidenceOrigin(BaseModel):
+    evidence_id: str; origin_event_ids: list[str]; what_it_truly_shows: str
+    authenticity: Literal["authentic","altered","misattributed"]; reliability: float; notes: str
+class PlantedContradiction(BaseModel):
+    pc_id: str; a_ref: Ref; b_ref: Ref; explanation: str; resolvable_by: list[Ref]
+```
+Hidden-only: `relation_to_truth`, `motive`, `reliability`, `authenticity`, culprit identity, `PlantedContradiction`.
+
+## Pipeline (see CASE_GENERATION.md)
+1. Seed + case parameters → 2. Truth skeleton (entities, places, events) → 3. Deterministic validation → 4. Character profiles → 5. Knowledge/belief generation through perception filters → 6. Evidence generation (rendered from facts) → 7. Contradiction planting → 8. Consistency validation (deterministic + LLM advisory + round-trip) → 9. Solvability check → 10. Publication (bundle, grants, knowledge sheets) → 11. Seal truth.
+
+## Validation principle
+Deterministic validators are authoritative for: timeline order, spatial/travel feasibility, alibi overlaps, ID integrity, reference integrity, perception feasibility (a witness can only believe about events they could perceive or were told), evidence-origin linkage. The LLM evaluator may flag semantic problems; it cannot approve a case that fails deterministic checks and cannot override them.
+
+## Publication of authorized information
+`publish(bundle)` writes: public case brief; `evidence` rows + grants per `initial_distribution`; witness/suspect Knowledge Sheets (belief content without truth relation); lawyer initial workspace seeds; character public profiles. Publication log recorded in `truth.publication_log` with hashes.
+
+## Runtime interaction
+During a trial, the Truth Engine is **not** consulted by agents. Allowed runtime uses: (a) Boundary Checker compares claims against the *published* Knowledge Sheet, not the truth; (b) post-trial evaluation reads truth to score outcomes.

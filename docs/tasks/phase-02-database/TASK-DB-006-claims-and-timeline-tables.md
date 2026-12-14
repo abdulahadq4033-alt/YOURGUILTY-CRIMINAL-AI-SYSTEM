@@ -1,6 +1,6 @@
 # TASK-DB-006: Claims and timeline tables
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: MEDIUM
 Phase: 2
 Scope: MVP
@@ -28,8 +28,8 @@ backend/yourguilty/store/models/claims.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Claims require label and source reference
-- [ ] Link relation enum enforced
+- [x] Claims require label and source reference
+- [x] Link relation enum enforced
 
 ## Testing Requirements
 Model tests. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -41,4 +41,10 @@ Update DATA_MODEL.md, governance/AGENT_PERMISSIONS.md where behavior differs fro
 Authoritative ACL lives in grants; never rely on metadata filters alone. Hidden truth in a separate schema/role.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented `claims`, `claim_evidence`, and `events_timeline` with mandatory visibility labels, a required source trial event on claims, a required structured `source_ref` on timeline rows, enum-checked link relations (`supports`/`contradicts`/`context`), and the indexes from `DATA_MODEL.md`.
+
+Files changed: `backend/yourguilty/domain/enums.py` (ClaimStatus, ClaimRelation, ClaimAssessment), `backend/yourguilty/store/models/claims.py`, `backend/yourguilty/store/models/__init__.py`, `backend/alembic/versions/0006_claims_and_timeline.py`, `backend/tests/test_db_claims.py`.
+
+Verification: `test_db_claims.py` 4 passed (label/source-event enforcement, relation enum, uniqueness/cascade, timeline provenance); migration applied to the live Postgres database; full backend suite 79 passed, 4 skipped; ruff clean.
+
+Deviations: none from `DATA_MODEL.md`; the migration is a new additive revision (`0006_claims_and_timeline`) on top of `0005_trial_tables`. Open issues: none.

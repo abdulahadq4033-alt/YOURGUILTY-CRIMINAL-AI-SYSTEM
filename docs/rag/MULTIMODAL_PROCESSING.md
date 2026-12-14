@@ -2,8 +2,10 @@
 
 Do not assume one model handles all modalities. Each stage is an interface with swappable engines. MVP: PDF, text, images. POST_MVP: audio, video.
 
+Every upload passes the ING-002 gate before extraction: allow-listed extension plus magic number, UTF-8 text, size cap, PDF header/EOF/encryption/active-content checks, and a page cap. Rejected files are quarantined and never create evidence versions, documents, or chunks. Until ING-004 wires the real PDF parser, the page count is a conservative byte-level estimate (pages hidden in object streams can under-count), so extraction must re-check the cap.
+
 ## PDFs
-Text layer first (PyMuPDF if ADR-020 permits, else Docling/alt). Pages with little or no text → OCR (Tesseract MVP; PaddleOCR evaluated). Per-page records: text, OCR flag, confidence, page image reference. Tables via Docling `UNDER EVALUATION`. Locator = page (+bbox optional).
+Text layer first. ADR-020 is still `UNDER EVALUATION`, so ING-004 defines the `DocumentParser` interface and ships a dependency-free baseline (`case_intelligence/ingest/pdf.py`): it follows the catalog page tree (including page objects in compressed object streams), decodes uncompressed/Flate/ASCII filters and PNG predictors, interprets `Tj`/`TJ`/`'`/`"`/`Td`/`Tm`/`T*`, and returns one record per page with its 1-based page locator. Pages with little or no extractable text (< `OCR_MIN_TEXT_CHARS`) are flagged `needs_ocr` for ING-005 (Tesseract MVP; PaddleOCR evaluated); ING-004 only flags, it does not OCR. Parsing re-checks the real page count against `MAX_PDF_PAGES` and enforces the upload/parser limits. Baseline limits: Type0/CID fonts and `/ToUnicode` CMaps are not decoded, text inside Form XObjects is not traversed, and the deadline is cooperative. Replacing the baseline with PyMuPDF/Docling/pypdfium2 is blocked on ADR-020; their licenses and behavior remain `UNVERIFIED`. Per-page records: text, OCR flag, confidence, page image reference. Tables via Docling `UNDER EVALUATION`. Locator = page (+bbox optional).
 
 ## Images
 OCR (text), caption/scene description via a vision model (capability-checked provider or local VLM), EXIF extraction (timestamps, device) kept as separate metadata, original reference. Output observations are **derived** with extractor confidence.

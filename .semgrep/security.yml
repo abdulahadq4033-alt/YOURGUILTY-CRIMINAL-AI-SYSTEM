@@ -1,0 +1,52 @@
+rules:
+  - id: yourguilty-no-eval-or-exec
+    languages: [python]
+    severity: ERROR
+    message: Avoid dynamic code execution (eval/exec) in backend code.
+    patterns:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: exec(...)
+
+  - id: yourguilty-no-hardcoded-provider-keys
+    languages: [python]
+    severity: ERROR
+    message: Provider API keys must be loaded from environment settings, never hardcoded (INV-09).
+    pattern-regex: "(?:gsk_|xai-|hf_)[A-Za-z0-9_\\-]{16,}"
+    paths:
+      exclude:
+        - "backend/tests/**"
+
+  - id: yourguilty-no-truth-import-in-agent-runtime
+    languages: [python]
+    severity: ERROR
+    message: Agent runtime, harness, governance, RAG, and orchestration must never import yourguilty.truth (INV-03).
+    pattern-either:
+      - pattern: import yourguilty.truth
+      - pattern: from yourguilty.truth import ...
+      - pattern: from yourguilty import truth
+    paths:
+      include:
+        - "backend/yourguilty/agents/**"
+        - "backend/yourguilty/harness/**"
+        - "backend/yourguilty/governance/**"
+        - "backend/yourguilty/case_intelligence/**"
+        - "backend/yourguilty/orchestration/**"
+        - "backend/yourguilty/providers/**"
+        - "backend/yourguilty/permissions/**"
+        - "backend/yourguilty/store/**"
+        - "backend/yourguilty/core/**"
+        - "backend/yourguilty/domain/**"
+
+  - id: yourguilty-no-truth-db-url-in-app-settings
+    languages: [python]
+    severity: ERROR
+    message: TRUTH_DATABASE_URL must never be wired into general app/agent runtime modules (INV-03).
+    pattern-regex: "TRUTH_DATABASE_URL"
+    paths:
+      include:
+        - "backend/yourguilty/agents/**"
+        - "backend/yourguilty/harness/**"
+        - "backend/yourguilty/governance/**"
+        - "backend/yourguilty/orchestration/**"
+        - "backend/yourguilty/api/**"

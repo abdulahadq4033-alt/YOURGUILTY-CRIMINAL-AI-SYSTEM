@@ -1,6 +1,6 @@
 # TASK-AUD-006: Dry-run AGY workflow on the documentation
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 0
 Scope: MVP
@@ -28,8 +28,8 @@ docs/audit/AGY_DRYRUN.md
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] AGY lists the security invariants correctly
-- [ ] AGY states it will implement one task at a time
+- [x] AGY lists the security invariants correctly
+- [x] AGY states it will implement one task at a time
 
 ## Testing Requirements
 Owner review of the summary. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -41,4 +41,18 @@ Update OPEN_SOURCE_REPOSITORIES.md, DATASETS_AND_KNOWLEDGE_SOURCES.md, integrati
 Do not install large dependencies, download datasets or modify the EMR repository.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented: Executed the documentation-first AGY workflow dry-run without writing application code or installing dependencies; created `docs/audit/AGY_DRYRUN.md` summarizing all 13 security invariants (`INV-01`..`INV-13`), module boundary rules, verified vs. unverified/unresolved audit findings, one-task-at-a-time workflow discipline, and a dry-run walkthrough for `TASK-FND-001`.
+Files changed:
+- Added `docs/audit/AGY_DRYRUN.md`
+- Updated `docs/tasks/phase-00-repository-audit/TASK-AUD-006-dry-run-agy-workflow-on-the-documentation.md` (`Status: COMPLETED`, Completion Report)
+- Updated `docs/tasks/MASTER_TASK_TRACKER.md` (`TASK-AUD-006` status row → `COMPLETED`, Phase 00 Completed count → `2`)
+Tests run:
+- Manual review & `git status --short` / `git diff docs/tasks/` → verified only `docs/audit/AGY_DRYRUN.md`, `TASK-AUD-006`, and `docs/tasks/MASTER_TASK_TRACKER.md` changed (plus untouched pre-existing `tools/pixel-studio` diff); no application files created or dependencies installed.
+Acceptance criteria:
+- [x] AGY lists the security invariants correctly (`INV-01`..`INV-13` and `AGENTS.md` invariants listed in `docs/audit/AGY_DRYRUN.md` §2).
+- [x] AGY states it will implement one task at a time (documented in `docs/audit/AGY_DRYRUN.md` §3 and enforced before `TASK-FND-001`).
+Deviations from spec:
+- Prompt referenced `docs/architecture/MASTER_ARCHITECTURE.md`; actual canonical file is `docs/MASTER_ARCHITECTURE.md` (recorded in `docs/audit/AGY_DRYRUN.md` §1).
+- `docs/OPEN_SOURCE_REPOSITORIES.md`, `docs/DATASETS_AND_KNOWLEDGE_SOURCES.md`, and `docs/integration/EMR_COMPONENT_AUDIT.md` required no edits because no behavior differed from spec.
+Open issues / follow-ups:
+- Owner approved `TASK-AUD-006` completion and `TASK-FND-001` implementation start.

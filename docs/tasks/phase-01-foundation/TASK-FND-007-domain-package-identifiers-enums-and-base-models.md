@@ -1,6 +1,6 @@
 # TASK-FND-007: Domain package: identifiers, enums and base models
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 1
 Scope: MVP
@@ -28,8 +28,8 @@ backend/yourguilty/domain/*.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Models match schemas in docs (rag/EVIDENCE_PROVENANCE.md, governance docs)
-- [ ] domain imports nothing from other packages
+- [x] Models match schemas in docs (rag/EVIDENCE_PROVENANCE.md, governance docs)
+- [x] domain imports nothing from other packages
 
 ## Testing Requirements
 Unit tests for validation and serialization. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -41,4 +41,20 @@ Update TOOLING_CONFIGURATION.md, MASTER_ARCHITECTURE.md where behavior differs f
 Do not add business logic; keep domain package free of I/O.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented: Created pure, I/O-free domain types in `backend/yourguilty/domain/`: typed prefixed IDs and `make_id` (`ids.py`), core enums (`enums.py`), and immutable value models including `Locator`, `EvidenceRef`, `ClaimRef`, `TimeValue`, `ExtractedTime`, `TimeSet`, `ClockOffsetHypothesis`, `Provenance`, `AccessLabel` with `INV-05` `restrict()` intersection, and `PresentationHints` (`models.py`), plus unit and AST purity tests in `backend/tests/test_domain.py`.
+Files changed:
+- Added `backend/yourguilty/domain/ids.py`, `backend/yourguilty/domain/enums.py`, `backend/yourguilty/domain/models.py`, `backend/tests/test_domain.py`
+- Updated `backend/yourguilty/domain/__init__.py`
+- Updated `docs/tasks/phase-01-foundation/TASK-FND-007-domain-package-identifiers-enums-and-base-models.md` (`Status: COMPLETED`, Acceptance Criteria, Completion Report)
+- Updated `docs/tasks/MASTER_TASK_TRACKER.md` (`TASK-FND-007` → `COMPLETED`, Phase 01 Completed → `5`)
+Tests run:
+- `uv --directory backend run --no-sync ruff check .` → `All checks passed!` (exit 0)
+- `uv --directory backend run --no-sync lint-imports --no-cache` → `Analyzed 45 files, 50 dependencies. Contracts: 5 kept, 0 broken.` (exit 0)
+- `uv --directory backend run --no-sync pytest -v` → `49 passed in 17.45s` (7 domain tests + 2 logging tests + 7 API tests + 10 config tests + 6 boundary tests + 17 smoke tests)
+Acceptance criteria:
+- [x] Models match schemas in docs (`rag/EVIDENCE_PROVENANCE.md`, `governance/VALIDATION_PIPELINE.md`, `governance/AGENT_PERMISSIONS.md`, `frontend/EVENT_CONTRACTS.md`, `orchestration/TRIAL_ORCHESTRATOR.md`).
+- [x] `domain` imports nothing from other packages (verified by `import-linter` contracts `domain-purity` and `domain-no-io`, plus AST purity test in `test_domain.py`).
+Deviations from spec:
+- None.
+Open issues / follow-ups:
+- None. Proceeding to `TASK-FND-005`.

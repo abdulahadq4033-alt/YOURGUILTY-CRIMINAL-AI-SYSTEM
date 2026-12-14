@@ -21,12 +21,15 @@ flowchart LR
 ```
 1. **Validate**: extension+magic-number allow-list, size cap, page cap, parser timeouts; reject/quarantine corrupt files (status `failed` with reason).
 2. **Hash & store**: sha256; originals immutable under `data/originals/<case>/<sha256>`; `evidence_versions` row.
-3. **Extract** per modality (MULTIMODAL_PROCESSING.md).
+3. **Extract** per modality (MULTIMODAL_PROCESSING.md). PDF text-layer extraction preserves page numbers and flags thin/empty pages for OCR.
 4. **Normalize**: Unicode normalize, de-hyphenate, strip headers/footers heuristics, preserve page numbers.
 5. **Chunk**: structure-aware chunks (paragraph/section; statements split by speaker/question-answer turns); target size and overlap configurable (`UNVERIFIED` best values — tune in TASK-ING-005); each chunk keeps `locator` and neighbors for context assembly.
 6. **Metadata**: see schema; `label` initially = evidence label (owner scope).
 7. **Embed/index**: only after label assignment; index into the scope-appropriate collection.
 8. **Status**: `registered → extracted → chunked → indexed` (+`failed`). Idempotent; re-run creates new extractor versions with `supersedes_id`.
+
+## Jobs
+Each stage runs as one durable `ingestion_jobs` row per evidence version. The default enqueue key is derived from stage + version + handler name/version, so repeating a submission returns the same job; an explicit rerun creates a new execution. Retryable failures return to `queued` until `max_attempts`, non-retryable failures become `failed` with a stable error code, and handlers execute inside a savepoint so a failed stage leaves no partial documents/chunks. Timeouts are checked when the handler returns; a parser that can block must enforce `context.remaining_seconds` itself or run in a subprocess.
 
 ## Chunk metadata (Pydantic)
 ```python

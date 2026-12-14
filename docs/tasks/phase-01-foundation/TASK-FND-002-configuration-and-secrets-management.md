@@ -1,6 +1,6 @@
 # TASK-FND-002: Configuration and secrets management
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 1
 Scope: MVP
@@ -28,8 +28,8 @@ backend/yourguilty/core/config.py, .env.example
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] App fails fast on missing required settings
-- [ ] No secret appears in repo or logs
+- [x] App fails fast on missing required settings
+- [x] No secret appears in repo or logs
 
 ## Testing Requirements
 Unit tests for settings loading; secret-scanning check in CI. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -41,4 +41,22 @@ Update TOOLING_CONFIGURATION.md, MASTER_ARCHITECTURE.md where behavior differs f
 Do not add business logic; keep domain package free of I/O.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented: Added typed `AppSettings` (`Settings`) and isolated `TruthSettings` using `pydantic-settings` in `backend/yourguilty/core/config.py`, plus root `.env.example` with empty placeholders and unit tests in `backend/tests/test_config.py`.
+Files changed:
+- Added `backend/yourguilty/core/config.py`
+- Added `.env.example`
+- Added `backend/tests/test_config.py`
+- Updated `backend/pyproject.toml` and `backend/uv.lock` (`pydantic==2.14.4`, `pydantic-settings==2.16.4`)
+- Updated `docs/tasks/phase-01-foundation/TASK-FND-002-configuration-and-secrets-management.md` (`Status: COMPLETED`, Acceptance Criteria, Completion Report)
+- Updated `docs/tasks/MASTER_TASK_TRACKER.md` (`TASK-FND-002` → `COMPLETED`, Phase 01 Completed → `2`)
+Tests run:
+- `uv --directory backend run --no-sync ruff check .` → `All checks passed!` (exit 0)
+- `uv --directory backend run --no-sync lint-imports --no-cache` → `Analyzed 24 files, 6 dependencies. Contracts: 5 kept, 0 broken.` (exit 0)
+- `uv --directory backend run --no-sync pytest -v` → `33 passed in 92.23s` (10 config & `.env.example` tests + 6 import-linter boundary tests + 17 package smoke tests)
+Acceptance criteria:
+- [x] App fails fast on missing required settings (`ValidationError` on missing/blank `DATABASE_URL`, `QDRANT_URL`, or `TRUTH_DATABASE_URL`).
+- [x] No secret appears in repo or logs (`SecretStr` masking, `safe_summary()`, `.env.example` empty-value test, and `AppSettings` ignoring `TRUTH_DATABASE_URL`).
+Deviations from spec:
+- None.
+Open issues / follow-ups:
+- None. Proceed to `TASK-FND-003`.

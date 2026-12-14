@@ -27,3 +27,15 @@ This folder is both the **technical specification** and the **AGY implementation
 - Plan: [DEVELOPMENT_ROADMAP](DEVELOPMENT_ROADMAP.md), [tasks/](tasks/README.md)
 - Reference: [DATA_MODEL](DATA_MODEL.md), [TOOLING_CONFIGURATION](TOOLING_CONFIGURATION.md), [OPEN_SOURCE_REPOSITORIES](OPEN_SOURCE_REPOSITORIES.md), [DATASETS_AND_KNOWLEDGE_SOURCES](DATASETS_AND_KNOWLEDGE_SOURCES.md)
 - Subsystems: [agents/](agents/AGENT_ARCHITECTURE.md), [orchestration/](orchestration/TRIAL_ORCHESTRATOR.md), [governance/](governance/GOVERNANCE_ARCHITECTURE.md), [rag/](rag/RAG_ARCHITECTURE.md), [truth_engine/](truth_engine/TRUTH_ENGINE.md), [providers/](providers/MODEL_PROVIDERS.md), [frontend/](frontend/FRONTEND_ARCHITECTURE.md), [evaluation/](evaluation/TESTING_STRATEGY.md), [api/](api/API_CONTRACTS.md), [integration/](integration/EMR_PROJECT_REUSE_STRATEGY.md)
+
+## Local Infrastructure (`docker-compose.yml`)
+1. Copy `.env.example` to `.env` and fill in local values (`DATABASE_URL`, `QDRANT_URL`, `TRUTH_DATABASE_URL`, the `POSTGRES_*`/`*_DB_PASSWORD` bootstrap values, and active provider keys).
+2. Start PostgreSQL and Qdrant:
+   ```powershell
+   docker compose up -d
+   docker compose ps
+   ```
+3. `infra/postgres/init.sql` creates least-privilege roles (`app`, `truth_rw`, `readonly_eval`) and isolates schema `truth` from `app`. Role passwords are read from the container environment; no credentials are committed. Default local-dev compose URLs use host port `5434` (via `POSTGRES_PORT`) to avoid colliding with a host/EMR Postgres on `5432`:
+   - `DATABASE_URL=postgresql://app:${APP_DB_PASSWORD}@127.0.0.1:5434/yourguilty`
+   - `TRUTH_DATABASE_URL=postgresql://truth_rw:${TRUTH_DB_PASSWORD}@127.0.0.1:5434/yourguilty`
+   - `QDRANT_URL=http://127.0.0.1:6333`

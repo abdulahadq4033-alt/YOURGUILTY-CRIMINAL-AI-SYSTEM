@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  backend-checks:
+    name: Backend Lint, Boundaries & Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install backend dependencies
+        run: uv --directory backend sync --locked --dev
+
+      - name: Run Ruff lint
+        run: uv --directory backend run --no-sync ruff check .
+
+      - name: Enforce import-linter module boundaries
+        run: uv --directory backend run --no-sync lint-imports --no-cache
+
+      - name: Run Pytest suite
+        run: uv --directory backend run --no-sync pytest -v
+
+  semgrep-security:
+    name: Semgrep Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Run Semgrep with project-owned ruleset
+        run: uvx semgrep --config .semgrep/security.yml --error backend/yourguilty

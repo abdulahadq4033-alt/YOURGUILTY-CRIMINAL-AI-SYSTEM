@@ -1,0 +1,68 @@
+[importlinter]
+root_package = yourguilty
+include_external_packages = True
+
+[importlinter:contract:truth-isolation]
+name = Hidden Truth store may only be imported by truth, api.admin, and evaluation
+type = protected
+protected_modules =
+    yourguilty.truth
+allowed_importers =
+    yourguilty.truth
+    yourguilty.api.admin
+    yourguilty.evaluation
+
+[importlinter:contract:truth-models-isolation]
+name = Hidden Truth ORM models may only be imported by truth, api.admin, and evaluation
+type = protected
+protected_modules =
+    yourguilty.store.models.truth
+allowed_importers =
+    yourguilty.truth
+    yourguilty.api.admin
+    yourguilty.evaluation
+
+[importlinter:contract:domain-purity]
+name = Domain package must not import any sibling yourguilty packages
+type = forbidden
+source_modules =
+    yourguilty.domain
+forbidden_modules =
+    yourguilty.*
+
+[importlinter:contract:domain-no-io]
+name = Domain package must stay free of I/O, web, and database frameworks
+type = forbidden
+source_modules =
+    yourguilty.domain
+forbidden_modules =
+    alembic
+    fastapi
+    httpx
+    psycopg
+    qdrant_client
+    requests
+    sqlalchemy
+    sqlmodel
+    urllib3
+
+[importlinter:contract:store-lower-layer]
+name = Store layer must not import upper orchestration, agent, governance, or API layers
+type = forbidden
+source_modules =
+    yourguilty.store
+forbidden_modules =
+    yourguilty.agents
+    yourguilty.api
+    yourguilty.case_intelligence
+    yourguilty.governance
+    yourguilty.harness
+    yourguilty.orchestration
+
+[importlinter:contract:agents-no-direct-store]
+name = Agents must not bypass harness/permissions to import store directly
+type = forbidden
+source_modules =
+    yourguilty.agents
+forbidden_modules =
+    yourguilty.store

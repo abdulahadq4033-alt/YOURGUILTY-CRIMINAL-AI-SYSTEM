@@ -1,6 +1,6 @@
 # TASK-DB-001: SQLAlchemy base, sessions and Alembic migrations
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 2
 Scope: MVP
@@ -28,8 +28,8 @@ backend/yourguilty/store/db.py, alembic/
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Migration up/down works on empty DB
-- [ ] Two separate engines (app, truth) never share credentials
+- [x] Migration up/down works on empty DB
+- [x] Two separate engines (app, truth) never share credentials
 
 ## Testing Requirements
 Migration test in CI against Compose Postgres. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -41,4 +41,22 @@ Update DATA_MODEL.md, governance/AGENT_PERMISSIONS.md where behavior differs fro
 Authoritative ACL lives in grants; never rely on metadata filters alone. Hidden truth in a separate schema/role.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented: Created separate `AppBase` (`public`) and `TruthBase` (`truth`) declarative bases, `create_app_engine`, `create_truth_engine`, `create_session_factory`, and `session_scope` in `backend/yourguilty/store/db.py`; initialized Alembic (`backend/alembic.ini`, `backend/alembic/env.py`, `0001_baseline.py`); moved `CREATE EXTENSION IF NOT EXISTS pgcrypto;` into `infra/postgres/init.sql` so least-privilege `app` role runs Alembic cleanly; added `backend/tests/test_db_foundation.py`.
+Files changed:
+- Added `backend/yourguilty/store/db.py`, `backend/yourguilty/store/models/__init__.py`, `backend/alembic.ini`, `backend/alembic/env.py`, `backend/alembic/script.py.mako`, `backend/alembic/versions/0001_baseline.py`, `backend/tests/test_db_foundation.py`
+- Updated `backend/pyproject.toml` and `backend/uv.lock` (`sqlalchemy==2.1.10`, `psycopg==3.3.10`, `alembic==1.20.1`)
+- Updated `infra/postgres/init.sql` (added `CREATE EXTENSION IF NOT EXISTS pgcrypto;`)
+- Updated `docs/tasks/phase-02-database/TASK-DB-001-sqlalchemy-base-sessions-and-alembic-migrations.md` (`Status: COMPLETED`, Acceptance Criteria, Completion Report)
+- Updated `docs/tasks/MASTER_TASK_TRACKER.md` (`TASK-DB-001` → `COMPLETED`, Phase 02 Completed → `1`)
+Tests run:
+- `alembic upgrade head`, `alembic downgrade base`, `alembic upgrade head` against live Compose Postgres (`app` role on `127.0.0.1:5434`) → exit 0, `0001_baseline` applied, reverted, and re-applied cleanly.
+- `uv --directory backend run --no-sync ruff check .` → `All checks passed!`
+- `uv --directory backend run --no-sync lint-imports --no-cache` → `Contracts: 5 kept, 0 broken.`
+- `uv --directory backend run --no-sync pytest -v` → `56 passed in 22.65s`.
+Acceptance criteria:
+- [x] Migration up/down works on empty DB (verified live on Compose Postgres).
+- [x] Two separate engines (`app`, `truth`) never share credentials (`test_app_and_truth_engines_never_share_credentials`).
+Deviations from spec:
+- Installed `pgcrypto` in `infra/postgres/init.sql` (superuser init) because least-privilege `app` role intentionally lacks database-level `CREATE` extension privilege.
+Open issues / follow-ups:
+- None. Proceeding to `TASK-DB-002`.

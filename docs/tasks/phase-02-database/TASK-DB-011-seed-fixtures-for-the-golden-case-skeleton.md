@@ -1,6 +1,6 @@
 # TASK-DB-011: Seed fixtures for the golden-case skeleton
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: MEDIUM
 Phase: 2
 Scope: MVP
@@ -28,7 +28,7 @@ backend/tests/support/fixtures.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] One call yields a case with principals and grants
+- [x] One call yields a case with principals and grants
 
 ## Testing Requirements
 Used by later tests. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.

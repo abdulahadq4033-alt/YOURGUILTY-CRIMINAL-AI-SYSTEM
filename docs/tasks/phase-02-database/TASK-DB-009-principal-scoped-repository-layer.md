@@ -1,6 +1,6 @@
 # TASK-DB-009: Principal-scoped repository layer
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 2
 Scope: MVP
@@ -28,8 +28,8 @@ backend/yourguilty/store/repos/*.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] No repository method returns evidence without principal check
-- [ ] Lint rule or test enforces
+- [x] No repository method returns evidence without principal check
+- [x] Lint rule or test enforces
 
 ## Testing Requirements
 Tests with multiple principals. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -41,4 +41,17 @@ Update DATA_MODEL.md, governance/AGENT_PERMISSIONS.md where behavior differs fro
 Authoritative ACL lives in grants; never rely on metadata filters alone. Hidden truth in a separate schema/role.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented `PrincipalScopedRepository` in `backend/yourguilty/store/repositories/scoped.py`, read DTOs in `backend/yourguilty/store/repositories/views.py`, and exported both from `backend/yourguilty/store/repositories/__init__.py`.
+
+Behavior:
+- Every public read takes `principal` as its first argument: `get_evidence`, `list_evidence`, `get_chunk`, `list_chunks_for_evidence`, `get_event`, `list_events`.
+- Reads delegate to `PermissionService` before content is returned and re-check authorization on fetched rows, so metadata filters are never the only guard.
+- Denials and missing entities are uniform: single reads return `None`, collection reads return `[]`; no withheld counts, timing hints, or distinction between "missing" and "not allowed".
+- Chunk reads verify the parent evidence grant, the inherited chunk label, and the evidence chain; event reads verify channel + principal scope; private events never appear for unauthorized principals.
+- `list_events` orders by `seq`, supports `after_seq`/`limit`, and rejects negative values.
+
+Boundary enforcement: `backend/tests/test_repository_scoped.py` scans every package module and fails if protected ORM symbols (`EvidenceRow`, `EvidenceVersionRow`, `DocumentRow`, `ExtractedChunkRow`, `DerivedObservationRow`, `TrialEventRow`) or raw `text()` SQL against their tables appear outside `store/models/`, `store/repositories/`, `permissions/`, and `case_intelligence/ingest/`. A separate test proves the scanner flags synthetic leaks and allows the legitimate layers.
+
+Tests: 7 passed (`test_repository_scoped.py`: principal signature contract, multi-principal evidence/chunk/event reads, cross-case denial, uniform missing-vs-unauthorized behavior, boundary scan + scanner self-check). Full backend suite 101 passed, 4 skipped; ruff clean.
+
+Deviations: none. The repository lives under the existing `store/repositories/` package rather than the suggested `store/repos/`. Open issues: none.

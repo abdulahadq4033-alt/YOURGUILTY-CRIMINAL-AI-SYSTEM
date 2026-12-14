@@ -48,4 +48,4 @@ Statuses per README. Rationale is short on purpose; open an ADR PR before changi
 | Spec: pre-built legal embeddings could be reused | Open India Law embeddings use Voyage voyage-4 vectors (1024-d); they are **not** compatible with BGE-M3 (see DATASETS doc) |
 
 ## Open issues log (AGY appends here)
-_Empty._
+- **2026-12-14 — ADR-020 (PDF engine) remains `UNDER EVALUATION`.** ING-004 shipped the `DocumentParser` interface plus a dependency-free baseline in `backend/yourguilty/case_intelligence/ingest/pdf.py`. The baseline handles simple Latin-1/UTF-16 text, Flate/ASCII filters, PNG predictors, and object streams, but not Type0/CID `/ToUnicode` CMaps or Form XObjects. ING-005's OCR threshold may therefore misclassify CID-encoded text as needing OCR. A full engine (PyMuPDF, Docling, or pypdfium2) must be selected by ADR-020 and swapped behind the same interface; the alternatives' licenses and behavior remain `UNVERIFIED`.

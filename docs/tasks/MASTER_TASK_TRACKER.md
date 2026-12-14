@@ -6,10 +6,10 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 
 | Phase | Tasks | Completed | MVP tasks | Blocked |
 |---|---|---|---|---|
-| 00 repository-audit | 18 | 0 | 16 | 0 |
-| 01 foundation | 7 | 0 | 7 | 0 |
-| 02 database | 13 | 0 | 12 | 0 |
-| 03 evidence-ingestion | 15 | 0 | 11 | 0 |
+| 00 repository-audit | 18 | 2 | 16 | 0 |
+| 01 foundation | 7 | 6 | 7 | 0 |
+| 02 database | 13 | 12 | 12 | 0 |
+| 03 evidence-ingestion | 15 | 4 | 11 | 0 |
 | 04 rag | 24 | 0 | 21 | 0 |
 | 05 truth-engine | 17 | 0 | 15 | 0 |
 | 06 agent-harness | 14 | 0 | 13 | 0 |
@@ -28,12 +28,12 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 
 | ID | Title | Priority | Scope | Complexity | Dependencies | Status |
 |---|---|---|---|---|---|---|
-| [TASK-AUD-001](phase-00-repository-audit/TASK-AUD-001-inventory-repository-and-development-tooling.md) | Inventory repository and development tooling | HIGH | MVP | SMALL | — | NOT_STARTED |
+| [TASK-AUD-001](phase-00-repository-audit/TASK-AUD-001-inventory-repository-and-development-tooling.md) | Inventory repository and development tooling | HIGH | MVP | SMALL | — | COMPLETED |
 | [TASK-AUD-002](phase-00-repository-audit/TASK-AUD-002-verify-hardware-and-toolchain-baseline.md) | Verify hardware and toolchain baseline | HIGH | MVP | SMALL | AUD-001 | NOT_STARTED |
 | [TASK-AUD-003](phase-00-repository-audit/TASK-AUD-003-verify-licenses-versions-and-install-needs-of-listed-reposit.md) | Verify licenses, versions and install needs of listed repositories | HIGH | MVP | MEDIUM | AUD-001 | NOT_STARTED |
 | [TASK-AUD-004](phase-00-repository-audit/TASK-AUD-004-verify-dataset-access-and-schemas-no-bulk-download.md) | Verify dataset access and schemas (no bulk download) | MEDIUM | RESEARCH | MEDIUM | AUD-001 | NOT_STARTED |
 | [TASK-AUD-005](phase-00-repository-audit/TASK-AUD-005-resolve-the-kaggle-notebook-s-real-data-sources.md) | Resolve the Kaggle notebook's real data sources | LOW | RESEARCH | SMALL | AUD-001 | NOT_STARTED |
-| [TASK-AUD-006](phase-00-repository-audit/TASK-AUD-006-dry-run-agy-workflow-on-the-documentation.md) | Dry-run AGY workflow on the documentation | HIGH | MVP | SMALL | AUD-001 | NOT_STARTED |
+| [TASK-AUD-006](phase-00-repository-audit/TASK-AUD-006-dry-run-agy-workflow-on-the-documentation.md) | Dry-run AGY workflow on the documentation | HIGH | MVP | SMALL | AUD-001 | COMPLETED |
 | [TASK-AUD-007](phase-00-repository-audit/TASK-AUD-007-probe-model-provider-capabilities.md) | Probe model provider capabilities | HIGH | MVP | MEDIUM | AUD-002 | NOT_STARTED |
 | [TASK-AUD-008](phase-00-repository-audit/TASK-AUD-008-resolve-blocking-open-decisions-for-the-mvp.md) | Resolve blocking open decisions for the MVP | HIGH | MVP | SMALL | AUD-003, AUD-002 | NOT_STARTED |
 | [TASK-EMR-001](phase-00-repository-audit/TASK-EMR-001-locate-and-inspect-the-emr-repository.md) | Locate and inspect the EMR repository | HIGH | MVP | SMALL | AUD-001 | NOT_STARTED |
@@ -51,40 +51,40 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 
 | ID | Title | Priority | Scope | Complexity | Dependencies | Status |
 |---|---|---|---|---|---|---|
-| [TASK-FND-001](phase-01-foundation/TASK-FND-001-repository-layout-tooling-and-module-boundaries.md) | Repository layout, tooling and module boundaries | HIGH | MVP | MEDIUM | AUD-006 | NOT_STARTED |
-| [TASK-FND-002](phase-01-foundation/TASK-FND-002-configuration-and-secrets-management.md) | Configuration and secrets management | HIGH | MVP | SMALL | FND-001 | NOT_STARTED |
-| [TASK-FND-003](phase-01-foundation/TASK-FND-003-fastapi-application-skeleton.md) | FastAPI application skeleton | HIGH | MVP | SMALL | FND-001, FND-002 | NOT_STARTED |
-| [TASK-FND-004](phase-01-foundation/TASK-FND-004-structured-logging-with-redaction-and-correlation-ids.md) | Structured logging with redaction and correlation IDs | MEDIUM | MVP | SMALL | FND-003 | NOT_STARTED |
-| [TASK-FND-005](phase-01-foundation/TASK-FND-005-ci-pipeline-tests-lint-boundaries-semgrep.md) | CI pipeline: tests, lint, boundaries, Semgrep | MEDIUM | MVP | SMALL | FND-001 | NOT_STARTED |
-| [TASK-FND-006](phase-01-foundation/TASK-FND-006-docker-compose-for-postgres-and-qdrant.md) | Docker Compose for Postgres and Qdrant | HIGH | MVP | SMALL | FND-002 | NOT_STARTED |
-| [TASK-FND-007](phase-01-foundation/TASK-FND-007-domain-package-identifiers-enums-and-base-models.md) | Domain package: identifiers, enums and base models | HIGH | MVP | MEDIUM | FND-001 | NOT_STARTED |
+| [TASK-FND-001](phase-01-foundation/TASK-FND-001-repository-layout-tooling-and-module-boundaries.md) | Repository layout, tooling and module boundaries | HIGH | MVP | MEDIUM | AUD-006 | COMPLETED |
+| [TASK-FND-002](phase-01-foundation/TASK-FND-002-configuration-and-secrets-management.md) | Configuration and secrets management | HIGH | MVP | SMALL | FND-001 | COMPLETED |
+| [TASK-FND-003](phase-01-foundation/TASK-FND-003-fastapi-application-skeleton.md) | FastAPI application skeleton | HIGH | MVP | SMALL | FND-001, FND-002 | COMPLETED |
+| [TASK-FND-004](phase-01-foundation/TASK-FND-004-structured-logging-with-redaction-and-correlation-ids.md) | Structured logging with redaction and correlation IDs | MEDIUM | MVP | SMALL | FND-003 | COMPLETED |
+| [TASK-FND-005](phase-01-foundation/TASK-FND-005-ci-pipeline-tests-lint-boundaries-semgrep.md) | CI pipeline: tests, lint, boundaries, Semgrep | MEDIUM | MVP | SMALL | FND-001 | IN_REVIEW |
+| [TASK-FND-006](phase-01-foundation/TASK-FND-006-docker-compose-for-postgres-and-qdrant.md) | Docker Compose for Postgres and Qdrant | HIGH | MVP | SMALL | FND-002 | COMPLETED |
+| [TASK-FND-007](phase-01-foundation/TASK-FND-007-domain-package-identifiers-enums-and-base-models.md) | Domain package: identifiers, enums and base models | HIGH | MVP | MEDIUM | FND-001 | COMPLETED |
 
 ## Phase 02 — Database
 
 | ID | Title | Priority | Scope | Complexity | Dependencies | Status |
 |---|---|---|---|---|---|---|
-| [TASK-DB-001](phase-02-database/TASK-DB-001-sqlalchemy-base-sessions-and-alembic-migrations.md) | SQLAlchemy base, sessions and Alembic migrations | HIGH | MVP | MEDIUM | FND-006, FND-007 | NOT_STARTED |
-| [TASK-DB-002](phase-02-database/TASK-DB-002-core-tables-users-cases-characters-agents.md) | Core tables: users, cases, characters, agents | HIGH | MVP | SMALL | DB-001 | NOT_STARTED |
-| [TASK-DB-003](phase-02-database/TASK-DB-003-evidence-tables-evidence-versions-documents-chunks-observati.md) | Evidence tables: evidence, versions, documents, chunks, observations | HIGH | MVP | MEDIUM | DB-002 | NOT_STARTED |
-| [TASK-DB-004](phase-02-database/TASK-DB-004-access-control-tables-grants-disclosures-submissions-admissi.md) | Access-control tables: grants, disclosures, submissions, admission | HIGH | MVP | MEDIUM | DB-003 | NOT_STARTED |
-| [TASK-DB-005](phase-02-database/TASK-DB-005-trial-tables-with-append-only-event-log.md) | Trial tables with append-only event log | HIGH | MVP | MEDIUM | DB-002 | NOT_STARTED |
-| [TASK-DB-006](phase-02-database/TASK-DB-006-claims-and-timeline-tables.md) | Claims and timeline tables | MEDIUM | MVP | SMALL | DB-003 | NOT_STARTED |
-| [TASK-DB-007](phase-02-database/TASK-DB-007-hidden-truth-schema-role-and-privilege-tests.md) | Hidden-truth schema, role and privilege tests | HIGH | MVP | MEDIUM | DB-001 | NOT_STARTED |
-| [TASK-DB-008](phase-02-database/TASK-DB-008-permissionservice-core.md) | PermissionService core | HIGH | MVP | LARGE | DB-004, DB-005 | NOT_STARTED |
-| [TASK-DB-009](phase-02-database/TASK-DB-009-principal-scoped-repository-layer.md) | Principal-scoped repository layer | HIGH | MVP | MEDIUM | DB-008 | NOT_STARTED |
-| [TASK-DB-010](phase-02-database/TASK-DB-010-canary-leak-test-harness.md) | Canary leak-test harness | HIGH | MVP | MEDIUM | DB-008 | NOT_STARTED |
-| [TASK-DB-011](phase-02-database/TASK-DB-011-seed-fixtures-for-the-golden-case-skeleton.md) | Seed fixtures for the golden-case skeleton | MEDIUM | MVP | SMALL | DB-005, DB-006 | NOT_STARTED |
+| [TASK-DB-001](phase-02-database/TASK-DB-001-sqlalchemy-base-sessions-and-alembic-migrations.md) | SQLAlchemy base, sessions and Alembic migrations | HIGH | MVP | MEDIUM | FND-006, FND-007 | COMPLETED |
+| [TASK-DB-002](phase-02-database/TASK-DB-002-core-tables-users-cases-characters-agents.md) | Core tables: users, cases, characters, agents | HIGH | MVP | SMALL | DB-001 | COMPLETED |
+| [TASK-DB-003](phase-02-database/TASK-DB-003-evidence-tables-evidence-versions-documents-chunks-observati.md) | Evidence tables: evidence, versions, documents, chunks, observations | HIGH | MVP | MEDIUM | DB-002 | COMPLETED |
+| [TASK-DB-004](phase-02-database/TASK-DB-004-access-control-tables-grants-disclosures-submissions-admissi.md) | Access-control tables: grants, disclosures, submissions, admission | HIGH | MVP | MEDIUM | DB-003 | COMPLETED |
+| [TASK-DB-005](phase-02-database/TASK-DB-005-trial-tables-with-append-only-event-log.md) | Trial tables with append-only event log | HIGH | MVP | MEDIUM | DB-002 | COMPLETED |
+| [TASK-DB-006](phase-02-database/TASK-DB-006-claims-and-timeline-tables.md) | Claims and timeline tables | MEDIUM | MVP | SMALL | DB-003 | COMPLETED |
+| [TASK-DB-007](phase-02-database/TASK-DB-007-hidden-truth-schema-role-and-privilege-tests.md) | Hidden-truth schema, role and privilege tests | HIGH | MVP | MEDIUM | DB-001 | COMPLETED |
+| [TASK-DB-008](phase-02-database/TASK-DB-008-permissionservice-core.md) | PermissionService core | HIGH | MVP | LARGE | DB-004, DB-005 | COMPLETED |
+| [TASK-DB-009](phase-02-database/TASK-DB-009-principal-scoped-repository-layer.md) | Principal-scoped repository layer | HIGH | MVP | MEDIUM | DB-008 | COMPLETED |
+| [TASK-DB-010](phase-02-database/TASK-DB-010-canary-leak-test-harness.md) | Canary leak-test harness | HIGH | MVP | MEDIUM | DB-008 | COMPLETED |
+| [TASK-DB-011](phase-02-database/TASK-DB-011-seed-fixtures-for-the-golden-case-skeleton.md) | Seed fixtures for the golden-case skeleton | MEDIUM | MVP | SMALL | DB-005, DB-006 | COMPLETED |
 | [TASK-DB-012](phase-02-database/TASK-DB-012-row-level-security-evaluation-spike.md) | Row-level security evaluation spike | LOW | RESEARCH | SMALL | DB-008 | NOT_STARTED |
-| [TASK-DB-013](phase-02-database/TASK-DB-013-model-call-log-and-cassette-storage-tables.md) | Model call log and cassette storage tables | MEDIUM | MVP | SMALL | DB-001 | NOT_STARTED |
+| [TASK-DB-013](phase-02-database/TASK-DB-013-model-call-log-and-cassette-storage-tables.md) | Model call log and cassette storage tables | MEDIUM | MVP | SMALL | DB-001 | COMPLETED |
 
 ## Phase 03 — Evidence Ingestion
 
 | ID | Title | Priority | Scope | Complexity | Dependencies | Status |
 |---|---|---|---|---|---|---|
-| [TASK-ING-001](phase-03-evidence-ingestion/TASK-ING-001-original-file-store-hashing-and-evidence-versions.md) | Original file store, hashing and evidence versions | HIGH | MVP | MEDIUM | DB-003 | NOT_STARTED |
-| [TASK-ING-002](phase-03-evidence-ingestion/TASK-ING-002-upload-validation-and-file-safety.md) | Upload validation and file safety | HIGH | MVP | MEDIUM | ING-001 | NOT_STARTED |
-| [TASK-ING-003](phase-03-evidence-ingestion/TASK-ING-003-ingestion-job-runner-and-status-machine.md) | Ingestion job runner and status machine | HIGH | MVP | MEDIUM | ING-001 | NOT_STARTED |
-| [TASK-ING-004](phase-03-evidence-ingestion/TASK-ING-004-pdf-text-extraction-with-page-locators.md) | PDF text extraction with page locators | HIGH | MVP | MEDIUM | ING-003 | NOT_STARTED |
+| [TASK-ING-001](phase-03-evidence-ingestion/TASK-ING-001-original-file-store-hashing-and-evidence-versions.md) | Original file store, hashing and evidence versions | HIGH | MVP | MEDIUM | DB-003 | COMPLETED |
+| [TASK-ING-002](phase-03-evidence-ingestion/TASK-ING-002-upload-validation-and-file-safety.md) | Upload validation and file safety | HIGH | MVP | MEDIUM | ING-001 | COMPLETED |
+| [TASK-ING-003](phase-03-evidence-ingestion/TASK-ING-003-ingestion-job-runner-and-status-machine.md) | Ingestion job runner and status machine | HIGH | MVP | MEDIUM | ING-001 | COMPLETED |
+| [TASK-ING-004](phase-03-evidence-ingestion/TASK-ING-004-pdf-text-extraction-with-page-locators.md) | PDF text extraction with page locators | HIGH | MVP | MEDIUM | ING-003 | COMPLETED |
 | [TASK-ING-005](phase-03-evidence-ingestion/TASK-ING-005-ocr-fallback-pipeline.md) | OCR fallback pipeline | HIGH | MVP | MEDIUM | ING-004 | NOT_STARTED |
 | [TASK-ING-006](phase-03-evidence-ingestion/TASK-ING-006-normalization-and-structure-aware-chunking.md) | Normalization and structure-aware chunking | HIGH | MVP | MEDIUM | ING-004 | NOT_STARTED |
 | [TASK-ING-007](phase-03-evidence-ingestion/TASK-ING-007-image-processing-ocr-exif-and-caption-port.md) | Image processing: OCR, EXIF and caption port | MEDIUM | MVP | MEDIUM | ING-005 | NOT_STARTED |

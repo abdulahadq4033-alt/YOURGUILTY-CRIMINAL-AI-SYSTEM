@@ -6,13 +6,21 @@ always part of the query contract (INV-01/INV-02).
 """
 
 from yourguilty.store.repositories.core import CoreRepository
+from yourguilty.store.repositories.observations import (
+    ArtifactMetadata,
+    ObservationRepository,
+    ObservationRepositoryError,
+)
 from yourguilty.store.repositories.scoped import PrincipalScopedRepository
 from yourguilty.store.repositories.views import ChunkView, EventView, EvidenceView
 
 __all__ = [
+    "ArtifactMetadata",
     "ChunkView",
     "CoreRepository",
     "EventView",
     "EvidenceView",
+    "ObservationRepository",
+    "ObservationRepositoryError",
     "PrincipalScopedRepository",
 ]

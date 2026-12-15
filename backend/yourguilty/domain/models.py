@@ -16,7 +16,7 @@ from yourguilty.domain.enums import (
     ProvenanceProducer,
     TimePrecision,
 )
-from yourguilty.domain.ids import ClaimId, EvidenceId, EvidenceVersionId, PrincipalId
+from yourguilty.domain.ids import ClaimId, EvidenceId, EvidenceVersionId, ObservationId, PrincipalId
 
 
 class DomainModel(BaseModel):
@@ -174,6 +174,42 @@ class AccessLabel(DomainModel):
             principals=frozenset(),
             derived_from=tuple(derived_ids),
         )
+
+
+class Observation(DomainModel):
+    """Derived observation (OCR, caption, transcript, scene, entity) with provenance.
+
+    Maps to the existing ``derived_observations`` row: ``text`` is stored in the
+    ``content`` column, extractor identity lives in ``provenance.tool`` and
+    ``provenance.tool_version``, and ``label`` is the inherited least-permissive
+    source label (INV-05).
+    """
+
+    observation_id: ObservationId
+    evidence_version_id: EvidenceVersionId
+    kind: Literal["ocr", "caption", "transcript", "scene", "entity"]
+    text: str = Field(min_length=1)
+    locator: Locator
+    provenance: Provenance
+    label: AccessLabel
+    confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    extracted_ts: datetime
+    supersedes_id: ObservationId | None = None
+
+    @property
+    def content(self) -> str:
+        """Return the observation text under the database column name."""
+        return self.text
+
+    @property
+    def extractor(self) -> str | None:
+        """Return the extractor tool name recorded in provenance."""
+        return self.provenance.tool
+
+    @property
+    def extractor_version(self) -> str | None:
+        """Return the extractor tool version recorded in provenance."""
+        return self.provenance.tool_version
 
 
 class PresentationHints(DomainModel):

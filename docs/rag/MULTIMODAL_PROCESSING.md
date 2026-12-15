@@ -19,15 +19,22 @@ faster-whisper transcription with word/segment timestamps; optional speaker diar
 1. FFmpeg: extract audio → audio pipeline. 2. Scene/keyframe selection: scene-change detection plus fixed-interval fallback; **not every frame**. 3. Per keyframe: OCR (on-screen text such as clocks) and vision caption. 4. Build timestamped scene segments `[t_start,t_end]` with observations and linked keyframe images. 5. Clock handling: displayed timestamp (burned-in OCR) vs recording metadata kept separately; offset hypotheses with provenance. ING-008 defines `offset_seconds` as the amount the displayed clock is ahead of true time, so a CCTV clock 15 minutes ahead uses `offset_seconds = 900` and displayed 21:45 corrects to 21:30 while the original `displayed_time` stays intact; `build_timeline_time_fields` stores corrected `t_original`, displayed `t_displayed`, and the serialized time model/hypotheses in `source_ref`.
 
 ## Derived observation record
+Implemented domain model in `backend/yourguilty/domain/models.py` (persisted through `backend/yourguilty/case_intelligence/provenance/observations.py`) mapped onto DB-003's existing `derived_observations` row without a schema change:
 ```python
 class Observation(BaseModel):
-    observation_id: str; evidence_id: str; evidence_version_id: str
-    locator: Locator; text: str
+    observation_id: ObservationId; evidence_version_id: EvidenceVersionId
     kind: Literal["ocr","caption","transcript","scene","entity"]
-    extractor: str; extractor_version: str; confidence: float | None   # extractor confidence, not truth
-    keyframe_ref: str | None; supersedes_id: str | None
+    locator: Locator; text: str
+    provenance: Provenance        # tool/tool_version/model, inputs, source_evidence_version_id
+    label: AccessLabel            # inherited least-permissive label
+    confidence: float | None      # extractor confidence, not truth
+    extracted_ts: datetime; supersedes_id: ObservationId | None
 ```
-Rules: observations never replace the original; low-confidence observations are marked and weighted lower; agents are told which items are derived.
+Mapping notes: the illustrative fields `evidence_id`, `extractor`/`extractor_version`, and `keyframe_ref` are represented without new columns. The evidence item is resolved through `evidence_version_id -> evidence_versions.evidence_id`; extractor identity lives in `provenance.tool`/`provenance.tool_version` and is surfaced by read-only `Observation.extractor`/`extractor_version` properties (with `provenance.model` carrying a model identifier if used); media-specific references currently supported (page/line/`t_start`/`t_end`/`frame_ts`/bbox) live in `locator`; there is no dedicated `keyframe_ref` column in `DATA_MODEL.md`, so explicit keyframe file references remain future schema scope. `text` is stored in `derived_observations.content`, while `locator`, `provenance`, and `label` serialize to JSON columns.
+
+Persistence uses `persist_observation`/`load_observation` over `ObservationRepository` in the repository layer (DB-009 boundary). Callers pass `source_labels`, never a label: `inherit_observation_label` delegates composition to `PermissionService.label_for` and re-validates `is_at_least_as_restrictive` against every source so derived visibility can never widen (INV-05). `build_observation_provenance` always links the source evidence version in `inputs`; supplied provenance must match the evidence version and is normalized to include it. Reprocessing supports `supersedes_id` referencing an existing observation on the same evidence version (old rows remain, self-supersession rejected); persistence flushes without committing. `trace_observation_provenance` returns a metadata-only `ProvenanceTrace` across inputs, source versions, supersession, chunks, documents, and evidence/evidence versions (including original `sha256`/`file_uri` but never observation or chunk text), marking unresolved inputs and reporting depth/node caps via `truncated`.
+
+Rules: observations never replace the original; low-confidence observations are marked and weighted lower; agents are told which items are derived; superseded observations stay stored but are linked by `supersedes_id`.
 
 ## Missing-step checklist (must exist before declaring a modality done)
 hash/dedup · corrupt-file handling · language handling · confidence capture · time-metadata capture · deterministic ffmpeg arguments · resource limits · idempotent reprocessing · test fixtures.

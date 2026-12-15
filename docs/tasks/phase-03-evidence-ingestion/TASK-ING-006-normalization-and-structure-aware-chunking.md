@@ -54,3 +54,5 @@ What was implemented:
 Verification: new tests `40 passed`; full backend suite `242 passed, 4 skipped`; `ruff check .` clean; import-linter `6 kept, 0 broken`.
 
 Deviations / scope notes: chunk sizing is character-based because embedding tokenizers are not part of this task; token-aware limits belong with the embedding/indexing stage. ING-006 ships the chunk library and persistence API; wiring a durable CHUNK stage handler and API belongs to the ingestion API/indexing tasks. The existing DB-008/DB-009 chunk readers still return superseded rows if re-chunking is used; this is logged in `docs/ARCHITECTURAL_DECISIONS.md` "Open issues log" for the indexing/retrieval work.
+
+Commit: `4919bbc` (pushed to `origin main`).

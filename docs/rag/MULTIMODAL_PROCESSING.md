@@ -16,7 +16,7 @@ OCR (text), caption/scene description via a vision model (capability-checked pro
 faster-whisper transcription with word/segment timestamps; optional speaker diarization (OPTIONAL/RESEARCH; library choice `UNVERIFIED` — requires evaluation, possible gated models); chunks = speaker-turn or ≤30-s segments with `t_start/t_end`; language detection; confidence from ASR (logprob heuristics).
 
 ## Video
-1. FFmpeg: extract audio → audio pipeline. 2. Scene/keyframe selection: scene-change detection plus fixed-interval fallback; **not every frame**. 3. Per keyframe: OCR (on-screen text such as clocks) and vision caption. 4. Build timestamped scene segments `[t_start,t_end]` with observations and linked keyframe images. 5. Clock handling: displayed timestamp (burned-in OCR) vs recording metadata kept separately; offset hypotheses with provenance.
+1. FFmpeg: extract audio → audio pipeline. 2. Scene/keyframe selection: scene-change detection plus fixed-interval fallback; **not every frame**. 3. Per keyframe: OCR (on-screen text such as clocks) and vision caption. 4. Build timestamped scene segments `[t_start,t_end]` with observations and linked keyframe images. 5. Clock handling: displayed timestamp (burned-in OCR) vs recording metadata kept separately; offset hypotheses with provenance. ING-008 defines `offset_seconds` as the amount the displayed clock is ahead of true time, so a CCTV clock 15 minutes ahead uses `offset_seconds = 900` and displayed 21:45 corrects to 21:30 while the original `displayed_time` stays intact; `build_timeline_time_fields` stores corrected `t_original`, displayed `t_displayed`, and the serialized time model/hypotheses in `source_ref`.
 
 ## Derived observation record
 ```python

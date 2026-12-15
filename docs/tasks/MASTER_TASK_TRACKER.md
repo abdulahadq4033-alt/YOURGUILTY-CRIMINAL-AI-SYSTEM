@@ -9,7 +9,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | 00 repository-audit | 18 | 2 | 16 | 0 |
 | 01 foundation | 7 | 6 | 7 | 0 |
 | 02 database | 13 | 12 | 12 | 0 |
-| 03 evidence-ingestion | 15 | 5 | 11 | 0 |
+| 03 evidence-ingestion | 15 | 6 | 11 | 0 |
 | 04 rag | 24 | 0 | 21 | 0 |
 | 05 truth-engine | 17 | 0 | 15 | 0 |
 | 06 agent-harness | 14 | 0 | 13 | 0 |
@@ -88,7 +88,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | [TASK-ING-005](phase-03-evidence-ingestion/TASK-ING-005-ocr-fallback-pipeline.md) | OCR fallback pipeline | HIGH | MVP | MEDIUM | ING-004 | NOT_STARTED |
 | [TASK-ING-006](phase-03-evidence-ingestion/TASK-ING-006-normalization-and-structure-aware-chunking.md) | Normalization and structure-aware chunking | HIGH | MVP | MEDIUM | ING-004 | COMPLETED |
 | [TASK-ING-007](phase-03-evidence-ingestion/TASK-ING-007-image-processing-ocr-exif-and-caption-port.md) | Image processing: OCR, EXIF and caption port | MEDIUM | MVP | MEDIUM | ING-005 | NOT_STARTED |
-| [TASK-ING-008](phase-03-evidence-ingestion/TASK-ING-008-time-model-implementation.md) | Time model implementation | HIGH | MVP | MEDIUM | DB-003 | NOT_STARTED |
+| [TASK-ING-008](phase-03-evidence-ingestion/TASK-ING-008-time-model-implementation.md) | Time model implementation | HIGH | MVP | MEDIUM | DB-003 | COMPLETED |
 | [TASK-ING-009](phase-03-evidence-ingestion/TASK-ING-009-derived-observations-with-provenance-and-label-inheritance.md) | Derived observations with provenance and label inheritance | HIGH | MVP | MEDIUM | ING-006, DB-008 | NOT_STARTED |
 | [TASK-ING-010](phase-03-evidence-ingestion/TASK-ING-010-audio-transcription-faster-whisper.md) | Audio transcription (faster-whisper) | MEDIUM | POST_MVP | MEDIUM | ING-003, ING-009 | NOT_STARTED |
 | [TASK-ING-011](phase-03-evidence-ingestion/TASK-ING-011-speaker-diarization-evaluation.md) | Speaker diarization evaluation | LOW | RESEARCH | MEDIUM | ING-010 | NOT_STARTED |

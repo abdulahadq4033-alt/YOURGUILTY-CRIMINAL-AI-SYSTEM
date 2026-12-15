@@ -24,7 +24,7 @@ flowchart LR
 3. **Extract** per modality (MULTIMODAL_PROCESSING.md). PDF text-layer extraction preserves page numbers and flags thin/empty pages for OCR.
 4. **Normalize**: Unicode NFKC, line-ending/control cleanup, de-hyphenate across line breaks, collapse whitespace, and strip short repeated margin lines (first/last non-empty line only, on at least three pages and 60% of pages); page numbers and OCR flags are preserved.
 5. **Chunk**: page-local structure-aware chunks (paragraph/section; headings and speaker/question-answer turns force boundaries); target `CHUNK_TARGET_CHARS`, hard `CHUNK_MAX_CHARS`, and word-aligned `CHUNK_OVERLAP_CHARS`; values are configurable (the best defaults are `UNVERIFIED` and remain tunable). Every chunk keeps its `evidence_version_id`, exact `Locator(page, line)`, `source_kind`, extractor identity, and neighbors for context assembly.
-6. **Metadata**: see schema; `label` initially = evidence label (owner scope).
+6. **Metadata**: see schema; `label` initially = evidence label (owner scope). Time metadata uses the ING-008 helpers in `case_intelligence/provenance/time.py`: parsed/extracted and displayed times carry precision, confidence, and source; evidence-version columns keep `recorded_at`/`document_created_at`/`uploaded_at` separate; the full `TimeSet` and any offset hypotheses serialize to JSON metadata (`timestamps` + `offset_hypotheses`) without overwriting displayed values.
 7. **Embed/index**: only after label assignment; index into the scope-appropriate collection.
 8. **Status**: `registered → extracted → chunked → indexed` (+`failed`). Idempotent; re-run creates new extractor versions with `supersedes_id`.
 

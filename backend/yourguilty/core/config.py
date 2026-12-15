@@ -6,7 +6,7 @@ from functools import lru_cache
 from typing import Literal
 from urllib.parse import urlparse
 
-from pydantic import SecretStr, field_validator
+from pydantic import SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _REDACTED = "***"
@@ -67,6 +67,11 @@ class AppSettings(BaseSettings):
     parser_timeout_seconds: int = 60
     ocr_min_text_chars: int = 20
     quarantine_storage_dir: str = "./var/quarantine"
+
+    # Structure-aware chunking bounds in characters (ING-006).
+    chunk_target_chars: int = 1200
+    chunk_max_chars: int = 1800
+    chunk_overlap_chars: int = 150
 
     groq_api_key: SecretStr | None = None
     xai_api_key: SecretStr | None = None
@@ -140,6 +145,28 @@ class AppSettings(BaseSettings):
             raise ValueError("OCR_MIN_TEXT_CHARS must be between 1 and 10000")
         return value
 
+    @field_validator("chunk_target_chars", "chunk_max_chars")
+    @classmethod
+    def _check_chunk_size(cls, value: int) -> int:
+        if not 1 <= value <= 100_000:
+            raise ValueError("Chunk size settings must be between 1 and 100000")
+        return value
+
+    @field_validator("chunk_overlap_chars")
+    @classmethod
+    def _check_chunk_overlap(cls, value: int) -> int:
+        if not 0 <= value <= 100_000:
+            raise ValueError("CHUNK_OVERLAP_CHARS must be between 0 and 100000")
+        return value
+
+    @model_validator(mode="after")
+    def _check_chunk_bounds(self) -> AppSettings:
+        if self.chunk_max_chars < self.chunk_target_chars:
+            raise ValueError("CHUNK_MAX_CHARS must be >= CHUNK_TARGET_CHARS")
+        if self.chunk_overlap_chars >= self.chunk_target_chars:
+            raise ValueError("CHUNK_OVERLAP_CHARS must be < CHUNK_TARGET_CHARS")
+        return self
+
     @field_validator("quarantine_storage_dir")
     @classmethod
     def _check_quarantine_storage_dir(cls, value: str) -> str:
@@ -184,6 +211,9 @@ class AppSettings(BaseSettings):
             "max_pdf_pages": self.max_pdf_pages,
             "parser_timeout_seconds": self.parser_timeout_seconds,
             "ocr_min_text_chars": self.ocr_min_text_chars,
+            "chunk_target_chars": self.chunk_target_chars,
+            "chunk_max_chars": self.chunk_max_chars,
+            "chunk_overlap_chars": self.chunk_overlap_chars,
         }
 
 

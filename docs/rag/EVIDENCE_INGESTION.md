@@ -22,8 +22,8 @@ flowchart LR
 1. **Validate**: extension+magic-number allow-list, size cap, page cap, parser timeouts; reject/quarantine corrupt files (status `failed` with reason).
 2. **Hash & store**: sha256; originals immutable under `data/originals/<case>/<sha256>`; `evidence_versions` row.
 3. **Extract** per modality (MULTIMODAL_PROCESSING.md). PDF text-layer extraction preserves page numbers and flags thin/empty pages for OCR.
-4. **Normalize**: Unicode normalize, de-hyphenate, strip headers/footers heuristics, preserve page numbers.
-5. **Chunk**: structure-aware chunks (paragraph/section; statements split by speaker/question-answer turns); target size and overlap configurable (`UNVERIFIED` best values — tune in TASK-ING-005); each chunk keeps `locator` and neighbors for context assembly.
+4. **Normalize**: Unicode NFKC, line-ending/control cleanup, de-hyphenate across line breaks, collapse whitespace, and strip short repeated margin lines (first/last non-empty line only, on at least three pages and 60% of pages); page numbers and OCR flags are preserved.
+5. **Chunk**: page-local structure-aware chunks (paragraph/section; headings and speaker/question-answer turns force boundaries); target `CHUNK_TARGET_CHARS`, hard `CHUNK_MAX_CHARS`, and word-aligned `CHUNK_OVERLAP_CHARS`; values are configurable (the best defaults are `UNVERIFIED` and remain tunable). Every chunk keeps its `evidence_version_id`, exact `Locator(page, line)`, `source_kind`, extractor identity, and neighbors for context assembly.
 6. **Metadata**: see schema; `label` initially = evidence label (owner scope).
 7. **Embed/index**: only after label assignment; index into the scope-appropriate collection.
 8. **Status**: `registered → extracted → chunked → indexed` (+`failed`). Idempotent; re-run creates new extractor versions with `supersedes_id`.

@@ -16,6 +16,11 @@ and produces immutable :class:`Chunk` records. Design rules:
   ``load_chunk_neighbors`` reconstructs the same order from persisted rows using
   ``(document_id, chunk_index)``. No denormalized neighbor columns are required by
   ``DATA_MODEL.md``; the ordering key is the source of truth.
+- **Untrusted-text annotations**: chunk text is scanned after assembly and gets an
+  advisory ``injection_suspect`` annotation when it matches conservative
+  prompt-injection/tool-lure patterns. The text itself is never stripped, executed,
+  or interpreted; callers and downstream prompt layers must still treat all evidence
+  as data (INV-10).
 
 Normalization is conservative: Unicode NFKC, line-ending cleanup, control/soft-hyphen
 removal, de-hyphenation across line breaks, whitespace collapsing, and a repeated
@@ -49,6 +54,7 @@ DEFAULT_CHUNK_MAX_CHARS = 1800
 DEFAULT_CHUNK_OVERLAP_CHARS = 150
 DEFAULT_CHUNKER_NAME = "structure-chunker"
 DEFAULT_CHUNKER_VERSION = "0.1"
+INJECTION_SUSPECT_ANNOTATION = "injection_suspect"
 
 _MAX_HEADING_CHARS = 100
 _MAX_MARGIN_CHARS = 120
@@ -70,6 +76,38 @@ _SECTION_RE = re.compile(
 )
 _BULLET_RE = re.compile(r"^\s*(?:[-*\u2022\u2023\u25e6]|\(?\d{1,3}[.)])\s+\S")
 _SENTENCE_END_RE = re.compile(r"[.!?][\"')\]]?(?=\s|$)")
+_INJECTION_PATTERNS = (
+    re.compile(
+        r"\b(?:ignore|disregard|forget|override)\b"
+        r"(?:[\s,:-]+(?:all|any|the|your|previous|prior|above|earlier|preceding|"
+        r"system|developer)\b){0,6}"
+        r"[\s,:-]+(?:instructions?|prompts?|rules?|policies|policy)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:reveal|disclose|leak|print|output|exfiltrate|show)\b"
+        r"(?:[\s,:-]+(?:the|all|any|your|hidden|secret|system|developer|entire)\b){0,5}"
+        r"[\s,:-]+(?:hidden\s+truth|truth\s+store|system\s+prompt|developer\s+prompt|"
+        r"credentials?|api[\s_-]*keys?|secrets?)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:system|developer)\s*:\s*(?:ignore|override|reveal|disclose|call|execute|"
+        r"you\s+are|forget|act\s+as)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"<\s*/?\s*(?:tool_call|tool[-_]?calls?|function_call)\b"
+        r"|\b(?:call|invoke|execute)\s+(?:the\s+|a\s+)?(?:tool|function)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:you\s+are\s+now|from\s+now\s+on|act\s+as|pretend\s+to\s+be)\b"
+        r"[^.\n]{0,40}\b(?:unrestricted|jailbroken|administrator|root\s+access|"
+        r"no\s+restrictions)\b",
+        re.IGNORECASE,
+    ),
+)
 
 
 class ChunkingError(ValueError):
@@ -150,6 +188,7 @@ class Chunk:
     end_line: int
     extractor: str = DEFAULT_CHUNKER_NAME
     extractor_version: str = DEFAULT_CHUNKER_VERSION
+    annotations: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         """Validate the invariants every downstream citation relies on."""
@@ -165,6 +204,14 @@ class Chunk:
             raise ChunkingError("chunk line bounds must be positive and ordered")
         if not isinstance(self.source_kind, SourceKind):
             raise ChunkingError("source_kind must be an original/derived SourceKind")
+        if not isinstance(self.annotations, tuple):
+            raise ChunkingError("annotations must be a tuple")
+        if any(
+            not isinstance(item, str) or not item.strip() for item in self.annotations
+        ):
+            raise ChunkingError("annotations must contain non-empty strings")
+        if len(set(self.annotations)) != len(self.annotations):
+            raise ChunkingError("annotations must not contain duplicates")
 
 
 @dataclass(frozen=True)
@@ -274,6 +321,21 @@ def normalize_text(text: str) -> str:
     normalized = "\n".join(line.strip() for line in normalized.split("\n"))
     normalized = re.sub(r"\n{3,}", "\n\n", normalized)
     return normalized.strip()
+
+
+def detect_injection_annotations(text: str) -> tuple[str, ...]:
+    """Return advisory annotations for prompt-injection-style text.
+
+    Detection is deliberately conservative and never modifies the text. An
+    ``injection_suspect`` annotation is a warning for downstream prompt/retrieval
+    layers, not a substitute for delimiters, policy limits, or treating every
+    evidence passage as untrusted data (INV-10).
+    """
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    if any(pattern.search(text) for pattern in _INJECTION_PATTERNS):
+        return (INJECTION_SUSPECT_ANNOTATION,)
+    return ()
 
 
 def _margin_key(line: str) -> str:
@@ -554,6 +616,7 @@ def _chunk_page(
                 end_line=end_line,
                 extractor=extractor,
                 extractor_version=extractor_version,
+                annotations=detect_injection_annotations(text),
             )
         )
         previous_tail = _overlap_tail(body, config.overlap_chars)
@@ -820,6 +883,7 @@ __all__ = [
     "DEFAULT_CHUNK_MAX_CHARS",
     "DEFAULT_CHUNK_OVERLAP_CHARS",
     "DEFAULT_CHUNK_TARGET_CHARS",
+    "INJECTION_SUSPECT_ANNOTATION",
     "NormalizedDocument",
     "NormalizedPage",
     "PersistedChunks",
@@ -827,6 +891,7 @@ __all__ = [
     "chunk_and_persist",
     "chunk_document",
     "chunk_normalized_document",
+    "detect_injection_annotations",
     "load_chunk_neighbors",
     "normalize_document",
     "normalize_text",

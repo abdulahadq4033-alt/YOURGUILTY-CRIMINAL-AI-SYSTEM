@@ -101,11 +101,14 @@ def collect_secret_literals(settings: AppSettings | None = None) -> tuple[str, .
             settings.groq_api_key,
             settings.xai_api_key,
             settings.hf_token,
+            settings.api_auth_tokens,
         ):
             if secret is not None:
                 val = secret.get_secret_value().strip()
                 if val:
                     literals.append(val)
+        for bearer_token in settings.auth_token_map():
+            literals.append(bearer_token)
     truth_url = os.environ.get("TRUTH_DATABASE_URL", "").strip()
     if truth_url:
         literals.append(truth_url)

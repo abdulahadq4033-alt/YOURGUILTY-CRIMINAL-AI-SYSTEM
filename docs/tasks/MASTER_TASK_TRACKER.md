@@ -9,7 +9,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | 00 repository-audit | 18 | 2 | 16 | 0 |
 | 01 foundation | 7 | 6 | 7 | 0 |
 | 02 database | 13 | 12 | 12 | 0 |
-| 03 evidence-ingestion | 15 | 8 | 11 | 0 |
+| 03 evidence-ingestion | 15 | 9 | 11 | 0 |
 | 04 rag | 24 | 0 | 21 | 0 |
 | 05 truth-engine | 17 | 0 | 15 | 0 |
 | 06 agent-harness | 14 | 0 | 13 | 0 |
@@ -94,7 +94,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | [TASK-ING-011](phase-03-evidence-ingestion/TASK-ING-011-speaker-diarization-evaluation.md) | Speaker diarization evaluation | LOW | RESEARCH | MEDIUM | ING-010 | NOT_STARTED |
 | [TASK-ING-012](phase-03-evidence-ingestion/TASK-ING-012-video-ffmpeg-wrapper-audio-extraction-and-keyframes.md) | Video: FFmpeg wrapper, audio extraction and keyframes | MEDIUM | POST_MVP | LARGE | ING-003 | NOT_STARTED |
 | [TASK-ING-013](phase-03-evidence-ingestion/TASK-ING-013-video-observations-frame-ocr-captions-scene-segments.md) | Video observations: frame OCR, captions, scene segments | MEDIUM | POST_MVP | LARGE | ING-012, ING-007, ING-010 | NOT_STARTED |
-| [TASK-ING-014](phase-03-evidence-ingestion/TASK-ING-014-ingestion-api-endpoints.md) | Ingestion API endpoints | MEDIUM | MVP | SMALL | ING-003, FND-003 | NOT_STARTED |
+| [TASK-ING-014](phase-03-evidence-ingestion/TASK-ING-014-ingestion-api-endpoints.md) | Ingestion API endpoints | MEDIUM | MVP | SMALL | ING-003, FND-003 | COMPLETED |
 | [TASK-ING-015](phase-03-evidence-ingestion/TASK-ING-015-corrupt-and-malicious-file-handling-tests.md) | Corrupt and malicious file handling tests | HIGH | MVP | MEDIUM | ING-002, ING-006 | COMPLETED |
 
 ## Phase 04 — Rag

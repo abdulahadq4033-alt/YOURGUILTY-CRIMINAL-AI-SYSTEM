@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,7 @@ from yourguilty.core.config import (
     get_settings,
     get_truth_settings,
 )
+from yourguilty.core.logging import collect_secret_literals
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -29,6 +31,7 @@ def _clear_settings_caches(monkeypatch: pytest.MonkeyPatch) -> None:
         "XAI_API_KEY",
         "LOCAL_LLM_BASE_URL",
         "HF_TOKEN",
+        "API_AUTH_TOKENS",
         "TRUTH_DATABASE_URL",
     ):
         monkeypatch.delenv(var, raising=False)
@@ -128,12 +131,70 @@ def test_blank_optional_env_values_normalize_to_none(
     monkeypatch.setenv("XAI_API_KEY", "  ")
     monkeypatch.setenv("LOCAL_LLM_BASE_URL", "")
     monkeypatch.setenv("HF_TOKEN", "")
+    monkeypatch.setenv("API_AUTH_TOKENS", "   ")
 
     settings = AppSettings(_env_file=None)
     assert settings.groq_api_key is None
     assert settings.xai_api_key is None
     assert settings.local_llm_base_url is None
     assert settings.hf_token is None
+    assert settings.api_auth_tokens is None
+    assert settings.auth_token_map() == {}
+    assert settings.safe_summary()["api_auth_tokens_configured"] is False
+
+
+def test_api_auth_tokens_map_is_parsed_and_redacted(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Configured bearer tokens resolve to user IDs but never render in summaries/logs."""
+    token_owner = "owner-token-0123456789abcdef"
+    token_other = "other-token-0123456789abcdef"
+    raw_map = json.dumps({token_owner: "usr_owner", token_other: "usr_other"})
+    monkeypatch.setenv("DATABASE_URL", "postgresql://app:pw@localhost:5432/yourguilty")
+    monkeypatch.setenv("QDRANT_URL", "http://localhost:6333")
+    monkeypatch.setenv("API_AUTH_TOKENS", raw_map)
+
+    settings = get_settings()
+    assert settings.auth_token_map() == {
+        token_owner: "usr_owner",
+        token_other: "usr_other",
+    }
+    rendered = f"{settings!r}\n{settings!s}\n{settings.safe_summary()}"
+    for secret in (token_owner, token_other, raw_map):
+        assert secret not in rendered
+    assert settings.safe_summary()["api_auth_tokens_configured"] is True
+
+    literals = collect_secret_literals(settings)
+    assert token_owner in literals
+    assert token_other in literals
+    assert raw_map in literals
+
+
+@pytest.mark.parametrize(
+    "raw_tokens",
+    [
+        "not-json",
+        "[]",
+        "{}",
+        json.dumps({"short": "usr_owner"}),
+        json.dumps({"contains space 0123456789": "usr_owner"}),
+        json.dumps({"valid-token-0123456789": ""}),
+        json.dumps({"valid-token-0123456789": " usr_owner "}),
+        json.dumps({"valid-token-0123456789": 123}),
+        json.dumps({"valid-token-0123456789": "x" * 65}),
+        json.dumps({"valid-token-0123456789": "usr_owner", "short": "usr_other"}),
+        json.dumps({"token\nwith-control": "usr_owner"}),
+    ],
+)
+def test_invalid_api_auth_tokens_fail_fast(raw_tokens: str) -> None:
+    """Malformed token maps must be rejected at settings construction."""
+    with pytest.raises(ValidationError):
+        AppSettings(
+            _env_file=None,
+            database_url="postgresql://app:pw@localhost:5432/yourguilty",  # type: ignore[arg-type]
+            qdrant_url="http://localhost:6333",
+            api_auth_tokens=raw_tokens,  # type: ignore[arg-type]
+        )
 
 
 def test_env_example_has_all_expected_keys_and_no_values() -> None:
@@ -150,6 +211,7 @@ def test_env_example_has_all_expected_keys_and_no_values() -> None:
         "XAI_API_KEY",
         "LOCAL_LLM_BASE_URL",
         "HF_TOKEN",
+        "API_AUTH_TOKENS",
         "TRUTH_DATABASE_URL",
     }
     found_keys: set[str] = set()

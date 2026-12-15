@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from functools import lru_cache
 from typing import Literal
 from urllib.parse import urlparse
@@ -77,6 +78,10 @@ class AppSettings(BaseSettings):
     xai_api_key: SecretStr | None = None
     local_llm_base_url: str | None = None
     hf_token: SecretStr | None = None
+
+    # MVP HTTP bearer-token map: JSON object of opaque token -> user id.
+    # Absent/blank means every protected HTTP route denies access (fail closed).
+    api_auth_tokens: SecretStr | None = None
 
     @field_validator("database_url")
     @classmethod
@@ -177,10 +182,54 @@ class AppSettings(BaseSettings):
             raise ValueError("QUARANTINE_STORAGE_DIR must be a local/object path")
         return cleaned
 
-    @field_validator("groq_api_key", "xai_api_key", "hf_token", mode="before")
+    @field_validator("groq_api_key", "xai_api_key", "hf_token", "api_auth_tokens", mode="before")
     @classmethod
     def _normalize_optional_secret(cls, value: object) -> object:
         return _strip_empty_optional(value)
+
+    @field_validator("api_auth_tokens")
+    @classmethod
+    def _check_api_auth_tokens(cls, value: SecretStr | None) -> SecretStr | None:
+        if value is None:
+            return None
+        try:
+            payload = json.loads(value.get_secret_value())
+        except json.JSONDecodeError as exc:
+            raise ValueError(
+                "API_AUTH_TOKENS must be a JSON object mapping tokens to user IDs"
+            ) from exc
+        if not isinstance(payload, dict) or not payload:
+            raise ValueError("API_AUTH_TOKENS must be a non-empty JSON object")
+        for token, user_id in payload.items():
+            if (
+                not isinstance(token, str)
+                or len(token) < 16
+                or any(
+                    character.isspace() or not character.isprintable()
+                    for character in token
+                )
+            ):
+                raise ValueError(
+                    "API_AUTH_TOKENS keys must be tokens of at least 16 "
+                    "non-whitespace printable characters"
+                )
+            if (
+                not isinstance(user_id, str)
+                or not user_id
+                or user_id.strip() != user_id
+                or len(user_id) > 64
+            ):
+                raise ValueError(
+                    "API_AUTH_TOKENS values must be user IDs of 1..64 characters"
+                )
+        return value
+
+    def auth_token_map(self) -> dict[str, str]:
+        """Return the validated bearer-token -> user-id map without logging it."""
+        if self.api_auth_tokens is None:
+            return {}
+        payload = json.loads(self.api_auth_tokens.get_secret_value())
+        return {str(token): str(user_id) for token, user_id in payload.items()}
 
     @field_validator("local_llm_base_url", mode="before")
     @classmethod
@@ -205,6 +254,7 @@ class AppSettings(BaseSettings):
             "xai_api_key_configured": self.xai_api_key is not None,
             "local_llm_base_url": self.local_llm_base_url,
             "hf_token_configured": self.hf_token is not None,
+            "api_auth_tokens_configured": self.api_auth_tokens is not None,
             "model_call_retention_days": self.model_call_retention_days,
             "cassette_retention_days": self.cassette_retention_days,
             "max_upload_bytes": self.max_upload_bytes,

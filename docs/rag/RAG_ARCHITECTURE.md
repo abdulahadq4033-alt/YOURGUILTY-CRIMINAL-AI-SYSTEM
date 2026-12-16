@@ -51,3 +51,14 @@ class RetrievedPassage(BaseModel):
 Never returns counts of excluded results or reasons for exclusion.
 
 Implemented in `backend/yourguilty/case_intelligence/schemas.py`: `Citation` enforces a non-blank quote of at most 200 characters; `RetrievedPassage` rejects a citation whose `evidence_id` differs from the passage; `export_json_schemas()` returns the versioned `1.0` contract bundle for `ChunkMeta`, `Locator`, `Citation`, and `RetrievedPassage`.
+
+## Embedding service and index metadata (RAG-002)
+
+`backend/yourguilty/case_intelligence/embed/` defines the dense-embedding boundary:
+
+- `EmbeddingService.embed(texts, batch_size=None)` returns one vector per text in input order; `embed_query(text)` is the single-text convenience. Blank text, non-string items, wrong vector counts and wrong dimensions fail before a vector reaches an index.
+- `BGEM3EmbeddingService` wraps BGE-M3 (1024-d, 8192-token maximum, 512-token default) behind a lazy optional import. Install with `uv pip install -e '.[embeddings]'`; a missing backend raises an actionable error. Sparse lexical weights and ColBERT vectors are deferred to the lexical-index task.
+- Every collection records `EmbeddingIndexMetadata`: `model_id`, pinned `model_version`, `dimension`, `normalized`, `dtype`, `max_length` and schema `1.0`. `require_compatible()` raises on a dimension, model, version, normalization or schema mismatch, so an index is never written with a different vector space. Changing the embedder requires a re-index.
+- `BGE_M3_AUDITED_REVISION` (`5617a9f6...`) is the snapshot audited on 2026-12-16. FlagEmbedding does not reliably forward `revision`, so pin the weights at deployment by pre-fetching that snapshot and passing its local path as `model_id`.
+- Memory: AUD-002 measured a 4 GiB GPU. Load the embedder and reranker sequentially; `unload()` drops the model and clears the CUDA cache. Use fp16 on CUDA and fp32 on CPU.
+- Determinism: CPU output is stable for the same model revision and input; GPU output is reproducible within floating-point tolerance, not guaranteed bit-identical. Tests use an injected deterministic backend. The service never logs or caches input text; callers authorize evidence first, and query results are never cached across principals.

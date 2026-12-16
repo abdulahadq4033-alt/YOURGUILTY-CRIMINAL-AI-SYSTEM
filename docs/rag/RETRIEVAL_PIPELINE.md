@@ -21,6 +21,8 @@ def retrieve(req) -> RetrievalResponse
 7. **Context assembly**: expand with neighbor chunks and document header (contextual retrieval: prepend `[doc title | source type | page/time | owner label-safe]`), merge adjacent passages, de-duplicate, token budget.
 8. **Citations**: build `Citation(evidence_id, locator, quote≤200 chars)`; verify quote ∈ source text; derived items marked with extractor confidence.
 
+**Embedding metadata (RAG-002):** dense vectors come from `EmbeddingService.embed(...)`. Before writing, compare the collection's `EmbeddingIndexMetadata` (`model_id`, pinned `model_version`, `dimension`, `normalized`, schema) with the service metadata; `require_compatible()` raises and blocks the write on any mismatch. A model change requires a full re-index. On the 4 GiB GPU, load the embedder and reranker sequentially and call `unload()` between stages (AUD-002).
+
 ## Specialized retrieval
 - **Claim-oriented**: `ClaimQuery{claim_id, text, type, entities, time_ref, intent}`. Intent `support` retrieves passages entailing/aligned with claim; `contradict` retrieves passages with the same entity/time/place and conflicting attribute (query expansion with negation/alternatives, and structured filters on entity & time); `contextualize` retrieves neighbors and corroborating background. Results typed `RetrievedPassage` + relation hint (retrieval hint, not a judgment).
 - **Temporal**: filter/boost on `event_time` ranges, with separate fields for original/displayed times; supports "before/after/between"; uses time-confidence and clock-offset hypotheses (EVIDENCE_PROVENANCE).

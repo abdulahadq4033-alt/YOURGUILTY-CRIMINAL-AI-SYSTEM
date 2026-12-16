@@ -6,7 +6,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 
 | Phase | Tasks | Completed | MVP tasks | Blocked |
 |---|---|---|---|---|
-| 00 repository-audit | 18 | 2 | 16 | 0 |
+| 00 repository-audit | 18 | 3 | 16 | 0 |
 | 01 foundation | 7 | 6 | 7 | 0 |
 | 02 database | 13 | 12 | 12 | 0 |
 | 03 evidence-ingestion | 15 | 9 | 11 | 0 |
@@ -30,7 +30,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 |---|---|---|---|---|---|---|
 | [TASK-AUD-001](phase-00-repository-audit/TASK-AUD-001-inventory-repository-and-development-tooling.md) | Inventory repository and development tooling | HIGH | MVP | SMALL | — | COMPLETED |
 | [TASK-AUD-002](phase-00-repository-audit/TASK-AUD-002-verify-hardware-and-toolchain-baseline.md) | Verify hardware and toolchain baseline | HIGH | MVP | SMALL | AUD-001 | NOT_STARTED |
-| [TASK-AUD-003](phase-00-repository-audit/TASK-AUD-003-verify-licenses-versions-and-install-needs-of-listed-reposit.md) | Verify licenses, versions and install needs of listed repositories | HIGH | MVP | MEDIUM | AUD-001 | NOT_STARTED |
+| [TASK-AUD-003](phase-00-repository-audit/TASK-AUD-003-verify-licenses-versions-and-install-needs-of-listed-reposit.md) | Verify licenses, versions and install needs of listed repositories | HIGH | MVP | MEDIUM | AUD-001 | COMPLETED |
 | [TASK-AUD-004](phase-00-repository-audit/TASK-AUD-004-verify-dataset-access-and-schemas-no-bulk-download.md) | Verify dataset access and schemas (no bulk download) | MEDIUM | RESEARCH | MEDIUM | AUD-001 | NOT_STARTED |
 | [TASK-AUD-005](phase-00-repository-audit/TASK-AUD-005-resolve-the-kaggle-notebook-s-real-data-sources.md) | Resolve the Kaggle notebook's real data sources | LOW | RESEARCH | SMALL | AUD-001 | NOT_STARTED |
 | [TASK-AUD-006](phase-00-repository-audit/TASK-AUD-006-dry-run-agy-workflow-on-the-documentation.md) | Dry-run AGY workflow on the documentation | HIGH | MVP | SMALL | AUD-001 | COMPLETED |

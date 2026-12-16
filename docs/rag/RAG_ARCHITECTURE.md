@@ -49,3 +49,5 @@ class RetrievedPassage(BaseModel):
     citation: Citation               # verified (quote found in source)
 ```
 Never returns counts of excluded results or reasons for exclusion.
+
+Implemented in `backend/yourguilty/case_intelligence/schemas.py`: `Citation` enforces a non-blank quote of at most 200 characters; `RetrievedPassage` rejects a citation whose `evidence_id` differs from the passage; `export_json_schemas()` returns the versioned `1.0` contract bundle for `ChunkMeta`, `Locator`, `Citation`, and `RetrievedPassage`.

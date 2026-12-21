@@ -1,6 +1,6 @@
 # TASK-HAR-001: AgentPolicy, ExecutionLimits and policy registry format
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 6
 Scope: MVP
@@ -28,7 +28,7 @@ backend/yourguilty/harness/policy.py, config/policies/
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Invalid policy rejected with clear errors
+- [x] Invalid policy rejected with clear errors
 
 ## Testing Requirements
 Schema tests. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -40,4 +40,17 @@ Update agents/SHARED_AGENT_HARNESS.md, providers/MODEL_PROVIDERS.md where behavi
 No provider-specific code outside providers/; keys server-side; contexts principal-scoped.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented `AgentPolicy`, `ExecutionLimits`, `MemoryAccessPolicy`, `PolicyRegistry`, JSON/YAML loader, and initial placeholder policies for all 7 roles.
+
+- **Files changed:**
+  - `backend/yourguilty/harness/policy.py`: Added frozen `extra="forbid"` models (`AgentPolicy`, `ExecutionLimits`, `MemoryAccessPolicy` with `can_read_other_principals: Literal[False]`), `PolicyRegistry`, `PolicyValidationError`, `load_policy_file`, and `load_policy_directory` with human-readable error formatting (JSON via stdlib; YAML lazily via PyYAML when installed).
+  - `backend/yourguilty/harness/__init__.py`: Re-exported policy symbols.
+  - `config/policies/{judge,prosecutor,defense,detective,witness,suspect,juror}.json`: Initial validated placeholder role policies.
+  - `backend/tests/test_harness_policy.py`: 8 unit tests verifying all 7 role policies load cleanly and invalid policies (unknown fields, invalid enums, non-positive limits, `can_read_other_principals: true`, malformed JSON, duplicate IDs, missing files, unsupported extensions) fail with clear errors.
+  - `docs/agents/SHARED_AGENT_HARNESS.md`: Documented implemented policy schemas and registry location.
+- **Verification:**
+  - `uv --directory backend run --no-sync ruff check .` → `All checks passed!`
+  - `uv --directory backend run --no-sync lint-imports --no-cache` → `7 kept, 0 broken` (142 files, 645 dependencies).
+  - `uv --directory backend run --no-sync pytest -q --tb=short tests/test_harness_policy.py` → `8 passed in 1.09s`.
+- **Deviations:** Placeholder policies use JSON instead of YAML so zero new dependencies are required; loader also supports `.yaml`/`.yml` when PyYAML is installed.
+- **Open issues:** None. Note: `TASK-HAR-002` depends on `TASK-AUD-007` (currently `NOT_STARTED`).

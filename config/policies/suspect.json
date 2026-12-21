@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "pol_suspect_v1",
+  "version": "1.0",
+  "role": "suspect",
+  "prompt_template_id": "suspect.default.v1",
+  "model_profile": "mid-structured",
+  "allowed_actions": [
+    "give_testimony",
+    "pass"
+  ],
+  "allowed_phases": [
+    "SUSPECT_INTERVIEW",
+    "DEFENSE_CASE"
+  ],
+  "allowed_tools": [],
+  "local_only": false,
+  "limits": {
+    "max_attempts": 2,
+    "max_retrieval_rounds": 0,
+    "max_tool_calls": 0,
+    "max_input_tokens": 8000,
+    "max_output_tokens": 1024,
+    "timeout_seconds": 25.0
+  },
+  "memory": {
+    "namespace": "suspect_private",
+    "can_read_own": true,
+    "can_write_own": true,
+    "can_read_other_principals": false
+  },
+  "description": "Placeholder MVP policy for Suspect agents."
+}

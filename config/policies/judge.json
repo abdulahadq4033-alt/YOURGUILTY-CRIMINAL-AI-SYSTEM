@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "pol_judge_v1",
+  "version": "1.0",
+  "role": "judge",
+  "prompt_template_id": "judge.default.v1",
+  "model_profile": "strong-reasoning",
+  "allowed_actions": [
+    "rule_on_objection",
+    "rule_on_admissibility",
+    "deliver_verdict",
+    "issue_court_order",
+    "request_phase_change",
+    "pass"
+  ],
+  "allowed_phases": [
+    "OPENING_STATEMENTS",
+    "PROSECUTION_CASE",
+    "DEFENSE_CASE",
+    "CLOSING_ARGUMENTS",
+    "JUDICIAL_DECISION",
+    "VERDICT_REPORT"
+  ],
+  "allowed_tools": [
+    "search_evidence",
+    "get_court_rules",
+    "get_claim_history"
+  ],
+  "local_only": false,
+  "limits": {
+    "max_attempts": 2,
+    "max_retrieval_rounds": 3,
+    "max_tool_calls": 6,
+    "max_input_tokens": 24000,
+    "max_output_tokens": 2048,
+    "timeout_seconds": 45.0
+  },
+  "memory": {
+    "namespace": "judge_private",
+    "can_read_own": true,
+    "can_write_own": true,
+    "can_read_other_principals": false
+  },
+  "description": "Placeholder MVP policy for the Judge role."
+}

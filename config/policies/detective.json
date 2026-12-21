@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "pol_detective_v1",
+  "version": "1.0",
+  "role": "detective",
+  "prompt_template_id": "detective.default.v1",
+  "model_profile": "mid-structured",
+  "allowed_actions": [
+    "submit_investigation_report",
+    "give_testimony",
+    "pass"
+  ],
+  "allowed_phases": [
+    "PRETRIAL_INVESTIGATION",
+    "PROSECUTION_CASE",
+    "DEFENSE_CASE"
+  ],
+  "allowed_tools": [
+    "search_evidence",
+    "compare_statements"
+  ],
+  "local_only": false,
+  "limits": {
+    "max_attempts": 2,
+    "max_retrieval_rounds": 3,
+    "max_tool_calls": 6,
+    "max_input_tokens": 16000,
+    "max_output_tokens": 1536,
+    "timeout_seconds": 30.0
+  },
+  "memory": {
+    "namespace": "detective_private",
+    "can_read_own": true,
+    "can_write_own": true,
+    "can_read_other_principals": false
+  },
+  "description": "Placeholder MVP policy for the Detective role."
+}

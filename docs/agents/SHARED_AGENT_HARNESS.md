@@ -14,6 +14,8 @@ One execution framework for all LLM agents. Package `harness/`. The harness neve
 | Guardrails | Input wrapping of untrusted text, output scanning for ID formats not in the authorized set, banned-content checks; hidden-truth canary scan |
 | RetrievalIntegration | Calls `case_intelligence.retrieve(principal, query, intent)` — never a vector DB directly |
 | ExecutionLimits | Token/call/time budgets per turn; retrieval round cap (default 3) |
+
+Policy schemas and loader are implemented in `backend/yourguilty/harness/policy.py` (`AgentPolicy`, `ExecutionLimits`, `MemoryAccessPolicy`, `PolicyRegistry`, `load_policy_file`, `load_policy_directory`, `PolicyValidationError`). Initial placeholder JSON policies for all 7 core roles live in `config/policies/*.json`. `MemoryAccessPolicy.can_read_other_principals` is structurally locked to `False`.
 | ErrorHandling | Typed errors (ProviderTimeout, SchemaFailure, RejectedAction); orchestrator decides retry/pass/escalate |
 | Logging & Evaluation | `model_calls` rows, trace spans, prompt hashes, record/replay cassettes |
 

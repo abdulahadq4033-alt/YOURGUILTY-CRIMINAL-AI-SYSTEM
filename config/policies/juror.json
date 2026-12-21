@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "pol_juror_v1",
+  "version": "1.0",
+  "role": "juror",
+  "prompt_template_id": "juror.default.v1",
+  "model_profile": "mid-structured",
+  "allowed_actions": [
+    "cast_verdict_vote",
+    "pass"
+  ],
+  "allowed_phases": [
+    "JURY_INDEPENDENT_VOTE",
+    "JURY_DELIBERATION"
+  ],
+  "allowed_tools": [
+    "get_claim_history"
+  ],
+  "local_only": false,
+  "limits": {
+    "max_attempts": 2,
+    "max_retrieval_rounds": 2,
+    "max_tool_calls": 4,
+    "max_input_tokens": 16000,
+    "max_output_tokens": 1024,
+    "timeout_seconds": 30.0
+  },
+  "memory": {
+    "namespace": "juror_private",
+    "can_read_own": true,
+    "can_write_own": true,
+    "can_read_other_principals": false
+  },
+  "description": "Placeholder MVP policy for isolated Juror agents."
+}

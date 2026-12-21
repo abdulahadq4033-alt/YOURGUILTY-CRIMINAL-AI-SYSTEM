@@ -1,0 +1,61 @@
+# Model Capability Registry (TASK-AUD-007)
+# All fields remain `unknown` / `null` (UNVERIFIED) until live probes are run
+# with owner-supplied credentials via `scripts/probe_providers.py`.
+schema_version: "1.0"
+models:
+  - id: groq-main
+    provider: groq
+    base_url: "https://api.groq.com/openai/v1"
+    model: null
+    api_key_env: GROQ_API_KEY
+    context_window: null
+    structured:
+      native_schema: unknown
+      json_mode: unknown
+    tools: unknown
+    vision: unknown
+    price_per_mtok:
+      in: null
+      out: null
+    rate_limits:
+      rpm: null
+      tpm: null
+    probe_status: UNVERIFIED
+
+  - id: xai-main
+    provider: xai
+    base_url: "https://api.x.ai/v1"
+    model: null
+    api_key_env: XAI_API_KEY
+    context_window: null
+    structured:
+      native_schema: unknown
+      json_mode: unknown
+    tools: unknown
+    vision: unknown
+    price_per_mtok:
+      in: null
+      out: null
+    rate_limits:
+      rpm: null
+      tpm: null
+    probe_status: UNVERIFIED
+
+  - id: local-llama
+    provider: local
+    base_url: null
+    model: null
+    api_key_env: null
+    context_window: null
+    structured:
+      native_schema: unknown
+      json_mode: unknown
+    tools: unknown
+    vision: unknown
+    price_per_mtok:
+      in: 0.0
+      out: 0.0
+    rate_limits:
+      rpm: null
+      tpm: null
+    probe_status: UNVERIFIED

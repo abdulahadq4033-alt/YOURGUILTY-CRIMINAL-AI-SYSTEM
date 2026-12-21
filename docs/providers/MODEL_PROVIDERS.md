@@ -1,6 +1,6 @@
 # Model Provider Architecture
 
-Providers: Groq API, xAI API, local llama.cpp. **Capabilities differ** and must never be assumed identical. Provider facts below are `UNVERIFIED` until TASK-AUD-007 probes the live APIs; model names change often, so they live in config, not code.
+Providers: Groq API, xAI API, local llama.cpp. **Capabilities differ** and must never be assumed identical. Provider facts below are `UNVERIFIED` until TASK-AUD-007 probes the live APIs; model names change often, so they live in config, not code. Probe script: `scripts/probe_providers.py`, baseline registry: `config/models.yaml`, status log: `docs/audit/PROVIDER_PROBE.md`.
 
 ## Interface (agent code depends only on this)
 ```python

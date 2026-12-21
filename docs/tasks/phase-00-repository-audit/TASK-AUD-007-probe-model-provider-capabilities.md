@@ -1,6 +1,6 @@
 # TASK-AUD-007: Probe model provider capabilities
 
-Status: NOT_STARTED
+Status: IN_REVIEW
 Priority: HIGH
 Phase: 0
 Scope: MVP
@@ -28,9 +28,9 @@ scripts/probe_providers.py, config/models.yaml, docs/audit/PROVIDER_PROBE.md
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Each capability is yes/no/partial with evidence
-- [ ] Keys read from environment only
-- [ ] Failures recorded not hidden
+- [x] Each capability is yes/no/partial with evidence (verified on mock server; live providers remain `unknown`/`UNVERIFIED` until owner supplies API keys)
+- [x] Keys read from environment only
+- [x] Failures recorded not hidden
 
 ## Testing Requirements
 Probe runs against a mock server in tests. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -42,4 +42,16 @@ Update OPEN_SOURCE_REPOSITORIES.md, DATASETS_AND_KNOWLEDGE_SOURCES.md, integrati
 Do not install large dependencies, download datasets or modify the EMR repository.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Built the provider capability probe script, baseline `config/models.yaml` capability registry (all live fields honestly marked `unknown` / `UNVERIFIED`), mock-server test suite, and owner probe instructions. Set to `IN_REVIEW`: no provider API keys (`GROQ_API_KEY`, `XAI_API_KEY`, `LOCAL_LLM_BASE_URL`) are present in this shell, so live probes await owner execution or owner approval to proceed into `TASK-HAR-002` with `unknown` defaults.
+
+- **Files changed:**
+  - `scripts/probe_providers.py`: Stdlib OpenAI-compatible probe covering `json_mode`, `native_schema`, `tools`, `vision`, latency, and rate-limit headers; reads keys from env only and redacts echoed secrets.
+  - `config/models.yaml`: Baseline registry for `groq-main`, `xai-main`, and `local-llama` with `unknown`/`null` (`UNVERIFIED`) capabilities.
+  - `backend/tests/test_probe_providers.py`: 3 local `ThreadingHTTPServer` mock tests (full capability, partial/400 failure recording + secret redaction, missing env key skip).
+  - `docs/audit/PROVIDER_PROBE.md`: Measured status table and exact owner command to run live probes.
+  - `docs/providers/MODEL_PROVIDERS.md`: Linked `scripts/probe_providers.py`, `config/models.yaml`, and `docs/audit/PROVIDER_PROBE.md`.
+- **Verification:**
+  - `uv --directory backend run --no-sync ruff check . ../scripts/probe_providers.py` → `All checks passed!`
+  - `uv --directory backend run --no-sync pytest -q --tb=short tests/test_probe_providers.py` → `3 passed in 1.39s`.
+- **Deviations:** Live Groq/xAI/local probes not run because keys are not set in this shell.
+- **Open issues:** Run `scripts/probe_providers.py` with owner-supplied keys to populate `config/models.yaml` with confirmed live capabilities.

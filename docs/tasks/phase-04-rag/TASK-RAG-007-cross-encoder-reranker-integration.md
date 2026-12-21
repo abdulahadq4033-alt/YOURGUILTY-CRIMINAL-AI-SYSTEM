@@ -1,6 +1,6 @@
 # TASK-RAG-007: Cross-encoder reranker integration
 
-Status: IN_REVIEW
+Status: COMPLETED
 Priority: MEDIUM
 Phase: 4
 Scope: MVP

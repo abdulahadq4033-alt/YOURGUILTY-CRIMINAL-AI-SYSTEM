@@ -1,6 +1,6 @@
 # TASK-RAG-008: Permission-aware retrieval service
 
-Status: IN_REVIEW
+Status: COMPLETED
 Priority: HIGH
 Phase: 4
 Scope: MVP

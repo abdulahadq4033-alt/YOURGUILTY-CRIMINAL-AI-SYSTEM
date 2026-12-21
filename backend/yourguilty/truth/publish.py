@@ -19,13 +19,11 @@ from datetime import datetime
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from yourguilty.domain.ids import EvidenceId, PrincipalId
-from yourguilty.store.models.access import EvidenceGrantRow
 from yourguilty.store.models.core import CaseCharacterRow, CaseRow
-from yourguilty.store.models.evidence import EvidenceRow
+from yourguilty.store.repositories.publish import ensure_active_grant, ensure_evidence_item
 from yourguilty.truth.schemas import (
     HIDDEN_ONLY_FIELD_NAMES,
     CaseBundle,
@@ -268,23 +266,20 @@ def publish_case_bundle(
                 )
             )
 
-    # 3. Evidence rows.
+    # 3. Evidence metadata rows (delegated to store/repositories/publish.py per DB-009).
     evidence_ids: list[EvidenceId] = []
     for item in bundle.evidence:
         evidence_ids.append(item.evidence_id)
-        if app_session.get(EvidenceRow, item.evidence_id) is None:
-            app_session.add(
-                EvidenceRow(
-                    id=item.evidence_id,
-                    case_id=bundle.case_id,
-                    kind=item.kind,
-                    title=item.title,
-                    media_type=item.media_type.value,
-                    owner_principal_id=item.owner_principal_id,
-                    current_version_id=None,
-                    created_by=created_by,
-                )
-            )
+        ensure_evidence_item(
+            app_session,
+            evidence_id=item.evidence_id,
+            case_id=bundle.case_id,
+            kind=item.kind,
+            title=item.title,
+            media_type=item.media_type.value,
+            owner_principal_id=item.owner_principal_id,
+            created_by=created_by,
+        )
 
     app_session.flush()
 
@@ -294,24 +289,12 @@ def publish_case_bundle(
         bundle.initial_distribution.grants_by_principal.items()
     ):
         for ev_id in sorted(set(ev_ids)):
-            existing_grant = app_session.execute(
-                select(EvidenceGrantRow).where(
-                    EvidenceGrantRow.evidence_id == ev_id,
-                    EvidenceGrantRow.principal_id == principal_id,
-                    EvidenceGrantRow.revoked_at.is_(None),
-                )
-            ).scalar_one_or_none()
-            if existing_grant is None:
-                app_session.add(
-                    EvidenceGrantRow(
-                        id=_grant_id(bundle.case_id, ev_id, principal_id),
-                        evidence_id=ev_id,
-                        principal_id=principal_id,
-                        granted_by_event_id=None,
-                        revoked_at=None,
-                        revoked_by_event_id=None,
-                    )
-                )
+            if ensure_active_grant(
+                app_session,
+                grant_id=_grant_id(bundle.case_id, ev_id, principal_id),
+                evidence_id=ev_id,
+                principal_id=principal_id,
+            ):
                 grant_count += 1
 
     app_session.commit()

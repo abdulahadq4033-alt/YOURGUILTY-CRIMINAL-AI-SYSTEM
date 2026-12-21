@@ -91,3 +91,11 @@ Implemented in `backend/yourguilty/case_intelligence/schemas.py`: `Citation` enf
 - **Active-generation filtering (`ING-006`) & annotations (`ING-015`):** `IndexingRepository` excludes superseded chunks (`supersedes_id`) when indexing, removes superseded point IDs on `reindex_evidence(...)`, and recomputes advisory `injection_suspect` annotations from chunk text into payload metadata.
 - **Lifecycle transitions (all audited via `ScopeManager`):** `handle_grant` / `handle_disclosure` copy to `private:<principal>`; `handle_submission` copies to `judge_review`; `handle_admission` copies to `record` (items appear on the record only after admission); `handle_grant_revoked` deletes from `private:<principal>` without erasing `record`.
 - **Audit sink & deferred scope:** `LoggingIndexAuditSink` emits identifier-only structured log records (no evidence text or queries). Derived observations (`obs_*`) defer to `TASK-RAG-015`, record-transcript points without `evidence_id` defer to `ORC-002`, and a durable DB audit table defers to Phase 07 (`GOV-*`).
+
+## Hybrid retrieval with Reciprocal Rank Fusion (RAG-006)
+
+`backend/yourguilty/case_intelligence/retrieval/hybrid.py` fuses dense and sparse lexical searches executed through `QdrantIndex`:
+
+- `reciprocal_rank_fusion(dense_hits, lexical_hits, k=60, dense_weight=1.0, lexical_weight=1.0)` computes `Σ weight_i / (k + rank_i)` with 1-based ranks, ignores duplicate `chunk_id` entries within a single list, and tie-breaks deterministically by `(-score, chunk_id)`.
+- `HybridRetriever.search(scope, query_text, allowed_evidence_ids, ...)` requires a typed `ScopeKey`, short-circuits to `[]` without embedding when `allowed_evidence_ids` is empty, runs both legs inside the same scoped collection, re-checks `case_id`/`scope_key`/`evidence_id` before fusion, and fails loudly (`CollectionMetadataError`) on legacy dense-only collections.
+- Placed in the existing `case_intelligence/retrieval/` package (instead of creating a duplicate `retrieve/` package). No exclusion counts or reasons are returned.

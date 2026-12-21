@@ -29,6 +29,8 @@ def retrieve(req) -> RetrievalResponse
 
 **Label-driven indexing (RAG-005):** `IndexingPipeline` never embeds or writes a chunk until a valid `AccessLabel` exists (`IndexingLabelError` otherwise). Only active unsuperseded chunks are indexed, `injection_suspect` annotations are recomputed, and grant/disclosure/submission/admission/revocation transitions delegate to `ScopeManager` with required `IndexAuditSink` records.
 
+**Hybrid RRF fusion (RAG-006):** `HybridRetriever.search(...)` runs both `QdrantIndex.search(...)` and `QdrantIndex.search_lexical(...)` over the same `ScopeKey` and fuses them via `reciprocal_rank_fusion(..., k=60)` with per-list deduplication and deterministic `(-score, chunk_id)` tie-breaking. Empty `allowed_evidence_ids` short-circuits before calling the embedder.
+
 ## Specialized retrieval
 - **Claim-oriented**: `ClaimQuery{claim_id, text, type, entities, time_ref, intent}`. Intent `support` retrieves passages entailing/aligned with claim; `contradict` retrieves passages with the same entity/time/place and conflicting attribute (query expansion with negation/alternatives, and structured filters on entity & time); `contextualize` retrieves neighbors and corroborating background. Results typed `RetrievedPassage` + relation hint (retrieval hint, not a judgment).
 - **Temporal**: filter/boost on `event_time` ranges, with separate fields for original/displayed times; supports "before/after/between"; uses time-confidence and clock-offset hypotheses (EVIDENCE_PROVENANCE).

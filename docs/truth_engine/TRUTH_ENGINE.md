@@ -32,6 +32,8 @@ Implemented in `backend/yourguilty/truth/schemas.py` (`TRUTH_SCHEMA_VERSION = "1
 ## Validation principle
 Deterministic validators are authoritative for: timeline order, spatial/travel feasibility, alibi overlaps, ID integrity, reference integrity, perception feasibility (a witness can only believe about events they could perceive or were told), evidence-origin linkage. The LLM evaluator may flag semantic problems; it cannot approve a case that fails deterministic checks and cannot override them.
 
+Timeline, place-graph, shortest-path travel feasibility (Floyd–Warshall), and alibi overlap checks are implemented in `backend/yourguilty/truth/validators/timeline.py` (`validate_timeline_and_world`, `compute_shortest_travel_seconds`, `ValidationIssue`, `ValidationReport`).
+
 ## Publication of authorized information
 `publish(bundle)` writes: public case brief; `evidence` rows + grants per `initial_distribution`; witness/suspect Knowledge Sheets (belief content without truth relation); lawyer initial workspace seeds; character public profiles. Publication log recorded in `truth.publication_log` with hashes.
 

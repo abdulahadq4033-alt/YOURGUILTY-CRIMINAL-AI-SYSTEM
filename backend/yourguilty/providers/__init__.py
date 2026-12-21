@@ -19,6 +19,7 @@ from .interface import (
     ToolSpec,
     Usage,
 )
+from .openai_compat import OpenAICompatProvider, ProviderQuirks
 from .registry import (
     CapabilityFlag,
     ModelProfile,
@@ -40,7 +41,9 @@ __all__ = [
     "MessageRole",
     "ModelProfile",
     "ModelRegistry",
+    "OpenAICompatProvider",
     "PricePerMTok",
+    "ProviderQuirks",
     "ProviderContentFilterError",
     "ProviderError",
     "ProviderRateLimitError",

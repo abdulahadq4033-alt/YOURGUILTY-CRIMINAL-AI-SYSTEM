@@ -21,6 +21,8 @@ Implemented in `backend/yourguilty/providers/interface.py` (`StructuredGenerator
 ## Modules (adjusted from the proposed file list)
 `provider_interface.py` · `capability_registry.py` + `model_registry.py` (one YAML: `models.yaml`) · `openai_compat_provider.py` (parametrized by base_url/quirks; serves xAI, Groq and `llama-server`, since all three expose OpenAI-style chat endpoints — `UNVERIFIED` per-provider quirks) · `local_provider.py` (llama.cpp specifics: GBNF grammar from JSON schema, `--mmproj` vision) · `model_router.py`. Separate `grok_provider.py`/`groq_provider.py` classes are created only if a quirk cannot be expressed in config.
 
+Implemented so far: `backend/yourguilty/providers/interface.py`, `backend/yourguilty/providers/registry.py`, and `backend/yourguilty/providers/openai_compat.py` (`OpenAICompatProvider`, `ProviderQuirks`, stdlib `urllib.request`, default `User-Agent` header for Groq Cloudflare compatibility, secret redaction, `local_only` guard, `native_schema`/`json_mode`/`prompted` selection).
+
 ## Capability registry entry
 ```yaml
 - id: groq-main

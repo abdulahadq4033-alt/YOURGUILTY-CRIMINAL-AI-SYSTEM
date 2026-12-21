@@ -82,3 +82,12 @@ Implemented in `backend/yourguilty/case_intelligence/schemas.py`: `Citation` enf
 - `QdrantIndex.search_lexical(scope, query_text, allowed_evidence_ids, limit=10)` enforces the identical `ScopeKey`, empty-allowed short-circuit, `build_scope_filter`, and row-level post-checks as dense `search(...)`.
 - `ScopeManager.copy_on_disclosure(...)` preserves both dense and lexical searchability while keeping the source scope intact.
 - Legacy dense-only collections (`enable_lexical=False`) continue supporting dense search and raise `CollectionMetadataError` on `search_lexical`.
+
+## Label-driven indexing pipeline (RAG-005)
+
+`backend/yourguilty/case_intelligence/index/pipeline.py` (backed by `store/repositories/indexing.py`) connects persisted extracted chunks to the scoped Qdrant index:
+
+- **Fail-closed label gate:** `IndexingPipeline.index_evidence(...)` validates every active chunk's `AccessLabel` before calling the embedder or writing to Qdrant. Missing, empty, malformed, or empty-`principals` labels raise `IndexingLabelError` with zero writes.
+- **Active-generation filtering (`ING-006`) & annotations (`ING-015`):** `IndexingRepository` excludes superseded chunks (`supersedes_id`) when indexing, removes superseded point IDs on `reindex_evidence(...)`, and recomputes advisory `injection_suspect` annotations from chunk text into payload metadata.
+- **Lifecycle transitions (all audited via `ScopeManager`):** `handle_grant` / `handle_disclosure` copy to `private:<principal>`; `handle_submission` copies to `judge_review`; `handle_admission` copies to `record` (items appear on the record only after admission); `handle_grant_revoked` deletes from `private:<principal>` without erasing `record`.
+- **Audit sink & deferred scope:** `LoggingIndexAuditSink` emits identifier-only structured log records (no evidence text or queries). Derived observations (`obs_*`) defer to `TASK-RAG-015`, record-transcript points without `evidence_id` defer to `ORC-002`, and a durable DB audit table defers to Phase 07 (`GOV-*`).

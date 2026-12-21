@@ -27,6 +27,8 @@ def retrieve(req) -> RetrievalResponse
 
 **Scoped lexical index (RAG-004):** lexical search shares the same per-scope Qdrant collection via named sparse vector `lexical` (`Modifier.IDF`) and a deterministic exact-token encoder (`lexical.py`). Compound tokens (`21:30`, `P-4`, `FIR-104/2025`, `2026-12-16`, `s.302`) stay intact. `QdrantIndex.search_lexical(...)` reuses the exact same `ScopeKey`, mandatory filter, empty-allowed short-circuit, and post-check pipeline as dense search.
 
+**Label-driven indexing (RAG-005):** `IndexingPipeline` never embeds or writes a chunk until a valid `AccessLabel` exists (`IndexingLabelError` otherwise). Only active unsuperseded chunks are indexed, `injection_suspect` annotations are recomputed, and grant/disclosure/submission/admission/revocation transitions delegate to `ScopeManager` with required `IndexAuditSink` records.
+
 ## Specialized retrieval
 - **Claim-oriented**: `ClaimQuery{claim_id, text, type, entities, time_ref, intent}`. Intent `support` retrieves passages entailing/aligned with claim; `contradict` retrieves passages with the same entity/time/place and conflicting attribute (query expansion with negation/alternatives, and structured filters on entity & time); `contextualize` retrieves neighbors and corroborating background. Results typed `RetrievedPassage` + relation hint (retrieval hint, not a judgment).
 - **Temporal**: filter/boost on `event_time` ranges, with separate fields for original/displayed times; supports "before/after/between"; uses time-confidence and clock-offset hypotheses (EVIDENCE_PROVENANCE).

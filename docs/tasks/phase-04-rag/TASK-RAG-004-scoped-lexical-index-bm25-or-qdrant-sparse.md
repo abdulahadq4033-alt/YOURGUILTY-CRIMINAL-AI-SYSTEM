@@ -1,6 +1,6 @@
 # TASK-RAG-004: Scoped lexical index (BM25 or Qdrant sparse)
 
-Status: IN_REVIEW
+Status: COMPLETED
 Priority: HIGH
 Phase: 4
 Scope: MVP

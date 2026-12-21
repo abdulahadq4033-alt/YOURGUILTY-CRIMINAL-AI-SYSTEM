@@ -116,7 +116,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | [TASK-RAG-013](phase-04-rag/TASK-RAG-013-context-assembly-citations-and-quote-verification.md) | Context assembly, citations and quote verification | HIGH | MVP | MEDIUM | RAG-008 | COMPLETED |
 | [TASK-RAG-014](phase-04-rag/TASK-RAG-014-agent-retrieval-policies.md) | Agent retrieval policies | HIGH | MVP | MEDIUM | RAG-012, RAG-013 | COMPLETED |
 | [TASK-RAG-015](phase-04-rag/TASK-RAG-015-cross-modal-retrieval-over-observations.md) | Cross-modal retrieval over observations | MEDIUM | POST_MVP | MEDIUM | RAG-008, ING-009 | NOT_STARTED |
-| [TASK-RAG-016](phase-04-rag/TASK-RAG-016-contradiction-detection-deterministic-checks-and-llm-candida.md) | Contradiction detection: deterministic checks and LLM candidates | HIGH | MVP | LARGE | RAG-011, HAR-006 | NOT_STARTED |
+| [TASK-RAG-016](phase-04-rag/TASK-RAG-016-contradiction-detection-deterministic-checks-and-llm-candida.md) | Contradiction detection: deterministic checks and LLM candidates | HIGH | MVP | LARGE | RAG-011, HAR-006 | COMPLETED |
 | [TASK-RAG-017](phase-04-rag/TASK-RAG-017-graph-based-retrieval-networkx.md) | Graph-based retrieval (NetworkX) | LOW | POST_MVP | MEDIUM | RAG-011 | NOT_STARTED |
 | [TASK-RAG-018](phase-04-rag/TASK-RAG-018-legal-knowledge-ingestion-filtered-open-india-law-subset.md) | Legal knowledge ingestion (filtered Open India Law subset) | LOW | POST_MVP | LARGE | RAG-005, AUD-004 | NOT_STARTED |
 | [TASK-RAG-019](phase-04-rag/TASK-RAG-019-rag-evaluation-tests-on-the-golden-case.md) | RAG evaluation tests on the golden case | MEDIUM | MVP | MEDIUM | RAG-014, TRU-007 | COMPLETED |

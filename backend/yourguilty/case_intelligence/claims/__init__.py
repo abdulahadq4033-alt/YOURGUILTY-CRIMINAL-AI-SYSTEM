@@ -1,5 +1,15 @@
 """Claim ledger services with source-intersection visibility."""
 
+from .contradictions import (
+    ContradictionDisagreement,
+    ContradictionFinding,
+    ContradictionKind,
+    ContradictionReport,
+    StructuredClaim,
+    compare_contradictions,
+    detect_rule_contradictions,
+    propose_llm_contradictions,
+)
 from .ledger import (
     ClaimEvidenceRecord,
     ClaimLedgerError,
@@ -15,5 +25,13 @@ __all__ = [
     "ClaimLedgerService",
     "ClaimRecord",
     "ClaimStatusChange",
+    "ContradictionDisagreement",
+    "ContradictionFinding",
+    "ContradictionKind",
+    "ContradictionReport",
     "PrincipalClaimView",
+    "StructuredClaim",
+    "compare_contradictions",
+    "detect_rule_contradictions",
+    "propose_llm_contradictions",
 ]

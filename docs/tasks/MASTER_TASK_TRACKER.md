@@ -161,11 +161,11 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | [TASK-HAR-007](phase-06-agent-harness/TASK-HAR-007-contextbuilder-principal-scoped.md) | ContextBuilder (principal-scoped) | HIGH | MVP | MEDIUM | DB-008, HAR-001 | COMPLETED |
 | [TASK-HAR-008](phase-06-agent-harness/TASK-HAR-008-scoped-memory-manager.md) | Scoped memory manager | HIGH | MVP | MEDIUM | DB-002, DB-008 | COMPLETED |
 | [TASK-HAR-009](phase-06-agent-harness/TASK-HAR-009-tool-registry-with-permission-scoping.md) | Tool registry with permission scoping | HIGH | MVP | MEDIUM | HAR-001, DB-008 | COMPLETED |
-| [TASK-HAR-010](phase-06-agent-harness/TASK-HAR-010-guardrails-untrusted-text-handling-and-output-scanning.md) | Guardrails: untrusted-text handling and output scanning | HIGH | MVP | MEDIUM | HAR-006, DB-010 | NOT_STARTED |
-| [TASK-HAR-011](phase-06-agent-harness/TASK-HAR-011-execution-limits-timeouts-and-error-taxonomy.md) | Execution limits, timeouts and error taxonomy | MEDIUM | MVP | SMALL | HAR-006 | NOT_STARTED |
-| [TASK-HAR-012](phase-06-agent-harness/TASK-HAR-012-model-call-logging-and-cassette-record-replay.md) | Model-call logging and cassette record/replay | HIGH | MVP | MEDIUM | DB-013, HAR-003 | NOT_STARTED |
+| [TASK-HAR-010](phase-06-agent-harness/TASK-HAR-010-guardrails-untrusted-text-handling-and-output-scanning.md) | Guardrails: untrusted-text handling and output scanning | HIGH | MVP | MEDIUM | HAR-006, DB-010 | COMPLETED |
+| [TASK-HAR-011](phase-06-agent-harness/TASK-HAR-011-execution-limits-timeouts-and-error-taxonomy.md) | Execution limits, timeouts and error taxonomy | MEDIUM | MVP | SMALL | HAR-006 | COMPLETED |
+| [TASK-HAR-012](phase-06-agent-harness/TASK-HAR-012-model-call-logging-and-cassette-record-replay.md) | Model-call logging and cassette record/replay | HIGH | MVP | MEDIUM | DB-013, HAR-003 | COMPLETED |
 | [TASK-HAR-013](phase-06-agent-harness/TASK-HAR-013-tracing-integration-with-redaction.md) | Tracing integration with redaction | LOW | OPTIONAL | MEDIUM | HAR-012 | NOT_STARTED |
-| [TASK-HAR-014](phase-06-agent-harness/TASK-HAR-014-harness-integration-test-with-fake-model.md) | Harness integration test with fake model | HIGH | MVP | MEDIUM | HAR-007, HAR-008, HAR-009, HAR-010, HAR-011, HAR-012 | NOT_STARTED |
+| [TASK-HAR-014](phase-06-agent-harness/TASK-HAR-014-harness-integration-test-with-fake-model.md) | Harness integration test with fake model | HIGH | MVP | MEDIUM | HAR-007, HAR-008, HAR-009, HAR-010, HAR-011, HAR-012 | COMPLETED |
 
 ## Phase 07 — Governance
 

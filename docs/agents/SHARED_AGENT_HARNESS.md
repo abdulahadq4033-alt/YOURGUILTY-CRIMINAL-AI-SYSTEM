@@ -20,12 +20,18 @@ Implemented in `backend/yourguilty/harness/tools.py` (`ToolRegistry`, `Registere
 
 Implemented in `backend/yourguilty/harness/structured.py` (`StructuredOutputEngine`, `StructuredGenerationOutcome`, `StructuredOutputError`, `DEFAULT_MAX_REPAIRS = 2`). Depends strictly on `StructuredGenerator` and feeds exact Pydantic validation errors back during bounded repair attempts.
 | Guardrails | Input wrapping of untrusted text, output scanning for ID formats not in the authorized set, banned-content checks; hidden-truth canary scan |
+
+Implemented in `backend/yourguilty/harness/guardrails.py` (`OutputGuard`, `GuardrailViolation`, `GuardrailViolationError`, `extract_domain_ids`). Blocks unauthorized `ev_`/`evv_`/`doc_`/`chk_`/`clm_`/`evt_`/`obs_`/`sub_`/`rul_` IDs and canary leaks without echoing canary values.
 | RetrievalIntegration | Calls `case_intelligence.retrieve(principal, query, intent)` — never a vector DB directly |
 | ExecutionLimits | Token/call/time budgets per turn; retrieval round cap (default 3) |
 
 Policy schemas and loader are implemented in `backend/yourguilty/harness/policy.py` (`AgentPolicy`, `ExecutionLimits`, `MemoryAccessPolicy`, `PolicyRegistry`, `load_policy_file`, `load_policy_directory`, `PolicyValidationError`). Initial placeholder JSON policies for all 7 core roles live in `config/policies/*.json`. `MemoryAccessPolicy.can_read_other_principals` is structurally locked to `False`.
 | ErrorHandling | Typed errors (ProviderTimeout, SchemaFailure, RejectedAction); orchestrator decides retry/pass/escalate |
+
+Implemented in `backend/yourguilty/harness/limits.py` (`TurnBudgetTracker`, `HarnessLimitExceededError`, `ErrorDisposition`, `map_error_to_signal`).
 | Logging & Evaluation | `model_calls` rows, trace spans, prompt hashes, record/replay cassettes |
+
+Implemented in `backend/yourguilty/harness/cassettes.py` (`CassetteGenerator`, `FileCassetteStore`, `CassetteMissError`, `compute_request_hash`, `redact_secrets`). Writes redacted JSON cassettes outside DB and hash/metadata-only `ModelCassetteRow`/`ModelCallRow` rows (DB-013).
 
 ## Turn execution (pseudocode)
 ```python

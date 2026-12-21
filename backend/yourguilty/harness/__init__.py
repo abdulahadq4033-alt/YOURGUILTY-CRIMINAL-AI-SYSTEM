@@ -1,5 +1,13 @@
 """Shared agent harness package."""
 
+from .cassettes import (
+    CassetteGenerator,
+    CassetteMissError,
+    CassetteMode,
+    FileCassetteStore,
+    compute_request_hash,
+    redact_secrets,
+)
 from .context import (
     UNTRUSTED_DATA_NOTICE,
     AuthorizedSnippet,
@@ -7,6 +15,20 @@ from .context import (
     ContextBuilder,
     ContextBuildRequest,
     wrap_untrusted_text,
+)
+from .guardrails import (
+    CanaryHook,
+    GuardrailViolation,
+    GuardrailViolationError,
+    OutputGuard,
+    extract_domain_ids,
+)
+from .limits import (
+    ErrorDisposition,
+    HarnessLimitExceededError,
+    OrchestratorSignal,
+    TurnBudgetTracker,
+    map_error_to_signal,
 )
 from .memory import (
     CrossPrincipalMemoryError,
@@ -50,13 +72,24 @@ __all__ = [
     "AgentPolicy",
     "AuthorizedSnippet",
     "BuiltContext",
+    "CanaryHook",
+    "CassetteGenerator",
+    "CassetteMissError",
+    "CassetteMode",
     "ContextBuildRequest",
     "ContextBuilder",
     "CrossPrincipalMemoryError",
+    "ErrorDisposition",
     "ExecutionLimits",
+    "FileCassetteStore",
+    "GuardrailViolation",
+    "GuardrailViolationError",
+    "HarnessLimitExceededError",
     "MemoryAccessPolicy",
     "MemoryEntry",
     "MemoryKind",
+    "OrchestratorSignal",
+    "OutputGuard",
     "PolicyRegistry",
     "PolicyValidationError",
     "RegisteredTool",
@@ -73,7 +106,12 @@ __all__ = [
     "ToolRegistry",
     "ToolResult",
     "ToolResultKind",
+    "TurnBudgetTracker",
+    "compute_request_hash",
+    "extract_domain_ids",
     "load_policy_directory",
     "load_policy_file",
+    "map_error_to_signal",
+    "redact_secrets",
     "wrap_untrusted_text",
 ]

@@ -1,6 +1,6 @@
 # TASK-HAR-011: Execution limits, timeouts and error taxonomy
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: MEDIUM
 Phase: 6
 Scope: MVP
@@ -28,7 +28,7 @@ backend/yourguilty/harness/limits.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Limits enforced and reported
+- [x] Limits enforced and reported
 
 ## Testing Requirements
 Tests. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -40,4 +40,9 @@ Update agents/SHARED_AGENT_HARNESS.md, providers/MODEL_PROVIDERS.md where behavi
 No provider-specific code outside providers/; keys server-side; contexts principal-scoped.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented `TurnBudgetTracker`, `HarnessLimitExceededError`, `ErrorDisposition`, and deterministic `map_error_to_signal` (`retry` / `pass` / `escalate`) mapping.
+
+- **Files changed:** `backend/yourguilty/harness/limits.py`, `backend/yourguilty/harness/__init__.py`, `backend/tests/harness/test_turn.py`, `docs/agents/SHARED_AGENT_HARNESS.md`.
+- **Verification:** `ruff check .` passed · `lint-imports --no-cache` `7 kept, 0 broken` (153 files, 739 deps) · `pytest tests/harness/test_turn.py` → `4 passed in 1.32s`.
+- **Deviations:** None.
+- **Open issues:** None.

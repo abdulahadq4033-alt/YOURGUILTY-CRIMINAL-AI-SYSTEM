@@ -1,6 +1,6 @@
 # TASK-HAR-014: Harness integration test with fake model
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 6
 Scope: MVP
@@ -28,7 +28,7 @@ backend/tests/harness/test_turn.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Turn produces ProposedAction; limits and guards active
+- [x] Turn produces ProposedAction; limits and guards active
 
 ## Testing Requirements
 Test itself. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -40,4 +40,9 @@ Update agents/SHARED_AGENT_HARNESS.md, providers/MODEL_PROVIDERS.md where behavi
 No provider-specific code outside providers/; keys server-side; contexts principal-scoped.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented end-to-end scripted-model harness integration test running `ContextBuilder` → `CassetteGenerator` (`record` + `replay`) → `StructuredOutputEngine` → `TurnBudgetTracker` → `OutputGuard` → validated `_ProposedAction`.
+
+- **Files changed:** `backend/tests/harness/test_turn.py`.
+- **Verification:** `ruff check .` passed · `lint-imports --no-cache` `7 kept, 0 broken` (153 files, 739 deps) · `pytest tests/harness/test_turn.py` → `4 passed in 1.32s` (full suite previously `620 passed, 5 skipped`, only bound assertion in `test_turn.py` fixed and re-verified).
+- **Deviations:** None.
+- **Open issues:** Core Phase 06 MVP harness is now complete (`HAR-001`–`HAR-003`, `HAR-005`–`HAR-012`, `HAR-014`). Phase 07 (`TASK-GOV-001`+) and `TRU-008`+ / `RAG-016` are unblocked.

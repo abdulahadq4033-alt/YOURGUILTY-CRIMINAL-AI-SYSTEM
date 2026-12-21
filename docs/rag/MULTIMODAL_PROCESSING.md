@@ -15,6 +15,8 @@ Text-layer pages then pass through ING-006 (`case_intelligence/ingest/chunk.py`)
 ## Images
 OCR (text), caption/scene description via a vision model (capability-checked provider or local VLM), EXIF extraction (timestamps, device) kept as separate metadata, original reference. Output observations are **derived** with extractor confidence.
 
+Implemented in `backend/yourguilty/case_intelligence/ingest/image.py` (`ING-007`): pure-stdlib JPEG APP1 EXIF parser (`extract_exif_metadata`, supports little- and big-endian TIFF/IFD0/ExifIFD with bounds checks), `VisionCaptioner` port with `StubVisionCaptioner` and fail-closed `UnavailableVisionCaptioner`, and `process_image_evidence()` producing derived `ocr`/`caption` `Observation` records with inherited labels, extractor provenance, confidence, and `TimeSet(recorded_at=exif.recorded_at, uploaded_at=..., event_time=None)` (camera metadata never conflated with `event_time`).
+
 ## OCR fallback pipeline (ING-005)
 Implemented in `backend/yourguilty/case_intelligence/ingest/ocr.py`: `OcrEngine` interface, subprocess-bounded `TesseractOcrEngine` (parses TSV output via `parse_tesseract_tsv` for real per-word confidence, validates language codes against flag injection, enforces timeout and byte limits), lazy `PaddleOcrEngine` placeholder (model-weight licenses remain `UNVERIFIED`), and `run_ocr_fallback` (leaves native text-layer pages untouched as `original`, marks OCR pages `derived`, flags `< low_confidence_threshold` as `LOW_CONFIDENCE`, and marks missing page images `FAILED` without fabricating text). Live Tesseract binary execution remains `UNVERIFIED` until Tesseract 5.x is installed locally.
 

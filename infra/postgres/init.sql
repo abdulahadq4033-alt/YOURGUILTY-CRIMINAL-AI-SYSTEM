@@ -19,6 +19,8 @@ WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'readonly_eval')\gexec
 -- Application schema permissions (`app` owns runtime migrations in `public`)
 GRANT USAGE, CREATE ON SCHEMA public TO app;
 GRANT USAGE ON SCHEMA public TO readonly_eval;
+ALTER DEFAULT PRIVILEGES FOR ROLE app IN SCHEMA public
+    GRANT SELECT ON TABLES TO readonly_eval;
 
 -- Isolated Hidden Truth schema (`truth_rw` only; `app` has zero privileges)
 CREATE SCHEMA IF NOT EXISTS truth AUTHORIZATION truth_rw;

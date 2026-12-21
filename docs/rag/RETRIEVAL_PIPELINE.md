@@ -35,6 +35,8 @@ def retrieve(req) -> RetrievalResponse
 
 **Permission-aware entry point (RAG-008):** `PermissionAwareRetrievalService.retrieve(...)` enforces the full `scope → hybrid search → can_read_chunk → optional rerank → can_read_chunk` pipeline. Unauthorized/empty callers receive an identical empty `RetrievalResponse` with no exclusion counts or reasons (`INV-01`, `INV-02`, `INV-11`). Agents are barred from importing `case_intelligence.index` or `qdrant_client` by `backend/.importlinter`.
 
+**Temporal retrieval (RAG-010):** `TemporalRetriever.retrieve(...)` delegates solely to `PermissionAwareRetrievalService`, evaluates `TimeWindow` against `TimeModelBundle` (or extracted text timestamps) using `ING-008` clock-offset hypotheses (`resolve_time_correction`), boosts matched hits deterministically, and returns `displayed_time` and `corrected_time` side by side.
+
 ## Specialized retrieval
 - **Claim-oriented**: `ClaimQuery{claim_id, text, type, entities, time_ref, intent}`. Intent `support` retrieves passages entailing/aligned with claim; `contradict` retrieves passages with the same entity/time/place and conflicting attribute (query expansion with negation/alternatives, and structured filters on entity & time); `contextualize` retrieves neighbors and corroborating background. Results typed `RetrievedPassage` + relation hint (retrieval hint, not a judgment).
 - **Temporal**: filter/boost on `event_time` ranges, with separate fields for original/displayed times; supports "before/after/between"; uses time-confidence and clock-offset hypotheses (EVIDENCE_PROVENANCE).

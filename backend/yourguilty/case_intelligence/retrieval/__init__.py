@@ -31,6 +31,14 @@ from .service import (
     RetrievalResponse,
     resolve_scopes_for_principal,
 )
+from .temporal import (
+    MatchedBy,
+    TemporalHit,
+    TemporalMatch,
+    TemporalResponse,
+    TemporalRetriever,
+    TimeWindow,
+)
 
 __all__ = [
     "BGE_RERANKER_DEFAULT_BATCH_SIZE",
@@ -43,6 +51,7 @@ __all__ = [
     "BGEReranker",
     "FusedHit",
     "HybridRetriever",
+    "MatchedBy",
     "NoOpReranker",
     "PermissionAwareRetrievalService",
     "RerankBackendError",
@@ -56,6 +65,11 @@ __all__ = [
     "RetrievalHit",
     "RetrievalRequest",
     "RetrievalResponse",
+    "TemporalHit",
+    "TemporalMatch",
+    "TemporalResponse",
+    "TemporalRetriever",
+    "TimeWindow",
     "reciprocal_rank_fusion",
     "resolve_scopes_for_principal",
 ]

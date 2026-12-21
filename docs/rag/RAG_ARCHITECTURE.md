@@ -115,3 +115,11 @@ Implemented in `backend/yourguilty/case_intelligence/schemas.py`: `Citation` enf
 - Resolves principal context and authorized `ScopeKey`s via `PermissionService.resolve_principal_context(...)` (`SPECTATOR`, unknown, cross-case, and empty-scope callers return an identical empty `RetrievalResponse` with zero embedder/Qdrant calls, `INV-11`).
 - Re-authorizes every chunk via `PermissionService.can_read_chunk(...)` **before** reranking (so unauthorized text never reaches the reranker) and **after** reranking (guarding mid-flight revocation). Drops happen silently with zero exclusion counts or reasons.
 - Enforced structurally by the `agents-no-direct-index` contract in `backend/.importlinter` (`yourguilty.agents` cannot import `yourguilty.case_intelligence.index` or `qdrant_client`).
+
+## Temporal retrieval (RAG-010)
+
+`backend/yourguilty/case_intelligence/retrieval/temporal.py` wraps `PermissionAwareRetrievalService` with time-window filtering, deterministic boosting, and clock-offset correction via `provenance/time.py` (`ING-008`):
+
+- `TimeWindow` accepts `[start, end]` or `target ± tolerance_seconds` (timezone-aware), `include_displayed`, `min_confidence`, `match_time_of_day`, and `boost_weight`.
+- Reuses `TimeModelBundle` (`time_model_from_storage` + `resolve_time_correction`) when present in payload metadata, falling back to `extract_times(..., default_tz="UTC")`.
+- Always returns `displayed_time` and `corrected_time` side by side (`displayed = true + offset_seconds`), never overwriting displayed readings and never leaking unauthorized rows or exclusion counts.

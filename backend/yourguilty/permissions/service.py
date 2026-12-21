@@ -184,6 +184,18 @@ class PermissionService:
         """Return the most restrictive label inherited from the given sources."""
         return restrict_labels(source_labels)
 
+    def resolve_principal_context(
+        self,
+        principal: PrincipalId | str,
+        trial_id: str,
+    ) -> PrincipalContext | None:
+        """Return the resolved principal context for a trial, or ``None`` if unauthorized."""
+        resolved = self._resolve_for_trial(principal, trial_id)
+        if resolved is None:
+            return None
+        _trial, context = resolved
+        return context
+
     def clear_cache(self) -> None:
         """Drop cached resolutions (mainly for tests and long-lived services)."""
         self._evidence_cache.clear()

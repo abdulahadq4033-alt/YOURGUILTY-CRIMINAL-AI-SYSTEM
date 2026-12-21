@@ -24,6 +24,13 @@ from .rerank import (
     RerankError,
     RerankResult,
 )
+from .service import (
+    PermissionAwareRetrievalService,
+    RetrievalHit,
+    RetrievalRequest,
+    RetrievalResponse,
+    resolve_scopes_for_principal,
+)
 
 __all__ = [
     "BGE_RERANKER_DEFAULT_BATCH_SIZE",
@@ -37,6 +44,7 @@ __all__ = [
     "FusedHit",
     "HybridRetriever",
     "NoOpReranker",
+    "PermissionAwareRetrievalService",
     "RerankBackendError",
     "RerankBackendUnavailableError",
     "RerankConfigurationError",
@@ -45,5 +53,9 @@ __all__ = [
     "RerankedHit",
     "Reranker",
     "RerankerFactory",
+    "RetrievalHit",
+    "RetrievalRequest",
+    "RetrievalResponse",
     "reciprocal_rank_fusion",
+    "resolve_scopes_for_principal",
 ]

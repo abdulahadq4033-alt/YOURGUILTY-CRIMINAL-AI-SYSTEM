@@ -108,7 +108,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | [TASK-RAG-005](phase-04-rag/TASK-RAG-005-indexing-pipeline-driven-by-label-events.md) | Indexing pipeline driven by label events | HIGH | MVP | MEDIUM | RAG-002, RAG-003, RAG-004, ING-009 | COMPLETED |
 | [TASK-RAG-006](phase-04-rag/TASK-RAG-006-hybrid-retrieval-with-reciprocal-rank-fusion.md) | Hybrid retrieval with Reciprocal Rank Fusion | HIGH | MVP | MEDIUM | RAG-005 | COMPLETED |
 | [TASK-RAG-007](phase-04-rag/TASK-RAG-007-cross-encoder-reranker-integration.md) | Cross-encoder reranker integration | MEDIUM | MVP | MEDIUM | AUD-002, RAG-006 | IN_REVIEW |
-| [TASK-RAG-008](phase-04-rag/TASK-RAG-008-permission-aware-retrieval-service.md) | Permission-aware retrieval service | HIGH | MVP | LARGE | RAG-006, DB-008, DB-010 | NOT_STARTED |
+| [TASK-RAG-008](phase-04-rag/TASK-RAG-008-permission-aware-retrieval-service.md) | Permission-aware retrieval service | HIGH | MVP | LARGE | RAG-006, DB-008, DB-010 | IN_REVIEW |
 | [TASK-RAG-009](phase-04-rag/TASK-RAG-009-query-rewriting-and-multi-query-bounded.md) | Query rewriting and multi-query (bounded) | MEDIUM | MVP | MEDIUM | RAG-008, HAR-006 | NOT_STARTED |
 | [TASK-RAG-010](phase-04-rag/TASK-RAG-010-temporal-retrieval.md) | Temporal retrieval | HIGH | MVP | MEDIUM | RAG-008, ING-008 | NOT_STARTED |
 | [TASK-RAG-011](phase-04-rag/TASK-RAG-011-claim-ledger-service.md) | Claim ledger service | HIGH | MVP | MEDIUM | DB-006, DB-008 | NOT_STARTED |

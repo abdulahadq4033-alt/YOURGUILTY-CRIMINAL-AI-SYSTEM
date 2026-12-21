@@ -107,3 +107,11 @@ Implemented in `backend/yourguilty/case_intelligence/schemas.py`: `Citation` enf
 - Disabled cleanly via `enabled=False` or `NoOpReranker`, and skipped automatically when `len(candidates) < min_candidates_to_rerank` (small corpora).
 - Validates score counts and rejects non-numeric/non-finite scores; tie-breaks deterministically by `(-rerank_score, chunk_id)` and records wall-clock `latency_ms` in `RerankResult`.
 - Follows `AUD-002` sequential GPU discipline: `unload()` / context-manager teardown drops the model and clears the CUDA cache; `use_fp16=True` is rejected on CPU.
+
+## Permission-aware retrieval service (RAG-008)
+
+`backend/yourguilty/case_intelligence/retrieval/service.py` is the **sole retrieval entry point** (`scope → hybrid search → post-check → optional rerank → post-check`):
+
+- Resolves principal context and authorized `ScopeKey`s via `PermissionService.resolve_principal_context(...)` (`SPECTATOR`, unknown, cross-case, and empty-scope callers return an identical empty `RetrievalResponse` with zero embedder/Qdrant calls, `INV-11`).
+- Re-authorizes every chunk via `PermissionService.can_read_chunk(...)` **before** reranking (so unauthorized text never reaches the reranker) and **after** reranking (guarding mid-flight revocation). Drops happen silently with zero exclusion counts or reasons.
+- Enforced structurally by the `agents-no-direct-index` contract in `backend/.importlinter` (`yourguilty.agents` cannot import `yourguilty.case_intelligence.index` or `qdrant_client`).

@@ -66,3 +66,12 @@ source_modules =
     yourguilty.agents
 forbidden_modules =
     yourguilty.store
+
+[importlinter:contract:agents-no-direct-index]
+name = Agents must not bypass PermissionAwareRetrievalService to access vector index directly
+type = forbidden
+source_modules =
+    yourguilty.agents
+forbidden_modules =
+    yourguilty.case_intelligence.index
+    qdrant_client

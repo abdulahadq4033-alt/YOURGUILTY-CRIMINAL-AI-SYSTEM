@@ -1,6 +1,6 @@
 # TASK-RAG-014: Agent retrieval policies
 
-Status: IN_REVIEW
+Status: COMPLETED
 Priority: HIGH
 Phase: 4
 Scope: MVP

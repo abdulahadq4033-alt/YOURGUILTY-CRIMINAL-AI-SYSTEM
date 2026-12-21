@@ -131,3 +131,10 @@ Implemented in `backend/yourguilty/case_intelligence/schemas.py`: `Citation` enf
 - `expand_claim_queries(claim)` performs bounded deterministic expansion (≤4 queries) with entity, location, negation, and time anchors.
 - Delegates exclusively to `PermissionAwareRetrievalService` (and optionally `TemporalRetriever` for `time_ref` windows). When `claim.claim_id` is provided with a wired `ClaimLedgerService`, hidden/missing claims short-circuit immediately to empty (`INV-11`).
 - Annotates each authorized passage with an advisory `relation_hint` (`supports_hint`, `contradicts_hint`, or `context_hint`) and deterministic signals — never a final verdict or judgment.
+
+## Context assembly, citations and quote verification (RAG-013)
+
+`backend/yourguilty/case_intelligence/context/` builds prompt-ready evidence bundles with verified citations:
+
+- `citations.py`: `verify_quote_in_source(...)` checks exact match, normalized match (typography, dashes, hyphenated line breaks, whitespace), and optional OCR-tolerant fuzzy window matching (`0/o`, `1/l/|`, `rn/m`, `vv/w`, default threshold `0.88`). Fabricated quotes fail verification; `build_citation(...)` enforces `≤200` chars (`schemas.Citation`).
+- `assemble.py`: `assemble_context(...)` re-authorizes both primary hits and expanded chunk neighbors (`load_chunk_neighbors` + `PermissionService.can_read_chunk`), prefixes headers flagging `derived` passages with extractor confidence, recomputes `injection_suspect` annotations, wraps content in `<evidence_passage>` delimiters (`INV-10`), and enforces a deterministic `token_budget`.

@@ -123,3 +123,11 @@ Implemented in `backend/yourguilty/case_intelligence/schemas.py`: `Citation` enf
 - `TimeWindow` accepts `[start, end]` or `target ± tolerance_seconds` (timezone-aware), `include_displayed`, `min_confidence`, `match_time_of_day`, and `boost_weight`.
 - Reuses `TimeModelBundle` (`time_model_from_storage` + `resolve_time_correction`) when present in payload metadata, falling back to `extract_times(..., default_tz="UTC")`.
 - Always returns `displayed_time` and `corrected_time` side by side (`displayed = true + offset_seconds`), never overwriting displayed readings and never leaking unauthorized rows or exclusion counts.
+
+## Claim-oriented retrieval (RAG-012)
+
+`backend/yourguilty/case_intelligence/retrieval/claim.py` drives `support`, `contradict`, and `contextualize` retrieval relative to a structured `ClaimQuery`:
+
+- `expand_claim_queries(claim)` performs bounded deterministic expansion (≤4 queries) with entity, location, negation, and time anchors.
+- Delegates exclusively to `PermissionAwareRetrievalService` (and optionally `TemporalRetriever` for `time_ref` windows). When `claim.claim_id` is provided with a wired `ClaimLedgerService`, hidden/missing claims short-circuit immediately to empty (`INV-11`).
+- Annotates each authorized passage with an advisory `relation_hint` (`supports_hint`, `contradicts_hint`, or `context_hint`) and deterministic signals — never a final verdict or judgment.

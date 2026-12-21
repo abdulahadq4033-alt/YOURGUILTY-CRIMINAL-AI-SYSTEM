@@ -37,6 +37,8 @@ def retrieve(req) -> RetrievalResponse
 
 **Temporal retrieval (RAG-010):** `TemporalRetriever.retrieve(...)` delegates solely to `PermissionAwareRetrievalService`, evaluates `TimeWindow` against `TimeModelBundle` (or extracted text timestamps) using `ING-008` clock-offset hypotheses (`resolve_time_correction`), boosts matched hits deterministically, and returns `displayed_time` and `corrected_time` side by side.
 
+**Claim-oriented retrieval (RAG-012):** `ClaimRetriever.retrieve(...)` executes bounded deterministic expansion (≤4 queries) through `PermissionAwareRetrievalService` (plus optional `TemporalRetriever` for `time_ref`), checks stored claim visibility via `ClaimLedgerService` when `claim_id` is set, and attaches advisory `relation_hint` signals (`supports_hint` / `contradicts_hint` / `context_hint`, never verdicts).
+
 ## Specialized retrieval
 - **Claim-oriented**: `ClaimQuery{claim_id, text, type, entities, time_ref, intent}`. Intent `support` retrieves passages entailing/aligned with claim; `contradict` retrieves passages with the same entity/time/place and conflicting attribute (query expansion with negation/alternatives, and structured filters on entity & time); `contextualize` retrieves neighbors and corroborating background. Results typed `RetrievedPassage` + relation hint (retrieval hint, not a judgment).
 - **Temporal**: filter/boost on `event_time` ranges, with separate fields for original/displayed times; supports "before/after/between"; uses time-confidence and clock-offset hypotheses (EVIDENCE_PROVENANCE).

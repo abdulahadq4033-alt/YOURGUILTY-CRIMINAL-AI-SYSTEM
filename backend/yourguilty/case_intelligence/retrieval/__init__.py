@@ -1,5 +1,15 @@
 """Permission-aware retrieval modules."""
 
+from .claim import (
+    MAX_EXPANDED_QUERIES,
+    ClaimIntent,
+    ClaimPassage,
+    ClaimQuery,
+    ClaimRetrievalResponse,
+    ClaimRetriever,
+    RelationHint,
+    expand_claim_queries,
+)
 from .hybrid import (
     DEFAULT_CANDIDATE_LIMIT,
     DEFAULT_RRF_K,
@@ -48,12 +58,19 @@ __all__ = [
     "DEFAULT_CANDIDATE_LIMIT",
     "DEFAULT_RRF_K",
     "DEFAULT_TOP_K",
+    "MAX_EXPANDED_QUERIES",
     "BGEReranker",
+    "ClaimIntent",
+    "ClaimPassage",
+    "ClaimQuery",
+    "ClaimRetrievalResponse",
+    "ClaimRetriever",
     "FusedHit",
     "HybridRetriever",
     "MatchedBy",
     "NoOpReranker",
     "PermissionAwareRetrievalService",
+    "RelationHint",
     "RerankBackendError",
     "RerankBackendUnavailableError",
     "RerankConfigurationError",
@@ -70,6 +87,7 @@ __all__ = [
     "TemporalResponse",
     "TemporalRetriever",
     "TimeWindow",
+    "expand_claim_queries",
     "reciprocal_rank_fusion",
     "resolve_scopes_for_principal",
 ]

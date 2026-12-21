@@ -112,7 +112,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | [TASK-RAG-009](phase-04-rag/TASK-RAG-009-query-rewriting-and-multi-query-bounded.md) | Query rewriting and multi-query (bounded) | MEDIUM | MVP | MEDIUM | RAG-008, HAR-006 | NOT_STARTED |
 | [TASK-RAG-010](phase-04-rag/TASK-RAG-010-temporal-retrieval.md) | Temporal retrieval | HIGH | MVP | MEDIUM | RAG-008, ING-008 | COMPLETED |
 | [TASK-RAG-011](phase-04-rag/TASK-RAG-011-claim-ledger-service.md) | Claim ledger service | HIGH | MVP | MEDIUM | DB-006, DB-008 | COMPLETED |
-| [TASK-RAG-012](phase-04-rag/TASK-RAG-012-claim-oriented-retrieval-support-contradict-contextualize.md) | Claim-oriented retrieval (support/contradict/contextualize) | HIGH | MVP | LARGE | RAG-008, RAG-011 | NOT_STARTED |
+| [TASK-RAG-012](phase-04-rag/TASK-RAG-012-claim-oriented-retrieval-support-contradict-contextualize.md) | Claim-oriented retrieval (support/contradict/contextualize) | HIGH | MVP | LARGE | RAG-008, RAG-011 | IN_REVIEW |
 | [TASK-RAG-013](phase-04-rag/TASK-RAG-013-context-assembly-citations-and-quote-verification.md) | Context assembly, citations and quote verification | HIGH | MVP | MEDIUM | RAG-008 | NOT_STARTED |
 | [TASK-RAG-014](phase-04-rag/TASK-RAG-014-agent-retrieval-policies.md) | Agent retrieval policies | HIGH | MVP | MEDIUM | RAG-012, RAG-013 | NOT_STARTED |
 | [TASK-RAG-015](phase-04-rag/TASK-RAG-015-cross-modal-retrieval-over-observations.md) | Cross-modal retrieval over observations | MEDIUM | POST_MVP | MEDIUM | RAG-008, ING-009 | NOT_STARTED |

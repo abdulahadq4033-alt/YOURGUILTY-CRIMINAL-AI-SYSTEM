@@ -153,7 +153,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | ID | Title | Priority | Scope | Complexity | Dependencies | Status |
 |---|---|---|---|---|---|---|
 | [TASK-HAR-001](phase-06-agent-harness/TASK-HAR-001-agentpolicy-executionlimits-and-policy-registry-format.md) | AgentPolicy, ExecutionLimits and policy registry format | HIGH | MVP | SMALL | FND-007 | COMPLETED |
-| [TASK-HAR-002](phase-06-agent-harness/TASK-HAR-002-provider-interface-model-registry-and-provider-leak-lint.md) | Provider interface, model registry and provider-leak lint | HIGH | MVP | MEDIUM | FND-007, AUD-007 | NOT_STARTED |
+| [TASK-HAR-002](phase-06-agent-harness/TASK-HAR-002-provider-interface-model-registry-and-provider-leak-lint.md) | Provider interface, model registry and provider-leak lint | HIGH | MVP | MEDIUM | FND-007, AUD-007 | COMPLETED |
 | [TASK-HAR-003](phase-06-agent-harness/TASK-HAR-003-openai-compatible-provider-adapter.md) | OpenAI-compatible provider adapter | HIGH | MVP | MEDIUM | HAR-002 | NOT_STARTED |
 | [TASK-HAR-004](phase-06-agent-harness/TASK-HAR-004-local-llama-cpp-specifics-grammar-vision.md) | Local llama.cpp specifics (grammar, vision) | MEDIUM | MVP | MEDIUM | HAR-003 | NOT_STARTED |
 | [TASK-HAR-005](phase-06-agent-harness/TASK-HAR-005-model-router.md) | Model router | HIGH | MVP | MEDIUM | HAR-003 | NOT_STARTED |

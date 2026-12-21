@@ -1,6 +1,6 @@
 # TASK-HAR-002: Provider interface, model registry and provider-leak lint
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 6
 Scope: MVP
@@ -28,8 +28,8 @@ backend/yourguilty/providers/interface.py, registry.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Agent modules depend only on the protocol
-- [ ] Lint failure demonstrated
+- [x] Agent modules depend only on the protocol
+- [x] Lint failure demonstrated
 
 ## Testing Requirements
 Architecture test. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -41,4 +41,17 @@ Update agents/SHARED_AGENT_HARNESS.md, providers/MODEL_PROVIDERS.md where behavi
 No provider-specific code outside providers/; keys server-side; contexts principal-scoped.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented `StructuredGenerator` protocol, normalized request/result/error models, `config/models.yaml` capability registry loader, and provider-leak architecture lint tests.
+
+- **Files changed:**
+  - `backend/yourguilty/providers/interface.py`: Added frozen `extra="forbid"` models (`Message`, `ImageRef`, `ToolSpec`, `SamplingParams`, `Budget`, `Usage`, `GenerationRequest`, `GenerationResult`), typed errors (`ProviderError`, `ProviderTimeoutError`, `ProviderRateLimitError`, `ProviderSchemaError`, `ProviderContentFilterError`, `ProviderUnavailableError`), and `@runtime_checkable StructuredGenerator` protocol.
+  - `backend/yourguilty/providers/registry.py`: Added `ModelProfile`, `StructuredCapabilities`, `PricePerMTok`, `RateLimits`, `ModelRegistry`, `RegistryValidationError`, and `load_model_registry` (JSON + YAML via PyYAML or minimal stdlib fallback for `config/models.yaml`).
+  - `backend/yourguilty/providers/__init__.py`: Re-exported interface and registry symbols.
+  - `backend/tests/test_provider_architecture.py`: Verified runtime protocol check, loaded `config/models.yaml` (3 verified Groq profiles + 2 `UNVERIFIED`), tested validation errors, scanned `backend/yourguilty/` outside `providers/` for SDK imports and provider-name branches, and demonstrated lint failure on synthetic leaks.
+  - `docs/providers/MODEL_PROVIDERS.md`: Documented implemented interface, registry loader, and architecture test.
+- **Verification:**
+  - `uv --directory backend run --no-sync ruff check .` → `All checks passed!`
+  - `uv --directory backend run --no-sync lint-imports --no-cache` → `7 kept, 0 broken` (144 files, 657 dependencies).
+  - `uv --directory backend run --no-sync pytest -q --tb=short tests/test_provider_architecture.py` → `5 passed in 1.51s`.
+- **Deviations:** Added a minimal stdlib YAML fallback inside `registry.py` because `PyYAML` is not installed in `.venv` (zero new dependencies added).
+- **Open issues:** None. Unlocks `TASK-HAR-003` (OpenAI-compatible provider adapter).

@@ -16,6 +16,8 @@ class StructuredGenerator(Protocol):
 ```
 Agent logic imports `StructuredGenerator` only. Provider-specific code lives in `providers/`; an `if provider ==` outside that package fails CI (TASK-HAR-002 lint rule).
 
+Implemented in `backend/yourguilty/providers/interface.py` (`StructuredGenerator`, `GenerationRequest`, `GenerationResult`, typed errors) and `backend/yourguilty/providers/registry.py` (`ModelRegistry`, `ModelProfile`, `load_model_registry` loading `config/models.yaml` via PyYAML or zero-dependency YAML subset fallback). Enforced by `backend/tests/test_provider_architecture.py`.
+
 ## Modules (adjusted from the proposed file list)
 `provider_interface.py` · `capability_registry.py` + `model_registry.py` (one YAML: `models.yaml`) · `openai_compat_provider.py` (parametrized by base_url/quirks; serves xAI, Groq and `llama-server`, since all three expose OpenAI-style chat endpoints — `UNVERIFIED` per-provider quirks) · `local_provider.py` (llama.cpp specifics: GBNF grammar from JSON schema, `--mmproj` vision) · `model_router.py`. Separate `grok_provider.py`/`groq_provider.py` classes are created only if a quirk cannot be expressed in config.
 

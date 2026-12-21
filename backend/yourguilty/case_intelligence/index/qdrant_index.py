@@ -34,6 +34,11 @@ from .errors import (
     IndexQueryError,
     ScopeError,
 )
+from .lexical import (
+    SPARSE_VECTOR_NAME,
+    encode_sparse_lexical,
+    validate_lexical_query,
+)
 from .metadata import (
     build_collection_metadata,
     read_collection_embedding_metadata,
@@ -221,18 +226,27 @@ class QdrantIndex:
         embedding: EmbeddingIndexMetadata,
         collection_prefix: str = "case_",
         create_payload_indexes: bool = True,
+        enable_lexical: bool = True,
     ) -> None:
         if not isinstance(embedding, EmbeddingIndexMetadata):
             raise TypeError("embedding must be EmbeddingIndexMetadata")
+        if not isinstance(enable_lexical, bool):
+            raise TypeError("enable_lexical must be a boolean")
         self._client = client
         self._embedding = embedding
         self._prefix = validate_collection_prefix(collection_prefix)
         self._create_payload_indexes = create_payload_indexes
+        self._enable_lexical = enable_lexical
 
     @property
     def embedding(self) -> EmbeddingIndexMetadata:
         """Return the embedder contract enforced by this index."""
         return self._embedding
+
+    @property
+    def lexical_enabled(self) -> bool:
+        """Return whether newly created collections include the sparse lexical slot."""
+        return self._enable_lexical
 
     def collection_name(self, scope: ScopeKey) -> str:
         """Return the collection name for a scope without exposing a raw-name API."""
@@ -245,12 +259,18 @@ class QdrantIndex:
             self._require_collection_metadata(name, scope)
             return False
 
+        sparse_config = (
+            {SPARSE_VECTOR_NAME: models.SparseVectorParams(modifier=models.Modifier.IDF)}
+            if self._enable_lexical
+            else None
+        )
         self._client.create_collection(
             collection_name=name,
             vectors_config=models.VectorParams(
                 size=self._embedding.dimension,
                 distance=models.Distance.COSINE,
             ),
+            sparse_vectors_config=sparse_config,
             metadata=build_collection_metadata(scope, self._embedding),
         )
         if self._create_payload_indexes:
@@ -287,10 +307,18 @@ class QdrantIndex:
 
         name = self.collection_name(scope)
         self.ensure_collection(scope)
+        has_lexical = self._collection_has_lexical(self._client.get_collection(name))
         requests = [
             models.PointStruct(
                 id=point_id_for_chunk(point.chunk_id),
-                vector=list(point.vector),
+                vector=(
+                    {
+                        "": list(point.vector),
+                        SPARSE_VECTOR_NAME: encode_sparse_lexical(point.text),
+                    }
+                    if has_lexical
+                    else list(point.vector)
+                ),
                 payload=self._payload_for(scope, point),
             )
             for point in point_list
@@ -321,6 +349,45 @@ class QdrantIndex:
         response = self._client.query_points(
             collection_name=name,
             query=list(vector),
+            query_filter=build_scope_filter(scope, allowed),
+            limit=validated_limit,
+            with_payload=True,
+            with_vectors=False,
+        )
+        hits: list[IndexHit] = []
+        for point in response.points:
+            hit = self._hit_from_point(scope, allowed, point)
+            if hit is not None:
+                hits.append(hit)
+        return hits
+
+    def search_lexical(
+        self,
+        scope: ScopeKey,
+        query_text: str,
+        allowed_evidence_ids: Iterable[str],
+        *,
+        limit: int = 10,
+    ) -> list[IndexHit]:
+        """Search exact lexical tokens inside one authorized scope with post-checks."""
+        validated_query = validate_lexical_query(query_text)
+        allowed = validate_evidence_ids(allowed_evidence_ids)
+        validated_limit = _validate_limit(limit)
+        if not allowed:
+            return []
+        sparse_query = encode_sparse_lexical(validated_query)
+        if not sparse_query.indices:
+            return []
+
+        name = self.collection_name(scope)
+        if not self._client.collection_exists(name):
+            return []
+        self._require_collection_metadata(name, scope, require_lexical=True)
+
+        response = self._client.query_points(
+            collection_name=name,
+            query=sparse_query,
+            using=SPARSE_VECTOR_NAME,
             query_filter=build_scope_filter(scope, allowed),
             limit=validated_limit,
             with_payload=True,
@@ -404,7 +471,13 @@ class QdrantIndex:
 
     # ------------------------------------------------------------------ internals
 
-    def _require_collection_metadata(self, name: str, scope: ScopeKey) -> None:
+    def _require_collection_metadata(
+        self,
+        name: str,
+        scope: ScopeKey,
+        *,
+        require_lexical: bool = False,
+    ) -> None:
         info = self._client.get_collection(name)
         existing = read_collection_embedding_metadata(
             info,
@@ -426,6 +499,33 @@ class QdrantIndex:
         if vectors_config.distance != models.Distance.COSINE:
             raise CollectionMetadataError(
                 f"collection {name!r} must use cosine distance"
+            )
+        if require_lexical:
+            self._require_lexical_config(info, name)
+        elif self._collection_has_lexical(info):
+            self._require_lexical_config(info, name)
+
+    @staticmethod
+    def _sparse_vectors_config(info: Any) -> Any:
+        params = getattr(getattr(info, "config", None), "params", None)
+        return getattr(params, "sparse_vectors", None)
+
+    @classmethod
+    def _collection_has_lexical(cls, info: Any) -> bool:
+        sparse_cfg = cls._sparse_vectors_config(info)
+        return isinstance(sparse_cfg, Mapping) and SPARSE_VECTOR_NAME in sparse_cfg
+
+    @classmethod
+    def _require_lexical_config(cls, info: Any, name: str) -> None:
+        sparse_cfg = cls._sparse_vectors_config(info)
+        if not isinstance(sparse_cfg, Mapping) or SPARSE_VECTOR_NAME not in sparse_cfg:
+            raise CollectionMetadataError(
+                f"collection {name!r} does not define the {SPARSE_VECTOR_NAME!r} sparse vector"
+            )
+        params = sparse_cfg[SPARSE_VECTOR_NAME]
+        if getattr(params, "modifier", None) != models.Modifier.IDF:
+            raise CollectionMetadataError(
+                f"collection {name!r} sparse vector {SPARSE_VECTOR_NAME!r} must use IDF modifier"
             )
 
     def _validated_query_vector(self, values: Sequence[float]) -> tuple[float, ...]:
@@ -516,6 +616,8 @@ class QdrantIndex:
         if matched is None:
             return None
         raw_vector = getattr(record, "vector", None)
+        if isinstance(raw_vector, Mapping):
+            raw_vector = raw_vector.get("")
         if not isinstance(raw_vector, list):
             return None
         try:

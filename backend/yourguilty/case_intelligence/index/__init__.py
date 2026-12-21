@@ -28,6 +28,14 @@ from .errors import (
     IndexQueryError,
     ScopeError,
 )
+from .lexical import (
+    LEXICAL_ENCODER_VERSION,
+    SPARSE_VECTOR_NAME,
+    encode_sparse_lexical,
+    token_to_sparse_index,
+    tokenize_exact,
+    validate_lexical_query,
+)
 from .manager import CopyResult, ScopeManager
 from .metadata import (
     COLLECTION_KIND,
@@ -61,7 +69,9 @@ __all__ = [
     "COLLECTION_METADATA_KEY",
     "COLLECTION_METADATA_SCHEMA_VERSION",
     "COLLECTION_NAME_LIMIT",
+    "LEXICAL_ENCODER_VERSION",
     "RESERVED_PAYLOAD_KEYS",
+    "SPARSE_VECTOR_NAME",
     "AuditPhase",
     "CaseIndexError",
     "CollectionMetadataError",
@@ -82,12 +92,16 @@ __all__ = [
     "ScopeManager",
     "build_collection_metadata",
     "build_scope_filter",
+    "encode_sparse_lexical",
     "point_id_for_chunk",
     "read_collection_embedding_metadata",
+    "token_to_sparse_index",
+    "tokenize_exact",
     "validate_case_id",
     "validate_chunk_id",
     "validate_collection_prefix",
     "validate_evidence_ids",
+    "validate_lexical_query",
     "validate_principal_id",
     "validate_reason_code",
 ]

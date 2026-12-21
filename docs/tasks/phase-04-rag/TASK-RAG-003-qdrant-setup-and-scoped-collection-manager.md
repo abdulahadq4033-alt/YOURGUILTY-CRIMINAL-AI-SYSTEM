@@ -1,6 +1,6 @@
 # TASK-RAG-003: Qdrant setup and scoped collection manager
 
-Status: IN_REVIEW
+Status: COMPLETED
 Priority: HIGH
 Phase: 4
 Scope: MVP
@@ -58,7 +58,7 @@ Files changed:
 - Added `backend/tests/test_rag_qdrant_index.py`, `backend/tests/test_rag_scope.py`, `backend/tests/test_rag_scope_strategies.py`
 - Updated `backend/pyproject.toml`, `backend/uv.lock`
 - Updated `docs/ARCHITECTURAL_DECISIONS.md` (`ADR-021` + `RAG-003` open issues entry), `docs/rag/RAG_ARCHITECTURE.md`, `docs/rag/RETRIEVAL_PIPELINE.md`
-- Updated `docs/tasks/phase-04-rag/TASK-RAG-003-qdrant-setup-and-scoped-collection-manager.md` (`Status: IN_REVIEW`) and `docs/tasks/MASTER_TASK_TRACKER.md`
+- Updated `docs/tasks/phase-04-rag/TASK-RAG-003-qdrant-setup-and-scoped-collection-manager.md` (`Status: COMPLETED`) and `docs/tasks/MASTER_TASK_TRACKER.md`
 
 Tests run:
 - `uv --directory backend run --no-sync ruff check .` → `All checks passed!` (exit 0)
@@ -78,4 +78,4 @@ Deviations from spec:
 
 Open issues / follow-ups:
 - Logged in `docs/ARCHITECTURAL_DECISIONS.md`: record-transcript points (`RAG-005`), durable `IndexAuditSink` (`RAG-005`/Phase 07), disclosure vector-duplication cost measurement (`RAG-019`), and Qdrant `config.metadata` fallback on server downgrade.
-- Marked `IN_REVIEW` per `AGY_WORKFLOW.md` for owner review of this security-boundary task before setting `COMPLETED`.
+- Marked `COMPLETED` after owner sign-off on 2026-12-21 (reviewed commit `d1a687a` and live Qdrant `v1.20.3` smoke/isolation verification).

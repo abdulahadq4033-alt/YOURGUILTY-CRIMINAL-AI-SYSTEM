@@ -72,3 +72,13 @@ Implemented in `backend/yourguilty/case_intelligence/schemas.py`: `Citation` enf
 - `QdrantIndex.search(...)` and `QdrantIndex.scroll(...)` short-circuit on empty `allowed_evidence_ids`, always build a mandatory `case_id` + `scope_key` + `evidence_id IN allowed` filter, and post-check every returned row against the scope, allowed IDs, deterministic UUIDv5 point ID, and finite score before surfacing it.
 - `ScopeManager` requires an `IndexAuditSink` for `copy_on_disclosure`, `delete_scope`, and `remove_points`. It emits identifier-only `started`/`completed`/`failed` events (no evidence text or queries). A `started` sink failure blocks the mutation; repeated copy-on-disclosure calls are idempotent and preserve the source scope.
 - Current limits (logged in `ARCHITECTURAL_DECISIONS.md`): evidence chunks only (record-transcript points without `evidence_id` defer to `RAG-005`), no durable production `IndexAuditSink` yet (`RAG-005`/Phase 07), and vector-duplication cost on disclosure must be measured in `RAG-019`.
+
+## Scoped lexical index (RAG-004)
+
+`backend/yourguilty/case_intelligence/index/lexical.py` adds BM25-style sparse lexical retrieval **inside the same per-scope Qdrant collections** (named sparse vector `lexical` with `models.Modifier.IDF`), keeping the dense vector unnamed for compatibility with `RAG-003` and avoiding duplicate collections:
+
+- `tokenize_exact(text)` applies Unicode NFC + `.casefold()` and uses a single-pass alternation so compound courtroom identifiers (`21:30`, `09:15:00`, `P-4`, `D-12`, `FIR-104/2025`, `2026-12-16`, `s.302`, `IPC-302`) stay intact instead of splitting into noisy numeric fragments (e.g., querying `21:30` does not match `21:00` or `09:30`).
+- `token_to_sparse_index(token)` maps tokens deterministically via BLAKE2b-32 (`yg-lex-v1:`) to uint32 indices; `encode_sparse_lexical(text)` uses sublinear TF (`1 + ln(tf)`) with sorted unique indices.
+- `QdrantIndex.search_lexical(scope, query_text, allowed_evidence_ids, limit=10)` enforces the identical `ScopeKey`, empty-allowed short-circuit, `build_scope_filter`, and row-level post-checks as dense `search(...)`.
+- `ScopeManager.copy_on_disclosure(...)` preserves both dense and lexical searchability while keeping the source scope intact.
+- Legacy dense-only collections (`enable_lexical=False`) continue supporting dense search and raise `CollectionMetadataError` on `search_lexical`.

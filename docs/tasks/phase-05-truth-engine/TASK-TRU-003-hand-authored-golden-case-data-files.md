@@ -1,6 +1,6 @@
 # TASK-TRU-003: Hand-authored golden case (data files)
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 5
 Scope: MVP
@@ -28,9 +28,9 @@ cases/golden_001/{bundle,truth,labels}
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Files conform to schemas
-- [ ] Every evidence item has origin events
-- [ ] Planted contradictions documented in truth only
+- [x] Files conform to schemas
+- [x] Every evidence item has origin events
+- [x] Planted contradictions documented in truth only
 
 ## Testing Requirements
 Validated by TRU-004/005 once available. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -42,4 +42,17 @@ Update truth_engine/*.md where behavior differs from the spec; update the status
 Hidden Truth must stay isolated; LLM validation is advisory only.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Authored the complete hand-crafted fictional golden case `cases/golden_001/` (*The Missing Ledger Key at Verbena Archive*).
+
+- **Files added:**
+  - `cases/golden_001/truth/truth_package.json`: Valid `TruthPackage` with 5 connected places + travel matrix, 3 witnesses (`char_w1` Meera, `char_w2` Arjun, `char_w3` Priya), 1 suspect culprit (`char_s1` Rohan), 7 true events (`te_01..te_07`), 7 `BeliefRecord`s covering `accurate`/`mistaken`/`partial`/`fabricated`, 10 `EvidenceOrigin`s linked to origin events, and 3 planted contradictions (`pc_01` alibi vs keycard, `pc_02` +5m CCTV clock offset, `pc_03` mistaken wall-clock observation).
+  - `cases/golden_001/bundle/case_bundle.json`: Valid `CaseBundle` with zero hidden-only fields, stripped `PublishedKnowledgeSheet`s, `initial_distribution` (`prin_pros`, `prin_def`, `prin_judge`), and SHA-256 `BundleManifest`.
+  - `cases/golden_001/bundle/evidence/`: 8 markdown documents (`ev_01_fir.md`..`ev_08_stmt_rohan.md`) and 2 deterministic RGB PNG images (`ev_09_gate_cctv.png`, `ev_10_locker_photo.png`).
+  - `cases/golden_001/labels/eval_labels.json`: Evaluation labels (`verdict_truth`, `planted_contradiction_ids`, `key_evidence_ids`, `misleading_timestamp_evidence_id` + `300s` offset, `expected_citations`, `knowledge_boundaries`).
+  - `backend/tests/test_golden_case_files.py`: Schema, validator (`assert_truth_package_valid`), composition, origin-event linkage, raw hidden-field absence, PNG header, and SHA-256 manifest verification tests.
+- **Verification:**
+  - `uv --directory backend run --no-sync ruff check .` → `All checks passed!`
+  - `uv --directory backend run --no-sync lint-imports --no-cache` → `7 kept, 0 broken` (139 files, 633 dependencies).
+  - `uv --directory backend run --no-sync pytest -q --tb=short tests/test_golden_case_files.py tests/test_truth_publish.py tests/test_truth_integrity_validators.py tests/test_truth_timeline_validators.py tests/test_truth_store.py tests/test_truth_schemas.py` → `33 passed, 1 skipped` (1 skip = opt-in live Postgres test).
+- **Deviations:** Evidence images are deterministic minimal RGB PNG placeholders generated via stdlib `zlib`/`struct` (no heavy image libraries required).
+- **Open issues:** End-to-end DB publication + canary test runs next in `TASK-TRU-007`.

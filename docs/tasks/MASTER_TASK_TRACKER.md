@@ -132,10 +132,10 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 |---|---|---|---|---|---|---|
 | [TASK-TRU-001](phase-05-truth-engine/TASK-TRU-001-case-bundle-and-truth-package-schemas.md) | Case Bundle and Truth Package schemas | HIGH | MVP | MEDIUM | FND-007 | COMPLETED |
 | [TASK-TRU-002](phase-05-truth-engine/TASK-TRU-002-truth-store-implementation-and-isolation-tests.md) | Truth store implementation and isolation tests | HIGH | MVP | MEDIUM | DB-007, TRU-001 | COMPLETED |
-| [TASK-TRU-003](phase-05-truth-engine/TASK-TRU-003-hand-authored-golden-case-data-files.md) | Hand-authored golden case (data files) | HIGH | MVP | LARGE | TRU-001 | NOT_STARTED |
+| [TASK-TRU-003](phase-05-truth-engine/TASK-TRU-003-hand-authored-golden-case-data-files.md) | Hand-authored golden case (data files) | HIGH | MVP | LARGE | TRU-001 | COMPLETED |
 | [TASK-TRU-004](phase-05-truth-engine/TASK-TRU-004-timeline-and-world-validators.md) | Timeline and world validators | HIGH | MVP | MEDIUM | TRU-001 | COMPLETED |
 | [TASK-TRU-005](phase-05-truth-engine/TASK-TRU-005-reference-integrity-and-perception-feasibility-validators.md) | Reference integrity and perception-feasibility validators | HIGH | MVP | MEDIUM | TRU-004 | COMPLETED |
-| [TASK-TRU-006](phase-05-truth-engine/TASK-TRU-006-bundle-publisher-grants-knowledge-sheets-memory-seeds.md) | Bundle publisher: grants, knowledge sheets, memory seeds | HIGH | MVP | LARGE | TRU-002, DB-004, DB-011 | IN_REVIEW |
+| [TASK-TRU-006](phase-05-truth-engine/TASK-TRU-006-bundle-publisher-grants-knowledge-sheets-memory-seeds.md) | Bundle publisher: grants, knowledge sheets, memory seeds | HIGH | MVP | LARGE | TRU-002, DB-004, DB-011 | COMPLETED |
 | [TASK-TRU-007](phase-05-truth-engine/TASK-TRU-007-golden-case-validation-and-publication-end-to-end.md) | Golden case validation and publication end to end | HIGH | MVP | SMALL | TRU-003, TRU-005, TRU-006 | NOT_STARTED |
 | [TASK-TRU-008](phase-05-truth-engine/TASK-TRU-008-llm-skeleton-generator-events-entities-places.md) | LLM skeleton generator (events, entities, places) | MEDIUM | MVP | LARGE | HAR-006, TRU-004 | NOT_STARTED |
 | [TASK-TRU-009](phase-05-truth-engine/TASK-TRU-009-character-profile-and-perception-filter-generator.md) | Character profile and perception-filter generator | MEDIUM | MVP | MEDIUM | TRU-008, TRU-005 | NOT_STARTED |

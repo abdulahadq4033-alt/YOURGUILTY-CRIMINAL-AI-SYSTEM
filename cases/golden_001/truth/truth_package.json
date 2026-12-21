@@ -1,0 +1,620 @@
+{
+  "schema_version": "1.0",
+  "truth_package_id": "tpkg_golden_001",
+  "case_id": "case_golden_001",
+  "seed": 20251114,
+  "generator_version": "hand-authored-1.0",
+  "culprit_character_id": "char_s1",
+  "verdict_truth": "guilty",
+  "summary": "Rohan Kulkarni left the South Gate at 21:22, removed brass key K-14 from the lobby rack, opened Archive Vault Locker L-4 using badge G-07 at 21:27, and photographed the trust deed to conceal a debt settlement.",
+  "places": [
+    {
+      "place_id": "pl_gate",
+      "name": "South Gate",
+      "description": "",
+      "connected_to": [
+        "pl_lobby"
+      ]
+    },
+    {
+      "place_id": "pl_lobby",
+      "name": "Main Lobby",
+      "description": "",
+      "connected_to": [
+        "pl_gate",
+        "pl_corridor",
+        "pl_courtyard"
+      ]
+    },
+    {
+      "place_id": "pl_courtyard",
+      "name": "Side Courtyard",
+      "description": "",
+      "connected_to": [
+        "pl_lobby"
+      ]
+    },
+    {
+      "place_id": "pl_corridor",
+      "name": "East Corridor",
+      "description": "",
+      "connected_to": [
+        "pl_lobby",
+        "pl_vault"
+      ]
+    },
+    {
+      "place_id": "pl_vault",
+      "name": "Archive Vault",
+      "description": "",
+      "connected_to": [
+        "pl_corridor"
+      ]
+    }
+  ],
+  "travel_matrix": [
+    {
+      "from_place_id": "pl_gate",
+      "to_place_id": "pl_lobby",
+      "min_travel_seconds": 60
+    },
+    {
+      "from_place_id": "pl_lobby",
+      "to_place_id": "pl_courtyard",
+      "min_travel_seconds": 90
+    },
+    {
+      "from_place_id": "pl_lobby",
+      "to_place_id": "pl_corridor",
+      "min_travel_seconds": 45
+    },
+    {
+      "from_place_id": "pl_corridor",
+      "to_place_id": "pl_vault",
+      "min_travel_seconds": 30
+    }
+  ],
+  "characters": [
+    {
+      "character_id": "char_s1",
+      "name": "Rohan Kulkarni",
+      "role": "suspect",
+      "background": "Night security guard at Verbena Archive (badge G-07).",
+      "motive": "Attempted to copy an archival trust deed to leverage against personal debt.",
+      "involvement_level": "culprit",
+      "presence": [
+        {
+          "character_id": "char_s1",
+          "place_id": "pl_gate",
+          "t_start": "2025-11-14T21:00:00Z",
+          "t_end": "2025-11-14T21:19:00Z"
+        },
+        {
+          "character_id": "char_s1",
+          "place_id": "pl_lobby",
+          "t_start": "2025-11-14T21:22:00Z",
+          "t_end": "2025-11-14T21:25:00Z"
+        },
+        {
+          "character_id": "char_s1",
+          "place_id": "pl_vault",
+          "t_start": "2025-11-14T21:27:00Z",
+          "t_end": "2025-11-14T21:31:00Z"
+        },
+        {
+          "character_id": "char_s1",
+          "place_id": "pl_corridor",
+          "t_start": "2025-11-14T21:34:00Z",
+          "t_end": "2025-11-14T21:36:00Z"
+        },
+        {
+          "character_id": "char_s1",
+          "place_id": "pl_gate",
+          "t_start": "2025-11-14T21:40:00Z",
+          "t_end": "2025-11-14T21:55:00Z"
+        }
+      ],
+      "lie_targets": [
+        "key_K14",
+        "vault_entry_2127",
+        "south_gate_alibi"
+      ]
+    },
+    {
+      "character_id": "char_w1",
+      "name": "Meera Nair",
+      "role": "witness",
+      "background": "Evening desk clerk assigned to the Main Lobby reception desk.",
+      "motive": null,
+      "involvement_level": "bystander",
+      "presence": [
+        {
+          "character_id": "char_w1",
+          "place_id": "pl_lobby",
+          "t_start": "2025-11-14T21:00:00Z",
+          "t_end": "2025-11-14T21:38:00Z"
+        },
+        {
+          "character_id": "char_w1",
+          "place_id": "pl_gate",
+          "t_start": "2025-11-14T21:40:00Z",
+          "t_end": "2025-11-14T21:44:00Z"
+        },
+        {
+          "character_id": "char_w1",
+          "place_id": "pl_vault",
+          "t_start": "2025-11-14T21:48:00Z",
+          "t_end": "2025-11-14T21:55:00Z"
+        }
+      ],
+      "lie_targets": []
+    },
+    {
+      "character_id": "char_w2",
+      "name": "Arjun Verma",
+      "role": "witness",
+      "background": "Facilities technician servicing lobby lighting and ventilation.",
+      "motive": null,
+      "involvement_level": "bystander",
+      "presence": [
+        {
+          "character_id": "char_w2",
+          "place_id": "pl_courtyard",
+          "t_start": "2025-11-14T21:00:00Z",
+          "t_end": "2025-11-14T21:18:00Z"
+        },
+        {
+          "character_id": "char_w2",
+          "place_id": "pl_lobby",
+          "t_start": "2025-11-14T21:21:00Z",
+          "t_end": "2025-11-14T21:29:00Z"
+        },
+        {
+          "character_id": "char_w2",
+          "place_id": "pl_courtyard",
+          "t_start": "2025-11-14T21:32:00Z",
+          "t_end": "2025-11-14T21:55:00Z"
+        }
+      ],
+      "lie_targets": []
+    },
+    {
+      "character_id": "char_w3",
+      "name": "Priya Menon",
+      "role": "witness",
+      "background": "Senior archivist responsible for Ledger Locker L-4 and key K-14.",
+      "motive": null,
+      "involvement_level": "bystander",
+      "presence": [
+        {
+          "character_id": "char_w3",
+          "place_id": "pl_vault",
+          "t_start": "2025-11-14T21:00:00Z",
+          "t_end": "2025-11-14T21:05:00Z"
+        },
+        {
+          "character_id": "char_w3",
+          "place_id": "pl_lobby",
+          "t_start": "2025-11-14T21:07:00Z",
+          "t_end": "2025-11-14T21:12:00Z"
+        },
+        {
+          "character_id": "char_w3",
+          "place_id": "pl_corridor",
+          "t_start": "2025-11-14T21:28:00Z",
+          "t_end": "2025-11-14T21:33:00Z"
+        },
+        {
+          "character_id": "char_w3",
+          "place_id": "pl_vault",
+          "t_start": "2025-11-14T21:47:00Z",
+          "t_end": "2025-11-14T21:55:00Z"
+        }
+      ],
+      "lie_targets": []
+    }
+  ],
+  "true_events": [
+    {
+      "event_id": "te_01",
+      "t_start": "2025-11-14T21:00:00Z",
+      "t_end": "2025-11-14T21:05:00Z",
+      "place_id": "pl_vault",
+      "actors": [
+        "char_w3"
+      ],
+      "action": "Locked Ledger Locker L-4 and verified brass key K-14 was intact.",
+      "objects": [
+        "locker_L4",
+        "key_K14"
+      ],
+      "visible_to_witnesses": [
+        "char_w3"
+      ]
+    },
+    {
+      "event_id": "te_02",
+      "t_start": "2025-11-14T21:07:00Z",
+      "t_end": "2025-11-14T21:10:00Z",
+      "place_id": "pl_lobby",
+      "actors": [
+        "char_w3"
+      ],
+      "action": "Hung key K-14 on hook 14 of the lobby key rack and signed the log.",
+      "objects": [
+        "key_K14",
+        "key_rack"
+      ],
+      "visible_to_witnesses": [
+        "char_w1",
+        "char_w3"
+      ]
+    },
+    {
+      "event_id": "te_03",
+      "t_start": "2025-11-14T21:22:00Z",
+      "t_end": "2025-11-14T21:25:00Z",
+      "place_id": "pl_lobby",
+      "actors": [
+        "char_s1"
+      ],
+      "action": "Left South Gate and removed key K-14 from the lobby key rack.",
+      "objects": [
+        "key_K14",
+        "key_rack"
+      ],
+      "visible_to_witnesses": [
+        "char_w1",
+        "char_w2"
+      ]
+    },
+    {
+      "event_id": "te_04",
+      "t_start": "2025-11-14T21:27:00Z",
+      "t_end": "2025-11-14T21:31:00Z",
+      "place_id": "pl_vault",
+      "actors": [
+        "char_s1"
+      ],
+      "action": "Used badge G-07 to enter Archive Vault, opened Locker L-4 with K-14, and photographed the trust deed; latch snapped at 21:30.",
+      "objects": [
+        "badge_G07",
+        "locker_L4",
+        "trust_deed"
+      ],
+      "visible_to_witnesses": [
+        "char_w3"
+      ]
+    },
+    {
+      "event_id": "te_05",
+      "t_start": "2025-11-14T21:34:00Z",
+      "t_end": "2025-11-14T21:36:00Z",
+      "place_id": "pl_corridor",
+      "actors": [
+        "char_s1"
+      ],
+      "action": "Snagged a torn blue lanyard thread on the vault corridor doorframe while hurrying back.",
+      "objects": [
+        "blue_lanyard_thread"
+      ],
+      "visible_to_witnesses": []
+    },
+    {
+      "event_id": "te_06",
+      "t_start": "2025-11-14T21:40:00Z",
+      "t_end": "2025-11-14T21:42:00Z",
+      "place_id": "pl_gate",
+      "actors": [
+        "char_s1"
+      ],
+      "action": "Returned to South Gate guard desk and backdated a 21:30 patrol entry.",
+      "objects": [
+        "gate_register"
+      ],
+      "visible_to_witnesses": [
+        "char_w1"
+      ]
+    },
+    {
+      "event_id": "te_07",
+      "t_start": "2025-11-14T21:48:00Z",
+      "t_end": "2025-11-14T21:52:00Z",
+      "place_id": "pl_vault",
+      "actors": [
+        "char_w3"
+      ],
+      "action": "Discovered Locker L-4 unlatched and key K-14 missing; notified Meera Nair.",
+      "objects": [
+        "locker_L4",
+        "key_K14"
+      ],
+      "visible_to_witnesses": [
+        "char_w1"
+      ]
+    }
+  ],
+  "belief_records": [
+    {
+      "belief_id": "bel_w1_01",
+      "holder_character_id": "char_w1",
+      "about_event_ids": [
+        "te_02"
+      ],
+      "content": "Priya placed brass key K-14 on hook 14 of the lobby rack around 21:08.",
+      "source": "saw",
+      "confidence": "certain",
+      "relation_to_truth": "accurate",
+      "motive": null,
+      "distortion_note": null
+    },
+    {
+      "belief_id": "bel_w1_02",
+      "holder_character_id": "char_w1",
+      "about_event_ids": [
+        "te_03"
+      ],
+      "content": "I saw Rohan walk through the Main Lobby toward the East Corridor around 21:23.",
+      "source": "saw",
+      "confidence": "fairly",
+      "relation_to_truth": "accurate",
+      "motive": null,
+      "distortion_note": null
+    },
+    {
+      "belief_id": "bel_w2_01",
+      "holder_character_id": "char_w2",
+      "about_event_ids": [
+        "te_03"
+      ],
+      "content": "The lobby key rack looked empty when I glanced at hook 14; my wall clock said 21:05.",
+      "source": "saw",
+      "confidence": "fairly",
+      "relation_to_truth": "mistaken",
+      "motive": null,
+      "distortion_note": "Arjun misread an uncalibrated clock; he actually saw the rack empty at 21:24."
+    },
+    {
+      "belief_id": "bel_w3_01",
+      "holder_character_id": "char_w3",
+      "about_event_ids": [
+        "te_01"
+      ],
+      "content": "I locked Locker L-4 myself at 21:05 before bringing key K-14 to the lobby.",
+      "source": "saw",
+      "confidence": "certain",
+      "relation_to_truth": "accurate",
+      "motive": null,
+      "distortion_note": null
+    },
+    {
+      "belief_id": "bel_w3_02",
+      "holder_character_id": "char_w3",
+      "about_event_ids": [
+        "te_04"
+      ],
+      "content": "I heard the Locker L-4 metal latch snap shut at 21:30 from the East Corridor, though the light was dim.",
+      "source": "heard",
+      "confidence": "fairly",
+      "relation_to_truth": "partial",
+      "motive": null,
+      "distortion_note": "Heard the latch accurately but did not see who was inside the vault."
+    },
+    {
+      "belief_id": "bel_s1_01",
+      "holder_character_id": "char_s1",
+      "about_event_ids": [
+        "te_03"
+      ],
+      "content": "I never left the South Gate desk between 21:15 and 21:45 and did not touch key K-14.",
+      "source": "saw",
+      "confidence": "certain",
+      "relation_to_truth": "fabricated",
+      "motive": "Conceal unauthorized removal of brass key K-14.",
+      "distortion_note": null
+    },
+    {
+      "belief_id": "bel_s1_02",
+      "holder_character_id": "char_s1",
+      "about_event_ids": [
+        "te_04"
+      ],
+      "content": "I did not enter the Archive Vault on the night of 14 November.",
+      "source": "saw",
+      "confidence": "certain",
+      "relation_to_truth": "fabricated",
+      "motive": "Deny presence during trust deed photographing.",
+      "distortion_note": null
+    }
+  ],
+  "evidence_origins": [
+    {
+      "evidence_id": "ev_01_fir",
+      "origin_event_ids": [
+        "te_07"
+      ],
+      "what_it_truly_shows": "Official report logged after Priya discovered Locker L-4 unlatched.",
+      "authenticity": "authentic",
+      "reliability": 0.9,
+      "notes": ""
+    },
+    {
+      "evidence_id": "ev_02_gate_log",
+      "origin_event_ids": [
+        "te_06"
+      ],
+      "what_it_truly_shows": "Rohan backdated a 21:30 patrol signature after returning at 21:40.",
+      "authenticity": "altered",
+      "reliability": 0.45,
+      "notes": "Ink entry timestamped 21:30 was actually written at 21:41."
+    },
+    {
+      "evidence_id": "ev_03_keycard_log",
+      "origin_event_ids": [
+        "te_04"
+      ],
+      "what_it_truly_shows": "Badge G-07 (Rohan Kulkarni) unlocked Archive Vault door at 21:27:14 UTC.",
+      "authenticity": "authentic",
+      "reliability": 0.98,
+      "notes": ""
+    },
+    {
+      "evidence_id": "ev_04_duty_roster",
+      "origin_event_ids": [
+        "te_01",
+        "te_02"
+      ],
+      "what_it_truly_shows": "Assigned evening shift schedule placing Rohan at South Gate and Priya at Vault.",
+      "authenticity": "authentic",
+      "reliability": 0.85,
+      "notes": ""
+    },
+    {
+      "evidence_id": "ev_05_stmt_meera",
+      "origin_event_ids": [
+        "te_02",
+        "te_03"
+      ],
+      "what_it_truly_shows": "Corroborates key K-14 hanging at 21:08 and Rohan walking to East Corridor at 21:23.",
+      "authenticity": "authentic",
+      "reliability": 0.88,
+      "notes": ""
+    },
+    {
+      "evidence_id": "ev_06_stmt_arjun",
+      "origin_event_ids": [
+        "te_03"
+      ],
+      "what_it_truly_shows": "Accurate observation of empty rack distorted by uncalibrated clock reading 21:05.",
+      "authenticity": "authentic",
+      "reliability": 0.6,
+      "notes": "Time error is unintentional mistake, not fabrication."
+    },
+    {
+      "evidence_id": "ev_07_stmt_priya",
+      "origin_event_ids": [
+        "te_01",
+        "te_04",
+        "te_07"
+      ],
+      "what_it_truly_shows": "Accurately locks L-4 at 21:05 and hears latch snap at 21:30.",
+      "authenticity": "authentic",
+      "reliability": 0.92,
+      "notes": ""
+    },
+    {
+      "evidence_id": "ev_08_stmt_rohan",
+      "origin_event_ids": [
+        "te_03",
+        "te_04",
+        "te_06"
+      ],
+      "what_it_truly_shows": "Fabricated alibi claiming uninterrupted presence at South Gate.",
+      "authenticity": "authentic",
+      "reliability": 0.35,
+      "notes": ""
+    },
+    {
+      "evidence_id": "ev_09_gate_cctv",
+      "origin_event_ids": [
+        "te_04"
+      ],
+      "what_it_truly_shows": "Corridor camera CAM-02 shows figure exiting Vault at true time 21:30; burned-in overlay says 21:35 (+5m clock drift).",
+      "authenticity": "authentic",
+      "reliability": 0.8,
+      "notes": "Misleading timestamp: camera clock runs exactly 5 minutes fast."
+    },
+    {
+      "evidence_id": "ev_10_locker_photo",
+      "origin_event_ids": [
+        "te_05",
+        "te_07"
+      ],
+      "what_it_truly_shows": "Unlatched Locker L-4 and torn blue lanyard thread matching guard strap.",
+      "authenticity": "authentic",
+      "reliability": 0.94,
+      "notes": ""
+    }
+  ],
+  "planted_contradictions": [
+    {
+      "pc_id": "pc_01",
+      "a_ref": {
+        "kind": "belief",
+        "ref_id": "bel_s1_01",
+        "detail": null
+      },
+      "b_ref": {
+        "kind": "evidence",
+        "ref_id": "ev_03_keycard_log",
+        "detail": null
+      },
+      "explanation": "Rohan claims continuous presence at South Gate 21:15-21:45, but his badge G-07 opened Archive Vault at 21:27.",
+      "resolvable_by": [
+        {
+          "kind": "evidence",
+          "ref_id": "ev_03_keycard_log",
+          "detail": null
+        },
+        {
+          "kind": "evidence",
+          "ref_id": "ev_05_stmt_meera",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "pc_id": "pc_02",
+      "a_ref": {
+        "kind": "evidence",
+        "ref_id": "ev_09_gate_cctv",
+        "detail": null
+      },
+      "b_ref": {
+        "kind": "evidence",
+        "ref_id": "ev_07_stmt_priya",
+        "detail": null
+      },
+      "explanation": "CAM-02 displays 21:35 while Priya heard the latch at 21:30 because CAM-02's internal clock is +5 minutes fast.",
+      "resolvable_by": [
+        {
+          "kind": "event",
+          "ref_id": "te_04",
+          "detail": null
+        },
+        {
+          "kind": "evidence",
+          "ref_id": "ev_03_keycard_log",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "pc_id": "pc_03",
+      "a_ref": {
+        "kind": "belief",
+        "ref_id": "bel_w2_01",
+        "detail": null
+      },
+      "b_ref": {
+        "kind": "event",
+        "ref_id": "te_02",
+        "detail": null
+      },
+      "explanation": "Arjun states hook 14 was empty at 21:05, conflicting with Priya placing key K-14 there at 21:08 due to a misread clock.",
+      "resolvable_by": [
+        {
+          "kind": "evidence",
+          "ref_id": "ev_05_stmt_meera",
+          "detail": null
+        },
+        {
+          "kind": "event",
+          "ref_id": "te_02",
+          "detail": null
+        }
+      ]
+    }
+  ],
+  "sealed_at": "2025-11-14T22:00:00Z"
+}

@@ -1,6 +1,6 @@
 # TASK-TRU-006: Bundle publisher: grants, knowledge sheets, memory seeds
 
-Status: IN_REVIEW
+Status: COMPLETED
 Priority: HIGH
 Phase: 5
 Scope: MVP

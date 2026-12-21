@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case_golden_001",
+  "title": "The Missing Ledger Key at Verbena Archive",
+  "jurisdiction_profile": "fictional",
+  "public_brief": "Brass key K-14 vanished from the Verbena Archive Main Lobby on the night of 14 November 2025, and Ledger Locker L-4 inside the Archive Vault was found unlatched. Security guard Rohan Kulkarni denies leaving the South Gate.",
+  "manifest": {
+    "schema_version": "1.0",
+    "case_id": "case_golden_001",
+    "bundle_version": "1.0",
+    "generator_version": "hand-authored-1.0",
+    "seed": 20251114,
+    "file_hashes": {
+      "evidence/ev_01_fir.md": "a57d0b99b3ec5cef7af4a6b749c71f67af8c4081a55c30900e232dbf81a1ee96",
+      "evidence/ev_02_gate_log.md": "9a40f40a325dacb7cddd219593df894b8978ab1fdd5304e2dcd9f60771d9a864",
+      "evidence/ev_03_keycard_log.md": "6276b64d6cdd56f254db1b2baddbe7415cf7f8d89b8d64d5599ca2a2c61344ed",
+      "evidence/ev_04_duty_roster.md": "ab93a080e82744c621e6fd04d824dd189730882656c2f55eedfd598b1598a5db",
+      "evidence/ev_05_stmt_meera.md": "f63902d87173ad769aa8d9e14b56f3952c15ec02c36d476b76e97f2aa2965fee",
+      "evidence/ev_06_stmt_arjun.md": "eb87f5b9d3c25537b729465c7792fbfc1cb17d227f1639738718bf194744f9e3",
+      "evidence/ev_07_stmt_priya.md": "3aed8663312ed4e726977a5550b1a6ec539fe082f4a0f0d928b8ab97c824ac59",
+      "evidence/ev_08_stmt_rohan.md": "518301ce0a819b374eee4ae16124161a5e6ca35653fa53b822d13f6b00a98708",
+      "evidence/ev_09_gate_cctv.png": "d76c7c412442a018dc6fdd8209a4195f2f7b43bbb6c7815ec73bcb77a7a5498d",
+      "evidence/ev_10_locker_photo.png": "e7fe07fae1de1a55259593c536ffc2ee74f053aa420734534f8775755db898af"
+    },
+    "bundle_sha256": "10b2469d44ea6685e1892f650e38954c4b3eb548464f0e6767e5ddef9b45adb2",
+    "created_at": "2025-11-14T22:00:00Z"
+  },
+  "characters": [
+    {
+      "character_id": "char_w1",
+      "name": "Meera Nair",
+      "role": "witness",
+      "appearance": "",
+      "public_summary": "Evening desk clerk.",
+      "traits": []
+    },
+    {
+      "character_id": "char_w2",
+      "name": "Arjun Verma",
+      "role": "witness",
+      "appearance": "",
+      "public_summary": "Facilities technician.",
+      "traits": []
+    },
+    {
+      "character_id": "char_w3",
+      "name": "Priya Menon",
+      "role": "witness",
+      "appearance": "",
+      "public_summary": "Senior archivist.",
+      "traits": []
+    },
+    {
+      "character_id": "char_s1",
+      "name": "Rohan Kulkarni",
+      "role": "suspect",
+      "appearance": "",
+      "public_summary": "Night security guard.",
+      "traits": []
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev_01_fir",
+      "kind": "fir",
+      "title": "FIR-2025-114",
+      "media_type": "text",
+      "file_path": "evidence/ev_01_fir.md",
+      "sha256": "a57d0b99b3ec5cef7af4a6b749c71f67af8c4081a55c30900e232dbf81a1ee96",
+      "owner_principal_id": "prin_pros",
+      "summary": ""
+    },
+    {
+      "evidence_id": "ev_02_gate_log",
+      "kind": "log",
+      "title": "South Gate Guard Patrol Register",
+      "media_type": "text",
+      "file_path": "evidence/ev_02_gate_log.md",
+      "sha256": "9a40f40a325dacb7cddd219593df894b8978ab1fdd5304e2dcd9f60771d9a864",
+      "owner_principal_id": "prin_pros",
+      "summary": ""
+    },
+    {
+      "evidence_id": "ev_03_keycard_log",
+      "kind": "log",
+      "title": "Electronic Keycard Access Log",
+      "media_type": "text",
+      "file_path": "evidence/ev_03_keycard_log.md",
+      "sha256": "6276b64d6cdd56f254db1b2baddbe7415cf7f8d89b8d64d5599ca2a2c61344ed",
+      "owner_principal_id": "prin_pros",
+      "summary": ""
+    },
+    {
+      "evidence_id": "ev_04_duty_roster",
+      "kind": "document",
+      "title": "Night Duty Roster",
+      "media_type": "text",
+      "file_path": "evidence/ev_04_duty_roster.md",
+      "sha256": "ab93a080e82744c621e6fd04d824dd189730882656c2f55eedfd598b1598a5db",
+      "owner_principal_id": "prin_def",
+      "summary": ""
+    },
+    {
+      "evidence_id": "ev_05_stmt_meera",
+      "kind": "statement",
+      "title": "Witness Statement \u2014 Meera Nair",
+      "media_type": "text",
+      "file_path": "evidence/ev_05_stmt_meera.md",
+      "sha256": "f63902d87173ad769aa8d9e14b56f3952c15ec02c36d476b76e97f2aa2965fee",
+      "owner_principal_id": "prin_pros",
+      "summary": ""
+    },
+    {
+      "evidence_id": "ev_06_stmt_arjun",
+      "kind": "statement",
+      "title": "Witness Statement \u2014 Arjun Verma",
+      "media_type": "text",
+      "file_path": "evidence/ev_06_stmt_arjun.md",
+      "sha256": "eb87f5b9d3c25537b729465c7792fbfc1cb17d227f1639738718bf194744f9e3",
+      "owner_principal_id": "prin_def",
+      "summary": ""
+    },
+    {
+      "evidence_id": "ev_07_stmt_priya",
+      "kind": "statement",
+      "title": "Witness Statement \u2014 Priya Menon",
+      "media_type": "text",
+      "file_path": "evidence/ev_07_stmt_priya.md",
+      "sha256": "3aed8663312ed4e726977a5550b1a6ec539fe082f4a0f0d928b8ab97c824ac59",
+      "owner_principal_id": "prin_pros",
+      "summary": ""
+    },
+    {
+      "evidence_id": "ev_08_stmt_rohan",
+      "kind": "statement",
+      "title": "Suspect Statement \u2014 Rohan Kulkarni",
+      "media_type": "text",
+      "file_path": "evidence/ev_08_stmt_rohan.md",
+      "sha256": "518301ce0a819b374eee4ae16124161a5e6ca35653fa53b822d13f6b00a98708",
+      "owner_principal_id": "prin_def",
+      "summary": ""
+    },
+    {
+      "evidence_id": "ev_09_gate_cctv",
+      "kind": "cctv",
+      "title": "East Corridor CCTV Still (CAM-02, stamped 21:35)",
+      "media_type": "image",
+      "file_path": "evidence/ev_09_gate_cctv.png",
+      "sha256": "d76c7c412442a018dc6fdd8209a4195f2f7b43bbb6c7815ec73bcb77a7a5498d",
+      "owner_principal_id": "prin_pros",
+      "summary": "Camera overlay reads 21:35:00; verify clock drift separately."
+    },
+    {
+      "evidence_id": "ev_10_locker_photo",
+      "kind": "photo",
+      "title": "Crime-Scene Photo \u2014 Locker L-4 & Thread",
+      "media_type": "image",
+      "file_path": "evidence/ev_10_locker_photo.png",
+      "sha256": "e7fe07fae1de1a55259593c536ffc2ee74f053aa420734534f8775755db898af",
+      "owner_principal_id": "prin_judge",
+      "summary": ""
+    }
+  ],
+  "knowledge_sheets": [
+    {
+      "sheet_id": "ks_char_s1",
+      "character_id": "char_s1",
+      "principal_id": "prin_s1",
+      "background": "Night security guard at Verbena Archive (badge G-07).",
+      "items": [
+        {
+          "item_id": "bel_s1_01",
+          "content": "I never left the South Gate desk between 21:15 and 21:45 and did not touch key K-14.",
+          "source": "saw",
+          "confidence": "certain"
+        },
+        {
+          "item_id": "bel_s1_02",
+          "content": "I did not enter the Archive Vault on the night of 14 November.",
+          "source": "saw",
+          "confidence": "certain"
+        }
+      ],
+      "allowed_entity_ids": [
+        "char_s1"
+      ]
+    },
+    {
+      "sheet_id": "ks_char_w1",
+      "character_id": "char_w1",
+      "principal_id": "prin_w1",
+      "background": "Evening desk clerk assigned to the Main Lobby reception desk.",
+      "items": [
+        {
+          "item_id": "bel_w1_01",
+          "content": "Priya placed brass key K-14 on hook 14 of the lobby rack around 21:08.",
+          "source": "saw",
+          "confidence": "certain"
+        },
+        {
+          "item_id": "bel_w1_02",
+          "content": "I saw Rohan walk through the Main Lobby toward the East Corridor around 21:23.",
+          "source": "saw",
+          "confidence": "fairly"
+        }
+      ],
+      "allowed_entity_ids": [
+        "char_w1"
+      ]
+    },
+    {
+      "sheet_id": "ks_char_w2",
+      "character_id": "char_w2",
+      "principal_id": "prin_w2",
+      "background": "Facilities technician servicing lobby lighting and ventilation.",
+      "items": [
+        {
+          "item_id": "bel_w2_01",
+          "content": "The lobby key rack looked empty when I glanced at hook 14; my wall clock said 21:05.",
+          "source": "saw",
+          "confidence": "fairly"
+        }
+      ],
+      "allowed_entity_ids": [
+        "char_w2"
+      ]
+    },
+    {
+      "sheet_id": "ks_char_w3",
+      "character_id": "char_w3",
+      "principal_id": "prin_w3",
+      "background": "Senior archivist responsible for Ledger Locker L-4 and key K-14.",
+      "items": [
+        {
+          "item_id": "bel_w3_01",
+          "content": "I locked Locker L-4 myself at 21:05 before bringing key K-14 to the lobby.",
+          "source": "saw",
+          "confidence": "certain"
+        },
+        {
+          "item_id": "bel_w3_02",
+          "content": "I heard the Locker L-4 metal latch snap shut at 21:30 from the East Corridor, though the light was dim.",
+          "source": "heard",
+          "confidence": "fairly"
+        }
+      ],
+      "allowed_entity_ids": [
+        "char_w3"
+      ]
+    }
+  ],
+  "initial_distribution": {
+    "grants_by_principal": {
+      "prin_pros": [
+        "ev_01_fir",
+        "ev_02_gate_log",
+        "ev_03_keycard_log",
+        "ev_05_stmt_meera",
+        "ev_07_stmt_priya",
+        "ev_09_gate_cctv"
+      ],
+      "prin_def": [
+        "ev_01_fir",
+        "ev_04_duty_roster",
+        "ev_06_stmt_arjun",
+        "ev_08_stmt_rohan"
+      ],
+      "prin_judge": [
+        "ev_01_fir",
+        "ev_10_locker_photo"
+      ]
+    },
+    "knowledge_sheets_by_principal": {
+      "prin_w1": "ks_char_w1",
+      "prin_w2": "ks_char_w2",
+      "prin_w3": "ks_char_w3",
+      "prin_s1": "ks_char_s1"
+    },
+    "workspace_seeds_by_principal": {
+      "prin_pros": [
+        "Review Electronic Keycard Access Log alongside witness timelines."
+      ],
+      "prin_def": [
+        "Verify shift schedule and inspect Arjun Verma's lobby time note."
+      ]
+    }
+  }
+}

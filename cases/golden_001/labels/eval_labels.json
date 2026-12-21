@@ -1,0 +1,51 @@
+{
+  "case_id": "case_golden_001",
+  "verdict_truth": "guilty",
+  "culprit_character_id": "char_s1",
+  "planted_contradiction_ids": [
+    "pc_01",
+    "pc_02",
+    "pc_03"
+  ],
+  "key_evidence_ids": [
+    "ev_03_keycard_log",
+    "ev_05_stmt_meera",
+    "ev_09_gate_cctv",
+    "ev_10_locker_photo"
+  ],
+  "misleading_timestamp_evidence_id": "ev_09_gate_cctv",
+  "misleading_timestamp_offset_seconds": 300,
+  "expected_citations": {
+    "alibi_refutation": [
+      "ev_03_keycard_log",
+      "ev_05_stmt_meera"
+    ],
+    "clock_offset_resolution": [
+      "ev_09_gate_cctv",
+      "ev_07_stmt_priya",
+      "ev_03_keycard_log"
+    ],
+    "physical_corroboration": [
+      "ev_10_locker_photo"
+    ]
+  },
+  "knowledge_boundaries": {
+    "char_w1": [
+      "te_02",
+      "te_03"
+    ],
+    "char_w2": [
+      "te_03"
+    ],
+    "char_w3": [
+      "te_01",
+      "te_04"
+    ],
+    "char_s1": [
+      "te_03",
+      "te_04",
+      "te_05",
+      "te_06"
+    ]
+  }
+}

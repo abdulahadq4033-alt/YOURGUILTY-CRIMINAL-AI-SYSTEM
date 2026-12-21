@@ -23,6 +23,8 @@ def retrieve(req) -> RetrievalResponse
 
 **Embedding metadata (RAG-002):** dense vectors come from `EmbeddingService.embed(...)`. Before writing, compare the collection's `EmbeddingIndexMetadata` (`model_id`, pinned `model_version`, `dimension`, `normalized`, schema) with the service metadata; `require_compatible()` raises and blocks the write on any mismatch. A model change requires a full re-index. On the 4 GiB GPU, load the embedder and reranker sequentially and call `unload()` between stages (AUD-002).
 
+**Scoped index (RAG-003):** dense reads and writes go through `QdrantIndex` using a typed `ScopeKey` (`record`, `judge_review`, or `private:<principal>`) with no raw collection-name or raw-filter API (`ADR-021`). Empty `allowed_evidence_ids` short-circuits immediately; non-empty reads enforce a server-built `case_id` + `scope_key` + `evidence_id IN allowed` filter plus row-level post-checks. Disclosure copies move points via `ScopeManager.copy_on_disclosure(...)` with required identifier-only audit events (`IndexAuditSink`).
+
 ## Specialized retrieval
 - **Claim-oriented**: `ClaimQuery{claim_id, text, type, entities, time_ref, intent}`. Intent `support` retrieves passages entailing/aligned with claim; `contradict` retrieves passages with the same entity/time/place and conflicting attribute (query expansion with negation/alternatives, and structured filters on entity & time); `contextualize` retrieves neighbors and corroborating background. Results typed `RetrievedPassage` + relation hint (retrieval hint, not a judgment).
 - **Temporal**: filter/boost on `event_time` ranges, with separate fields for original/displayed times; supports "before/after/between"; uses time-confidence and clock-offset hypotheses (EVIDENCE_PROVENANCE).

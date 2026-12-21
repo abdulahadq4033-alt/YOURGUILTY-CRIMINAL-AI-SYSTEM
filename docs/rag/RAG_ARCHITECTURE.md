@@ -19,8 +19,8 @@ flowchart LR
 ```
 **Permission step is first and last**: it fixes the searchable scope *before* any query is executed and re-validates every returned chunk.
 
-## Index layout (Qdrant, PROPOSED)
-Collections by scope, not one global collection: `case_{case_id}__record` (admitted + record transcript), `case_{case_id}__private__{principal}` (per principal private/granted), `case_{case_id}__judge_review` (submitted pending review). When an item is disclosed/admitted, the executor **copies** its points (or re-points via grant-keyed index) into the target collection — the move is an auditable event. Alternative if collection count is a problem: one collection with payload `scope_key` + mandatory server-injected filter; chosen in TASK-RAG-003 after a leak test (`UNDER EVALUATION`). Dense vector: BGE-M3 (1024-d); sparse vector or separate BM25 for lexical.
+## Index layout (Qdrant; scoping strategy `APPROVED` via ADR-021)
+Collections by scope, not one global collection: `case_{case_id}__record` (admitted + record transcript), `case_{case_id}__private__{principal}` (per principal private/granted), `case_{case_id}__judge_review` (submitted pending review). When an item is disclosed/admitted, `ScopeManager.copy_on_disclosure(...)` **copies** its points into the target collection while keeping the source intact — the move is an auditable operation requiring an `IndexAuditSink`. A single shared collection with a mandatory `scope_key` filter was leak-tested and rejected as the sole boundary in TASK-RAG-003 (`ADR-021`). Dense vector: BGE-M3 (1024-d); sparse vector or separate BM25 for lexical (TASK-RAG-004).
 
 ## Retrieval policies per agent (`RetrievalPolicy`)
 | Policy | Agents | Scope | Techniques |
@@ -62,3 +62,13 @@ Implemented in `backend/yourguilty/case_intelligence/schemas.py`: `Citation` enf
 - `BGE_M3_AUDITED_REVISION` (`5617a9f6...`) is the snapshot audited on 2026-12-16. FlagEmbedding does not reliably forward `revision`, so pin the weights at deployment by pre-fetching that snapshot and passing its local path as `model_id`.
 - Memory: AUD-002 measured a 4 GiB GPU. Load the embedder and reranker sequentially; `unload()` drops the model and clears the CUDA cache. Use fp16 on CUDA and fp32 on CPU.
 - Determinism: CPU output is stable for the same model revision and input; GPU output is reproducible within floating-point tolerance, not guaranteed bit-identical. Tests use an injected deterministic backend. The service never logs or caches input text; callers authorize evidence first, and query results are never cached across principals.
+
+## Scoped Qdrant index (RAG-003)
+
+`backend/yourguilty/case_intelligence/index/` implements the per-scope Qdrant storage boundary (`ADR-021`):
+
+- `ScopeKey` is the only way to address a collection (`record`, `judge_review`, or `private:<principal>`); raw collection names and raw filters are not exposed. Long IDs are compacted deterministically with a SHA-256 suffix within Qdrant's 255-character limit.
+- Every collection stores `yourguilty` metadata (schema `1.0`, kind `evidence_chunks`, exact scope, and `EmbeddingIndexMetadata`) in Qdrant `config.metadata` (verified on Qdrant server `1.20.3`). Collections without a matching marker or with an incompatible embedder/dimension/distance are refused before reads, writes, or deletes.
+- `QdrantIndex.search(...)` and `QdrantIndex.scroll(...)` short-circuit on empty `allowed_evidence_ids`, always build a mandatory `case_id` + `scope_key` + `evidence_id IN allowed` filter, and post-check every returned row against the scope, allowed IDs, deterministic UUIDv5 point ID, and finite score before surfacing it.
+- `ScopeManager` requires an `IndexAuditSink` for `copy_on_disclosure`, `delete_scope`, and `remove_points`. It emits identifier-only `started`/`completed`/`failed` events (no evidence text or queries). A `started` sink failure blocks the mutation; repeated copy-on-disclosure calls are idempotent and preserve the source scope.
+- Current limits (logged in `ARCHITECTURAL_DECISIONS.md`): evidence chunks only (record-transcript points without `evidence_id` defer to `RAG-005`), no durable production `IndexAuditSink` yet (`RAG-005`/Phase 07), and vector-duplication cost on disclosure must be measured in `RAG-019`.

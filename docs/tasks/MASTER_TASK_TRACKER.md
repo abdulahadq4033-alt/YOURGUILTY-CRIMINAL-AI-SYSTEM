@@ -103,7 +103,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 |---|---|---|---|---|---|---|
 | [TASK-RAG-001](phase-04-rag/TASK-RAG-001-chunk-locator-and-citation-schemas.md) | Chunk, locator and citation schemas | HIGH | MVP | SMALL | DB-003, ING-006 | COMPLETED |
 | [TASK-RAG-002](phase-04-rag/TASK-RAG-002-embedding-service-interface-and-bge-m3-implementation.md) | Embedding service interface and BGE-M3 implementation | HIGH | MVP | MEDIUM | AUD-002, FND-007 | COMPLETED |
-| [TASK-RAG-003](phase-04-rag/TASK-RAG-003-qdrant-setup-and-scoped-collection-manager.md) | Qdrant setup and scoped collection manager | HIGH | MVP | LARGE | FND-006, RAG-001, DB-008 | NOT_STARTED |
+| [TASK-RAG-003](phase-04-rag/TASK-RAG-003-qdrant-setup-and-scoped-collection-manager.md) | Qdrant setup and scoped collection manager | HIGH | MVP | LARGE | FND-006, RAG-001, DB-008 | IN_REVIEW |
 | [TASK-RAG-004](phase-04-rag/TASK-RAG-004-scoped-lexical-index-bm25-or-qdrant-sparse.md) | Scoped lexical index (BM25 or Qdrant sparse) | HIGH | MVP | MEDIUM | RAG-003 | NOT_STARTED |
 | [TASK-RAG-005](phase-04-rag/TASK-RAG-005-indexing-pipeline-driven-by-label-events.md) | Indexing pipeline driven by label events | HIGH | MVP | MEDIUM | RAG-002, RAG-003, RAG-004, ING-009 | NOT_STARTED |
 | [TASK-RAG-006](phase-04-rag/TASK-RAG-006-hybrid-retrieval-with-reciprocal-rank-fusion.md) | Hybrid retrieval with Reciprocal Rank Fusion | HIGH | MVP | MEDIUM | RAG-005 | NOT_STARTED |

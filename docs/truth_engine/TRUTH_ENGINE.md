@@ -37,5 +37,7 @@ Timeline, place-graph, shortest-path travel feasibility (Floyd–Warshall), and 
 ## Publication of authorized information
 `publish(bundle)` writes: public case brief; `evidence` rows + grants per `initial_distribution`; witness/suspect Knowledge Sheets (belief content without truth relation); lawyer initial workspace seeds; character public profiles. Publication log recorded in `truth.publication_log` with hashes.
 
+Implemented in `backend/yourguilty/truth/publish.py` (`publish_case_bundle`, `build_knowledge_sheets`, `verify_no_hidden_fields`, `PublishedBundleResult`, `HiddenTruthLeakError`, `PublishConflictError`). Publication fails closed before any DB writes if `assert_truth_package_valid` fails or if any hidden-truth key (`HIDDEN_ONLY_FIELD_NAMES`) or canary string (`>= 16` chars from truth summary, motives, distortion notes, evidence origins, or planted contradictions) appears in publishable artifacts. Knowledge sheets and workspace seeds are returned in `PublishedBundleResult` (no DB table exists yet; persisted memory arrives in Phase 06 `HAR-008`).
+
 ## Runtime interaction
 During a trial, the Truth Engine is **not** consulted by agents. Allowed runtime uses: (a) Boundary Checker compares claims against the *published* Knowledge Sheet, not the truth; (b) post-trial evaluation reads truth to score outcomes.

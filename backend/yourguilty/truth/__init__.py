@@ -1,5 +1,13 @@
 """Isolated Truth Engine package (INV-03)."""
 
+from .publish import (
+    HiddenTruthLeakError,
+    PublishConflictError,
+    PublishedBundleResult,
+    build_knowledge_sheets,
+    publish_case_bundle,
+    verify_no_hidden_fields,
+)
 from .schemas import (
     BUNDLE_SCHEMA_VERSION,
     HIDDEN_ONLY_FIELD_NAMES,
@@ -64,4 +72,10 @@ __all__ = [
     "TruthNotFoundError",
     "TruthPackageConflictError",
     "TruthRepository",
+    "HiddenTruthLeakError",
+    "PublishConflictError",
+    "PublishedBundleResult",
+    "build_knowledge_sheets",
+    "publish_case_bundle",
+    "verify_no_hidden_fields",
 ]

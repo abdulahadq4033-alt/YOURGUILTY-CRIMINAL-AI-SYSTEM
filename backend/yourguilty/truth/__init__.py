@@ -26,6 +26,13 @@ from .schemas import (
     export_bundle_json_schemas,
     export_truth_json_schemas,
 )
+from .store import (
+    REQUIRED_TRUTH_ROLE,
+    SealedTruthError,
+    TruthNotFoundError,
+    TruthPackageConflictError,
+    TruthRepository,
+)
 
 __all__ = [
     "BUNDLE_SCHEMA_VERSION",
@@ -52,4 +59,9 @@ __all__ = [
     "TruthRef",
     "export_bundle_json_schemas",
     "export_truth_json_schemas",
+    "REQUIRED_TRUTH_ROLE",
+    "SealedTruthError",
+    "TruthNotFoundError",
+    "TruthPackageConflictError",
+    "TruthRepository",
 ]

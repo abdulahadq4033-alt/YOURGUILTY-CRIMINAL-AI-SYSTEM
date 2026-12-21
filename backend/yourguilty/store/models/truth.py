@@ -31,6 +31,11 @@ class TruthPackageRow(TruthBase):
     culprit_character_id: Mapped[str] = mapped_column(String(64), nullable=False)
     verdict_truth: Mapped[str] = mapped_column(String(32), nullable=False)
     summary: Mapped[str] = mapped_column(Text, nullable=False)
+    world_metadata: Mapped[dict[str, Any]] = mapped_column(
+        _JSON_COL,
+        default=dict,
+        nullable=False,
+    )
     sealed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
@@ -82,6 +87,7 @@ class BeliefRecordRow(TruthBase):
     confidence: Mapped[str] = mapped_column(String(32), nullable=False)
     relation_to_truth: Mapped[str] = mapped_column(String(32), nullable=False)
     motive: Mapped[str | None] = mapped_column(Text, nullable=True)
+    distortion_note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 class EvidenceOriginRow(TruthBase):

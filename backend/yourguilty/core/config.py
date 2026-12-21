@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+from collections.abc import Mapping
 from functools import lru_cache
 from typing import Literal
 from urllib.parse import urlparse
@@ -302,3 +304,22 @@ def get_settings() -> AppSettings:
 def get_truth_settings() -> TruthSettings:
     """Return cached Truth Engine settings (must not be called by agent runtime)."""
     return TruthSettings()  # type: ignore[call-arg]
+
+
+_FORBIDDEN_AGENT_ENV_KEYS = ("TRUTH_DATABASE_URL",)
+
+
+def assert_no_truth_env(env: Mapping[str, str] | None = None) -> None:
+    """Raise if any Hidden Truth credential variable is present in an agent environment.
+
+    Safe to call from agent/orchestration startup code without importing ``yourguilty.truth``.
+    Never reads or includes secret values in error messages.
+    """
+    source = os.environ if env is None else env
+    lowered = {key.upper() for key in source}
+    found = sorted(key for key in _FORBIDDEN_AGENT_ENV_KEYS if key in lowered)
+    if found:
+        names = ", ".join(found)
+        raise RuntimeError(
+            f"Hidden Truth credential environment variable(s) forbidden in agent process: {names}"
+        )

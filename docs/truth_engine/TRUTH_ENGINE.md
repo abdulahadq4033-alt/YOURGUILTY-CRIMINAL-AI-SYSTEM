@@ -5,6 +5,8 @@ Generates and holds the hidden fictional ground truth; publishes only what each 
 ## Isolation
 Postgres schema `truth` + role `truth_rw`; `TRUTH_DATABASE_URL` only available to the Truth Engine process/CLI and the evaluation module; import-linter forbids `truth` imports from `agents/harness/governance/case_intelligence/orchestration`. No embeddings or retrieval over the truth store.
 
+Implemented in `backend/yourguilty/truth/store.py` (`TruthRepository`, `TruthRepository.from_engine`, `SealedTruthError`, `TruthNotFoundError`, `TruthPackageConflictError`). Non-SQLite engines must authenticate as `truth_rw`; sealed packages cannot be overwritten or re-sealed. Agent/orchestration processes can call `yourguilty.core.config.assert_no_truth_env()` at startup to assert `TRUTH_DATABASE_URL` is absent without importing `yourguilty.truth` or exposing secret values. Migration `0002_truth_world_metadata` adds `truth.truth_packages.world_metadata` (JSONB for `schema_version`, `places`, `travel_matrix`, `characters`) and `truth.belief_records.distortion_note` (nullable text) for lossless `TruthPackage` persistence.
+
 ## Truth model (typed, not prose)
 ```python
 class TrueEvent(BaseModel):

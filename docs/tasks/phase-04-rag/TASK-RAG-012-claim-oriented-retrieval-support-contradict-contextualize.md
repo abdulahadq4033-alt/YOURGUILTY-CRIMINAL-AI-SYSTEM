@@ -1,6 +1,6 @@
 # TASK-RAG-012: Claim-oriented retrieval (support/contradict/contextualize)
 
-Status: IN_REVIEW
+Status: COMPLETED
 Priority: HIGH
 Phase: 4
 Scope: MVP

@@ -158,9 +158,9 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | [TASK-HAR-004](phase-06-agent-harness/TASK-HAR-004-local-llama-cpp-specifics-grammar-vision.md) | Local llama.cpp specifics (grammar, vision) | MEDIUM | MVP | MEDIUM | HAR-003 | NOT_STARTED |
 | [TASK-HAR-005](phase-06-agent-harness/TASK-HAR-005-model-router.md) | Model router | HIGH | MVP | MEDIUM | HAR-003 | COMPLETED |
 | [TASK-HAR-006](phase-06-agent-harness/TASK-HAR-006-structured-output-engine-with-repair-loop.md) | Structured output engine with repair loop | HIGH | MVP | MEDIUM | HAR-003 | COMPLETED |
-| [TASK-HAR-007](phase-06-agent-harness/TASK-HAR-007-contextbuilder-principal-scoped.md) | ContextBuilder (principal-scoped) | HIGH | MVP | MEDIUM | DB-008, HAR-001 | NOT_STARTED |
-| [TASK-HAR-008](phase-06-agent-harness/TASK-HAR-008-scoped-memory-manager.md) | Scoped memory manager | HIGH | MVP | MEDIUM | DB-002, DB-008 | NOT_STARTED |
-| [TASK-HAR-009](phase-06-agent-harness/TASK-HAR-009-tool-registry-with-permission-scoping.md) | Tool registry with permission scoping | HIGH | MVP | MEDIUM | HAR-001, DB-008 | NOT_STARTED |
+| [TASK-HAR-007](phase-06-agent-harness/TASK-HAR-007-contextbuilder-principal-scoped.md) | ContextBuilder (principal-scoped) | HIGH | MVP | MEDIUM | DB-008, HAR-001 | COMPLETED |
+| [TASK-HAR-008](phase-06-agent-harness/TASK-HAR-008-scoped-memory-manager.md) | Scoped memory manager | HIGH | MVP | MEDIUM | DB-002, DB-008 | COMPLETED |
+| [TASK-HAR-009](phase-06-agent-harness/TASK-HAR-009-tool-registry-with-permission-scoping.md) | Tool registry with permission scoping | HIGH | MVP | MEDIUM | HAR-001, DB-008 | COMPLETED |
 | [TASK-HAR-010](phase-06-agent-harness/TASK-HAR-010-guardrails-untrusted-text-handling-and-output-scanning.md) | Guardrails: untrusted-text handling and output scanning | HIGH | MVP | MEDIUM | HAR-006, DB-010 | NOT_STARTED |
 | [TASK-HAR-011](phase-06-agent-harness/TASK-HAR-011-execution-limits-timeouts-and-error-taxonomy.md) | Execution limits, timeouts and error taxonomy | MEDIUM | MVP | SMALL | HAR-006 | NOT_STARTED |
 | [TASK-HAR-012](phase-06-agent-harness/TASK-HAR-012-model-call-logging-and-cassette-record-replay.md) | Model-call logging and cassette record/replay | HIGH | MVP | MEDIUM | DB-013, HAR-003 | NOT_STARTED |

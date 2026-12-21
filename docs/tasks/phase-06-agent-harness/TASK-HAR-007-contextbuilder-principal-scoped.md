@@ -1,6 +1,6 @@
 # TASK-HAR-007: ContextBuilder (principal-scoped)
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 6
 Scope: MVP
@@ -28,7 +28,7 @@ backend/yourguilty/harness/context.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Contexts contain no unauthorized content (canary tests)
+- [x] Contexts contain no unauthorized content (canary tests)
 
 ## Testing Requirements
 Leak tests. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -40,4 +40,9 @@ Update agents/SHARED_AGENT_HARNESS.md, providers/MODEL_PROVIDERS.md where behavi
 No provider-specific code outside providers/; keys server-side; contexts principal-scoped.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented principal-scoped `ContextBuilder` enforcing `PermissionService` evidence filtering, private-only memory inclusion, policy action intersection, and `INV-10` untrusted-text wrapping.
+
+- **Files changed:** `backend/yourguilty/harness/context.py`, `backend/yourguilty/harness/__init__.py`, `backend/tests/test_harness_context_memory_tools.py`, `docs/agents/SHARED_AGENT_HARNESS.md`.
+- **Verification:** `ruff check .` passed · `lint-imports --no-cache` `7 kept, 0 broken` (150 files, 709 deps) · `pytest tests/test_harness_context_memory_tools.py` (with harness/provider suite) passed.
+- **Deviations:** None.
+- **Open issues:** None.

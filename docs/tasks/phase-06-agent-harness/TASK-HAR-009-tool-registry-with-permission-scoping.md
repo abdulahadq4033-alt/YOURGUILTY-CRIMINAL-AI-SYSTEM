@@ -1,6 +1,6 @@
 # TASK-HAR-009: Tool registry with permission scoping
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 6
 Scope: MVP
@@ -28,8 +28,8 @@ backend/yourguilty/harness/tools.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Tool not in policy cannot be invoked
-- [ ] Budgets enforced
+- [x] Tool not in policy cannot be invoked
+- [x] Budgets enforced
 
 ## Testing Requirements
 Tests. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -41,4 +41,9 @@ Update agents/SHARED_AGENT_HARNESS.md, providers/MODEL_PROVIDERS.md where behavi
 No provider-specific code outside providers/; keys server-side; contexts principal-scoped.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented permission-scoped `ToolRegistry` enforcing policy allow-lists, role checks, server-side authorizer hooks, typed `"read" | "proposal"` results, and per-tool/total turn budgets.
+
+- **Files changed:** `backend/yourguilty/harness/tools.py`, `backend/yourguilty/harness/__init__.py`, `backend/tests/test_harness_context_memory_tools.py`, `docs/agents/SHARED_AGENT_HARNESS.md`.
+- **Verification:** `ruff check .` passed · `lint-imports --no-cache` `7 kept, 0 broken` (150 files, 709 deps) · `pytest tests/test_harness_context_memory_tools.py` (with harness/provider suite) passed.
+- **Deviations:** None.
+- **Open issues:** None.

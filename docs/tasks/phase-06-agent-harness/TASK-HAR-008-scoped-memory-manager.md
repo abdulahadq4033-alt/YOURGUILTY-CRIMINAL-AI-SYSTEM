@@ -1,6 +1,6 @@
 # TASK-HAR-008: Scoped memory manager
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 6
 Scope: MVP
@@ -28,8 +28,8 @@ backend/yourguilty/harness/memory.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Summaries labeled by sources
-- [ ] No cross-principal access path
+- [x] Summaries labeled by sources
+- [x] No cross-principal access path
 
 ## Testing Requirements
 Tests. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -41,4 +41,9 @@ Update agents/SHARED_AGENT_HARNESS.md, providers/MODEL_PROVIDERS.md where behavi
 No provider-specific code outside providers/; keys server-side; contexts principal-scoped.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented per-principal `ScopedMemoryManager` with `INV-05` `AccessLabel.restrict` inheritance on writes/summaries and uniform empty/`None` denial on cross-principal reads.
+
+- **Files changed:** `backend/yourguilty/harness/memory.py`, `backend/yourguilty/harness/__init__.py`, `backend/tests/test_harness_context_memory_tools.py`, `docs/agents/SHARED_AGENT_HARNESS.md`.
+- **Verification:** `ruff check .` passed · `lint-imports --no-cache` `7 kept, 0 broken` (150 files, 709 deps) · `pytest tests/test_harness_context_memory_tools.py` (with harness/provider suite) passed.
+- **Deviations:** In-memory store implementation for MVP harness; durable DB-backed storage remains future work if required.
+- **Open issues:** None.

@@ -7,8 +7,14 @@ One execution framework for all LLM agents. Package `harness/`. The harness neve
 |---|---|
 | RoleInstructions | Versioned prompt templates per policy (system prompt + role card) |
 | ContextBuilder | Builds the **principal-scoped** prompt: record cursor events, own memory, retrieved evidence snippets (already authorized), turn instruction, allowed actions |
+
+Implemented in `backend/yourguilty/harness/context.py` (`ContextBuilder`, `ContextBuildRequest`, `BuiltContext`, `AuthorizedSnippet`, `wrap_untrusted_text`, `UNTRUSTED_DATA_NOTICE`). Drops unauthorized evidence silently and escapes spoofed `</untrusted_` closing tags (INV-10).
 | ScopedMemoryManager | Per-principal stores (workspace, notes, statements). Writes inherit labels; no cross-principal reads |
+
+Implemented in `backend/yourguilty/harness/memory.py` (`ScopedMemoryManager`, `MemoryEntry`, `CrossPrincipalMemoryError`). Cross-principal reads return empty/`None` uniformly; summaries inherit `AccessLabel.restrict(...)` (INV-05).
 | ToolRegistry | Tools with declared scopes; each tool call re-checks authorization server-side |
+
+Implemented in `backend/yourguilty/harness/tools.py` (`ToolRegistry`, `RegisteredTool`, `ToolCallContext`, `ToolBudgetTracker`, `ToolResult`, `ToolAuthorizationError`, `ToolBudgetExceededError`). Enforces policy allow-list, role check, optional server authorizer, and per-tool/total turn budgets.
 | ModelAdapter | `StructuredGenerator` over providers (providers/MODEL_PROVIDERS.md) |
 | StructuredOutput | JSON-schema-constrained generation + Pydantic validation + bounded repair loop |
 

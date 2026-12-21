@@ -31,6 +31,8 @@ def retrieve(req) -> RetrievalResponse
 
 **Hybrid RRF fusion (RAG-006):** `HybridRetriever.search(...)` runs both `QdrantIndex.search(...)` and `QdrantIndex.search_lexical(...)` over the same `ScopeKey` and fuses them via `reciprocal_rank_fusion(..., k=60)` with per-list deduplication and deterministic `(-score, chunk_id)` tie-breaking. Empty `allowed_evidence_ids` short-circuits before calling the embedder.
 
+**Cross-encoder reranking (RAG-007):** `BGEReranker` wraps `BAAI/bge-reranker-v2-m3` behind `Reranker` with lazy `FlagEmbedding` loading, batching, `enabled=False` / small-corpus skip (`min_candidates_to_rerank`), `latency_ms` tracking, and `unload()` CUDA cleanup for the 4 GiB dev GPU (`AUD-002`).
+
 ## Specialized retrieval
 - **Claim-oriented**: `ClaimQuery{claim_id, text, type, entities, time_ref, intent}`. Intent `support` retrieves passages entailing/aligned with claim; `contradict` retrieves passages with the same entity/time/place and conflicting attribute (query expansion with negation/alternatives, and structured filters on entity & time); `contextualize` retrieves neighbors and corroborating background. Results typed `RetrievedPassage` + relation hint (retrieval hint, not a judgment).
 - **Temporal**: filter/boost on `event_time` ranges, with separate fields for original/displayed times; supports "before/after/between"; uses time-confidence and clock-offset hypotheses (EVIDENCE_PROVENANCE).

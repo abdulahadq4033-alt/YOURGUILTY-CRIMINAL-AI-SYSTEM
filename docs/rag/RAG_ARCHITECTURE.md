@@ -99,3 +99,11 @@ Implemented in `backend/yourguilty/case_intelligence/schemas.py`: `Citation` enf
 - `reciprocal_rank_fusion(dense_hits, lexical_hits, k=60, dense_weight=1.0, lexical_weight=1.0)` computes `Σ weight_i / (k + rank_i)` with 1-based ranks, ignores duplicate `chunk_id` entries within a single list, and tie-breaks deterministically by `(-score, chunk_id)`.
 - `HybridRetriever.search(scope, query_text, allowed_evidence_ids, ...)` requires a typed `ScopeKey`, short-circuits to `[]` without embedding when `allowed_evidence_ids` is empty, runs both legs inside the same scoped collection, re-checks `case_id`/`scope_key`/`evidence_id` before fusion, and fails loudly (`CollectionMetadataError`) on legacy dense-only collections.
 - Placed in the existing `case_intelligence/retrieval/` package (instead of creating a duplicate `retrieve/` package). No exclusion counts or reasons are returned.
+
+## Cross-encoder reranker (RAG-007)
+
+`backend/yourguilty/case_intelligence/retrieval/rerank.py` defines `Reranker`, `NoOpReranker`, and the lazy-loading `BGEReranker` (`BAAI/bge-reranker-v2-m3`, default `max_length=512`, `batch_size=16`):
+
+- Disabled cleanly via `enabled=False` or `NoOpReranker`, and skipped automatically when `len(candidates) < min_candidates_to_rerank` (small corpora).
+- Validates score counts and rejects non-numeric/non-finite scores; tie-breaks deterministically by `(-rerank_score, chunk_id)` and records wall-clock `latency_ms` in `RerankResult`.
+- Follows `AUD-002` sequential GPU discipline: `unload()` / context-manager teardown drops the model and clears the CUDA cache; `use_fp16=True` is rejected on CPU.

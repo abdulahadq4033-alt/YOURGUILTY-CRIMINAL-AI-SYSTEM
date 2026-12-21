@@ -156,8 +156,8 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | [TASK-HAR-002](phase-06-agent-harness/TASK-HAR-002-provider-interface-model-registry-and-provider-leak-lint.md) | Provider interface, model registry and provider-leak lint | HIGH | MVP | MEDIUM | FND-007, AUD-007 | COMPLETED |
 | [TASK-HAR-003](phase-06-agent-harness/TASK-HAR-003-openai-compatible-provider-adapter.md) | OpenAI-compatible provider adapter | HIGH | MVP | MEDIUM | HAR-002 | COMPLETED |
 | [TASK-HAR-004](phase-06-agent-harness/TASK-HAR-004-local-llama-cpp-specifics-grammar-vision.md) | Local llama.cpp specifics (grammar, vision) | MEDIUM | MVP | MEDIUM | HAR-003 | NOT_STARTED |
-| [TASK-HAR-005](phase-06-agent-harness/TASK-HAR-005-model-router.md) | Model router | HIGH | MVP | MEDIUM | HAR-003 | NOT_STARTED |
-| [TASK-HAR-006](phase-06-agent-harness/TASK-HAR-006-structured-output-engine-with-repair-loop.md) | Structured output engine with repair loop | HIGH | MVP | MEDIUM | HAR-003 | NOT_STARTED |
+| [TASK-HAR-005](phase-06-agent-harness/TASK-HAR-005-model-router.md) | Model router | HIGH | MVP | MEDIUM | HAR-003 | COMPLETED |
+| [TASK-HAR-006](phase-06-agent-harness/TASK-HAR-006-structured-output-engine-with-repair-loop.md) | Structured output engine with repair loop | HIGH | MVP | MEDIUM | HAR-003 | COMPLETED |
 | [TASK-HAR-007](phase-06-agent-harness/TASK-HAR-007-contextbuilder-principal-scoped.md) | ContextBuilder (principal-scoped) | HIGH | MVP | MEDIUM | DB-008, HAR-001 | NOT_STARTED |
 | [TASK-HAR-008](phase-06-agent-harness/TASK-HAR-008-scoped-memory-manager.md) | Scoped memory manager | HIGH | MVP | MEDIUM | DB-002, DB-008 | NOT_STARTED |
 | [TASK-HAR-009](phase-06-agent-harness/TASK-HAR-009-tool-registry-with-permission-scoping.md) | Tool registry with permission scoping | HIGH | MVP | MEDIUM | HAR-001, DB-008 | NOT_STARTED |

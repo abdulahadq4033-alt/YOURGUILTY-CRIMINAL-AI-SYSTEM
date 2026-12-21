@@ -40,6 +40,8 @@ Fields start `unknown` and are filled by the probe task, which tests actual beha
 ## Router
 Inputs: agent task, required capabilities (structured/vision/tools), latency/cost class, environment mode. `mode=benchmark`: static assignment from a run config; **no dynamic fallback** (fallback attempts are recorded as failures). `mode=interactive`: ordered fallback chain on timeout/5xx/schema-failure.
 
+Implemented in `backend/yourguilty/providers/router.py` (`ModelRouter`, `RoutingConfig`, `FallbackEvent`). Enforces capability filtering (vision/tools/`local_only`) and logs every interactive fallback event; `mode="benchmark"` never falls back.
+
 ## Structured-output strategy
 1. Native schema if capability confirmed; 2. JSON mode + schema in prompt; 3. prompted JSON. Always validate with Pydantic; repair loop ≤2; per-turn schemas small (only allowed actions) to reduce provider incompatibility with complex unions. Local: grammar-constrained decoding via llama.cpp (`UNVERIFIED` exact flags).
 

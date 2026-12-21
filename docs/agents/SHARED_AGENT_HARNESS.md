@@ -11,6 +11,8 @@ One execution framework for all LLM agents. Package `harness/`. The harness neve
 | ToolRegistry | Tools with declared scopes; each tool call re-checks authorization server-side |
 | ModelAdapter | `StructuredGenerator` over providers (providers/MODEL_PROVIDERS.md) |
 | StructuredOutput | JSON-schema-constrained generation + Pydantic validation + bounded repair loop |
+
+Implemented in `backend/yourguilty/harness/structured.py` (`StructuredOutputEngine`, `StructuredGenerationOutcome`, `StructuredOutputError`, `DEFAULT_MAX_REPAIRS = 2`). Depends strictly on `StructuredGenerator` and feeds exact Pydantic validation errors back during bounded repair attempts.
 | Guardrails | Input wrapping of untrusted text, output scanning for ID formats not in the authorized set, banned-content checks; hidden-truth canary scan |
 | RetrievalIntegration | Calls `case_intelligence.retrieve(principal, query, intent)` — never a vector DB directly |
 | ExecutionLimits | Token/call/time budgets per turn; retrieval round cap (default 3) |

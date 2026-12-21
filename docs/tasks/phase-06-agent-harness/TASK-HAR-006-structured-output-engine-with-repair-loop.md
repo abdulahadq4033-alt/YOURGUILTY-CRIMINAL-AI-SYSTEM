@@ -1,6 +1,6 @@
 # TASK-HAR-006: Structured output engine with repair loop
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: HIGH
 Phase: 6
 Scope: MVP
@@ -28,7 +28,7 @@ backend/yourguilty/harness/structured.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Malformed outputs repaired or rejected within limits
+- [x] Malformed outputs repaired or rejected within limits
 
 ## Testing Requirements
 Tests with broken-output mock. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -40,4 +40,16 @@ Update agents/SHARED_AGENT_HARNESS.md, providers/MODEL_PROVIDERS.md where behavi
 No provider-specific code outside providers/; keys server-side; contexts principal-scoped.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented `StructuredOutputEngine` with Pydantic validation, bounded repair loop (default `max_repairs=2`), and typed `StructuredOutputError`.
+
+- **Files changed:**
+  - `backend/yourguilty/harness/structured.py`: Added `DEFAULT_MAX_REPAIRS`, `StructuredOutputError`, `StructuredGenerationOutcome`, and `StructuredOutputEngine` depending strictly on `StructuredGenerator`. Handles `ProviderSchemaError` and Pydantic `ValidationError` by feeding exact field-level diagnostics back to the model within `max_repairs`, then failing cleanly with `StructuredOutputError`.
+  - `backend/yourguilty/harness/__init__.py`: Re-exported structured output symbols.
+  - `backend/tests/test_harness_structured.py`: 3 tests covering clean first-attempt validation, repairing schema + validation errors within budget, and raising `StructuredOutputError` after exhaustion.
+  - `docs/agents/SHARED_AGENT_HARNESS.md`: Documented implemented `StructuredOutputEngine`.
+- **Verification:**
+  - `uv --directory backend run --no-sync ruff check .` → `All checks passed!`
+  - `uv --directory backend run --no-sync lint-imports --no-cache` → `7 kept, 0 broken` (147 files, 682 dependencies).
+  - `uv --directory backend run --no-sync pytest -q --tb=short tests/test_provider_router.py tests/test_harness_structured.py tests/test_provider_openai_compat.py tests/test_provider_architecture.py tests/test_harness_policy.py` → `25 passed in 3.66s`.
+- **Deviations:** None.
+- **Open issues:** None. Unlocks Phase 05 `TRU-008`/`TRU-013`, Phase 04 `RAG-016`, Phase 06 `HAR-010`/`HAR-011`, Phase 07 `GOV-007`, and Phase 09 `AGT-006`.

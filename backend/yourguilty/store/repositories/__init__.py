@@ -5,6 +5,7 @@ event reads must go through ``PrincipalScopedRepository`` so a principal is
 always part of the query contract (INV-01/INV-02).
 """
 
+from yourguilty.store.repositories.claims import ClaimRepository
 from yourguilty.store.repositories.core import CoreRepository
 from yourguilty.store.repositories.indexing import IndexableChunk, IndexingRepository
 from yourguilty.store.repositories.observations import (
@@ -18,6 +19,7 @@ from yourguilty.store.repositories.views import ChunkView, EventView, EvidenceVi
 __all__ = [
     "ArtifactMetadata",
     "ChunkView",
+    "ClaimRepository",
     "CoreRepository",
     "EventView",
     "EvidenceView",

@@ -31,3 +31,11 @@ Claim extraction is **LLM-assisted** (Court Reporter service) from testimony/arg
 
 ## Uses
 Judge: `get_claim_history`; lawyers: `search_claim_support/contradictions`, `challenge_claim`; witness consistency checks; jury claim assessment; evaluation (planted contradiction recall).
+
+## Implementation notes (RAG-011)
+`backend/yourguilty/case_intelligence/claims/ledger.py` (backed by `store/repositories/claims.py`) implements `ClaimLedgerService` on top of the `DB-006` `claims` / `claim_evidence` tables:
+
+- `create_claim(...)` computes `label = PermissionService.label_for(source_labels)` (strict intersection, never widens scope) and appends a label-scoped `claim_created` event when `trial_id` is set.
+- `link_evidence(...)` enforces same-case checks, `ClaimRelation` (`supports` / `contradicts` / `context`), `ClaimAssessment` (`rule` / `llm`), locator validation, and uniqueness per `(claim_id, evidence_id, relation)`.
+- `get_claim_view(...)`, `list_claims_for_principal(...)`, and `list_contradictions_for_principal(...)` filter links strictly to evidence the caller can read and compute `visible_status` solely from visible links so hidden contradictions never leak through the status field.
+- `update_status(...)` appends an immutable, label-scoped `claim_status_changed` event to `trial_events` with `previous_status`, `new_status`, `actor_principal_id`, `trigger_event_id`, and `reason`.

@@ -119,7 +119,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | [TASK-RAG-016](phase-04-rag/TASK-RAG-016-contradiction-detection-deterministic-checks-and-llm-candida.md) | Contradiction detection: deterministic checks and LLM candidates | HIGH | MVP | LARGE | RAG-011, HAR-006 | NOT_STARTED |
 | [TASK-RAG-017](phase-04-rag/TASK-RAG-017-graph-based-retrieval-networkx.md) | Graph-based retrieval (NetworkX) | LOW | POST_MVP | MEDIUM | RAG-011 | NOT_STARTED |
 | [TASK-RAG-018](phase-04-rag/TASK-RAG-018-legal-knowledge-ingestion-filtered-open-india-law-subset.md) | Legal knowledge ingestion (filtered Open India Law subset) | LOW | POST_MVP | LARGE | RAG-005, AUD-004 | NOT_STARTED |
-| [TASK-RAG-019](phase-04-rag/TASK-RAG-019-rag-evaluation-tests-on-the-golden-case.md) | RAG evaluation tests on the golden case | MEDIUM | MVP | MEDIUM | RAG-014, TRU-007 | NOT_STARTED |
+| [TASK-RAG-019](phase-04-rag/TASK-RAG-019-rag-evaluation-tests-on-the-golden-case.md) | RAG evaluation tests on the golden case | MEDIUM | MVP | MEDIUM | RAG-014, TRU-007 | COMPLETED |
 | [TASK-EMR-011](phase-04-rag/TASK-EMR-011-migrate-generic-document-ingestion-utilities.md) | Migrate generic document-ingestion utilities *(EMR source needed)* | HIGH | MVP | MEDIUM | EMR-010, FND-001 | NOT_STARTED |
 | [TASK-EMR-012](phase-04-rag/TASK-EMR-012-adapt-retrieval-for-case-level-isolation.md) | Adapt retrieval for case-level isolation *(EMR source needed)* | HIGH | MVP | MEDIUM | EMR-011, RAG-003 | NOT_STARTED |
 | [TASK-EMR-013](phase-04-rag/TASK-EMR-013-integrate-migrated-retrieval-with-permissionservice.md) | Integrate migrated retrieval with PermissionService | HIGH | MVP | SMALL | EMR-012, RAG-008 | NOT_STARTED |

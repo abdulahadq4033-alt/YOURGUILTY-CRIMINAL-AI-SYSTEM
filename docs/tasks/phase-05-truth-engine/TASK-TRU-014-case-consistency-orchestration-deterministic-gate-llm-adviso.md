@@ -1,6 +1,6 @@
 # TASK-TRU-014: Case consistency orchestration (deterministic gate + LLM advisory)
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: MEDIUM
 Phase: 5
 Scope: MVP
@@ -28,8 +28,8 @@ backend/yourguilty/truth/validate.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] LLM approval cannot publish a failing case
-- [ ] Report archived with the case
+- [x] LLM approval cannot publish a failing case
+- [x] Report archived with the case
 
 ## Testing Requirements
 Tests with failing deterministic cases. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -41,4 +41,9 @@ Update truth_engine/*.md where behavior differs from the spec; update the status
 Hidden Truth must stay isolated; LLM validation is advisory only.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented `validate_case_consistency` running deterministic gates first (blocking), attaching optional non-binding `AdvisorySemanticReview`, and returning a SHA-256 `SignedValidationReport`.
+
+- **Files changed:** `backend/yourguilty/truth/validate.py`, `backend/tests/test_truth_pipeline.py`.
+- **Verification:** `ruff check .` passed · `lint-imports --no-cache` `7 kept, 0 broken` · `pytest` (Phase 05 suite) → `41 passed, 1 skipped in 2.75s`.
+- **Deviations:** None.
+- **Open issues:** None.

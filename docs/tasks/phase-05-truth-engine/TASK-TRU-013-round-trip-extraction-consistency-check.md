@@ -1,6 +1,6 @@
 # TASK-TRU-013: Round-trip extraction consistency check
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: MEDIUM
 Phase: 5
 Scope: MVP
@@ -28,7 +28,7 @@ backend/yourguilty/truth/validators/roundtrip.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Injected fabricated sentence is flagged
+- [x] Injected fabricated sentence is flagged
 
 ## Testing Requirements
 Mutation test. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -40,4 +40,9 @@ Update truth_engine/*.md where behavior differs from the spec; update the status
 Hidden Truth must stay isolated; LLM validation is advisory only.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented `check_roundtrip_consistency` matching rendered factual sentences back to known `TrueEvent` IDs (directly or via `StructuredOutputEngine` claim extraction) and flagging unmatched fabricated claims.
+
+- **Files changed:** `backend/yourguilty/truth/validators/roundtrip.py`, `backend/yourguilty/truth/validators/__init__.py`, `backend/tests/test_truth_pipeline.py`.
+- **Verification:** `ruff check .` passed · `lint-imports --no-cache` `7 kept, 0 broken` · `pytest` (Phase 05 suite) → `41 passed, 1 skipped in 2.75s`.
+- **Deviations:** Uses `TYPE_CHECKING` guard for `RenderedArtifact` to avoid circular import between `validators` and `generate`.
+- **Open issues:** None.

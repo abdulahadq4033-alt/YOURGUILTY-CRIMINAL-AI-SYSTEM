@@ -1,6 +1,6 @@
 # TASK-TRU-011: Evidence renderers from facts
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: MEDIUM
 Phase: 5
 Scope: MVP
@@ -28,8 +28,8 @@ backend/yourguilty/truth/generate/render.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] Every factual sentence maps to a fact id or flavor whitelist
-- [ ] Files ingestible by phase 03
+- [x] Every factual sentence maps to a fact id or flavor whitelist
+- [x] Files ingestible by phase 03
 
 ## Testing Requirements
 Round-trip tests (TRU-013). All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -41,4 +41,9 @@ Update truth_engine/*.md where behavior differs from the spec; update the status
 Hidden Truth must stay isolated; LLM validation is advisory only.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented deterministic fact-grounded evidence renderer (`render_evidence_from_facts`) with `FLAVOR_WHITELIST` tagging and metadata-only `origin_event_ids` (asserting origin IDs never leak into rendered text).
+
+- **Files changed:** `backend/yourguilty/truth/generate/render.py`, `backend/yourguilty/truth/generate/__init__.py`, `backend/tests/test_truth_generate.py`.
+- **Verification:** `ruff check .` passed · `lint-imports --no-cache` `7 kept, 0 broken` · `pytest` (Phase 05 suite) → `41 passed, 1 skipped in 2.75s`.
+- **Deviations:** Text/markdown baseline renderer; PDF rendering wraps Phase 03 ingestion parsers as needed.
+- **Open issues:** None.

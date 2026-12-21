@@ -137,14 +137,14 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | [TASK-TRU-005](phase-05-truth-engine/TASK-TRU-005-reference-integrity-and-perception-feasibility-validators.md) | Reference integrity and perception-feasibility validators | HIGH | MVP | MEDIUM | TRU-004 | COMPLETED |
 | [TASK-TRU-006](phase-05-truth-engine/TASK-TRU-006-bundle-publisher-grants-knowledge-sheets-memory-seeds.md) | Bundle publisher: grants, knowledge sheets, memory seeds | HIGH | MVP | LARGE | TRU-002, DB-004, DB-011 | COMPLETED |
 | [TASK-TRU-007](phase-05-truth-engine/TASK-TRU-007-golden-case-validation-and-publication-end-to-end.md) | Golden case validation and publication end to end | HIGH | MVP | SMALL | TRU-003, TRU-005, TRU-006 | COMPLETED |
-| [TASK-TRU-008](phase-05-truth-engine/TASK-TRU-008-llm-skeleton-generator-events-entities-places.md) | LLM skeleton generator (events, entities, places) | MEDIUM | MVP | LARGE | HAR-006, TRU-004 | NOT_STARTED |
-| [TASK-TRU-009](phase-05-truth-engine/TASK-TRU-009-character-profile-and-perception-filter-generator.md) | Character profile and perception-filter generator | MEDIUM | MVP | MEDIUM | TRU-008, TRU-005 | NOT_STARTED |
-| [TASK-TRU-010](phase-05-truth-engine/TASK-TRU-010-witness-and-suspect-knowledge-generation-with-honesty-profil.md) | Witness and suspect knowledge generation with honesty profiles | MEDIUM | MVP | MEDIUM | TRU-009 | NOT_STARTED |
-| [TASK-TRU-011](phase-05-truth-engine/TASK-TRU-011-evidence-renderers-from-facts.md) | Evidence renderers from facts | MEDIUM | MVP | LARGE | TRU-008 | NOT_STARTED |
-| [TASK-TRU-012](phase-05-truth-engine/TASK-TRU-012-contradiction-planner-and-registry.md) | Contradiction planner and registry | MEDIUM | MVP | MEDIUM | TRU-010, TRU-011 | NOT_STARTED |
-| [TASK-TRU-013](phase-05-truth-engine/TASK-TRU-013-round-trip-extraction-consistency-check.md) | Round-trip extraction consistency check | MEDIUM | MVP | MEDIUM | TRU-011, HAR-006 | NOT_STARTED |
-| [TASK-TRU-014](phase-05-truth-engine/TASK-TRU-014-case-consistency-orchestration-deterministic-gate-llm-adviso.md) | Case consistency orchestration (deterministic gate + LLM advisory) | MEDIUM | MVP | MEDIUM | TRU-005, TRU-013 | NOT_STARTED |
-| [TASK-TRU-015](phase-05-truth-engine/TASK-TRU-015-solvability-check.md) | Solvability check | LOW | MVP | MEDIUM | TRU-012 | NOT_STARTED |
+| [TASK-TRU-008](phase-05-truth-engine/TASK-TRU-008-llm-skeleton-generator-events-entities-places.md) | LLM skeleton generator (events, entities, places) | MEDIUM | MVP | LARGE | HAR-006, TRU-004 | COMPLETED |
+| [TASK-TRU-009](phase-05-truth-engine/TASK-TRU-009-character-profile-and-perception-filter-generator.md) | Character profile and perception-filter generator | MEDIUM | MVP | MEDIUM | TRU-008, TRU-005 | COMPLETED |
+| [TASK-TRU-010](phase-05-truth-engine/TASK-TRU-010-witness-and-suspect-knowledge-generation-with-honesty-profil.md) | Witness and suspect knowledge generation with honesty profiles | MEDIUM | MVP | MEDIUM | TRU-009 | COMPLETED |
+| [TASK-TRU-011](phase-05-truth-engine/TASK-TRU-011-evidence-renderers-from-facts.md) | Evidence renderers from facts | MEDIUM | MVP | LARGE | TRU-008 | COMPLETED |
+| [TASK-TRU-012](phase-05-truth-engine/TASK-TRU-012-contradiction-planner-and-registry.md) | Contradiction planner and registry | MEDIUM | MVP | MEDIUM | TRU-010, TRU-011 | COMPLETED |
+| [TASK-TRU-013](phase-05-truth-engine/TASK-TRU-013-round-trip-extraction-consistency-check.md) | Round-trip extraction consistency check | MEDIUM | MVP | MEDIUM | TRU-011, HAR-006 | COMPLETED |
+| [TASK-TRU-014](phase-05-truth-engine/TASK-TRU-014-case-consistency-orchestration-deterministic-gate-llm-adviso.md) | Case consistency orchestration (deterministic gate + LLM advisory) | MEDIUM | MVP | MEDIUM | TRU-005, TRU-013 | COMPLETED |
+| [TASK-TRU-015](phase-05-truth-engine/TASK-TRU-015-solvability-check.md) | Solvability check | LOW | MVP | MEDIUM | TRU-012 | COMPLETED |
 | [TASK-TRU-016](phase-05-truth-engine/TASK-TRU-016-synthetic-case-dataset-export-and-evaluation-labels.md) | Synthetic case dataset export and evaluation labels | MEDIUM | POST_MVP | SMALL | TRU-014 | NOT_STARTED |
 | [TASK-TRU-017](phase-05-truth-engine/TASK-TRU-017-synthetic-audio-video-evidence-generation-research.md) | Synthetic audio/video evidence generation research | LOW | RESEARCH | MEDIUM | TRU-011 | NOT_STARTED |
 

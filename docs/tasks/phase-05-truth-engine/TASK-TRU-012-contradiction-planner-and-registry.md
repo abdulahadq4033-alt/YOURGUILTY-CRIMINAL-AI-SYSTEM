@@ -1,6 +1,6 @@
 # TASK-TRU-012: Contradiction planner and registry
 
-Status: NOT_STARTED
+Status: COMPLETED
 Priority: MEDIUM
 Phase: 5
 Scope: MVP
@@ -28,7 +28,7 @@ backend/yourguilty/truth/generate/contradictions.py
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [ ] No unplanned contradictions detected by validators
+- [x] No unplanned contradictions detected by validators
 
 ## Testing Requirements
 Validator regression tests. All new code must keep the security invariants (governance/SECURITY_POLICIES.md) green.
@@ -40,4 +40,9 @@ Update truth_engine/*.md where behavior differs from the spec; update the status
 Hidden Truth must stay isolated; LLM validation is advisory only.
 
 ## Completion Report
-_Not completed. Fill in after implementation: what was implemented, files changed, tests run and results, deviations, open issues._
+Implemented `plan_contradictions`, `verify_contradiction_resolutions`, and `ContradictionPlanError` ensuring every planted contradiction resolves via authentic backing evidence.
+
+- **Files changed:** `backend/yourguilty/truth/generate/contradictions.py`, `backend/yourguilty/truth/generate/__init__.py`, `backend/tests/test_truth_pipeline.py`.
+- **Verification:** `ruff check .` passed · `lint-imports --no-cache` `7 kept, 0 broken` · `pytest` (Phase 05 suite) → `41 passed, 1 skipped in 2.75s`.
+- **Deviations:** None.
+- **Open issues:** None.

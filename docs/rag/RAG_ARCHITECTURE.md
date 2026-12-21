@@ -138,3 +138,12 @@ Implemented in `backend/yourguilty/case_intelligence/schemas.py`: `Citation` enf
 
 - `citations.py`: `verify_quote_in_source(...)` checks exact match, normalized match (typography, dashes, hyphenated line breaks, whitespace), and optional OCR-tolerant fuzzy window matching (`0/o`, `1/l/|`, `rn/m`, `vv/w`, default threshold `0.88`). Fabricated quotes fail verification; `build_citation(...)` enforces `≤200` chars (`schemas.Citation`).
 - `assemble.py`: `assemble_context(...)` re-authorizes both primary hits and expanded chunk neighbors (`load_chunk_neighbors` + `PermissionService.can_read_chunk`), prefixes headers flagging `derived` passages with extractor confidence, recomputes `injection_suspect` annotations, wraps content in `<evidence_passage>` delimiters (`INV-10`), and enforces a deterministic `token_budget`.
+
+## Agent retrieval policies (RAG-014)
+
+`backend/yourguilty/case_intelligence/policies.py` binds all six canonical policies (`controlled_record`, `adversarial_heavy`, `adversarial_contradiction`, `investigation_full`, `restricted_self`, `record_only`) via `RetrievalPolicyRegistry` and `PolicyEnforcedRetriever`:
+
+- **Judge (`controlled_record`):** `record` + `judge_review` only — private scopes are explicitly blocked.
+- **Witness / Suspect (`restricted_self`):** own `private:<principal>` scope only — no `record`, no `judge_review`, no case-wide search, tight budget (`top_k=4`, `token_budget=800`, rerank/claim/temporal disabled).
+- **Juror (`record_only`):** admitted `record` only.
+- Role-policy mismatches and disallowed techniques raise `PolicyViolationError`. `RetrievalPolicyRegistry.export_config()` emits a deterministic snapshot ready for `AgentPolicyRegistry` once Phase 07 (`GOV-003`) is implemented.

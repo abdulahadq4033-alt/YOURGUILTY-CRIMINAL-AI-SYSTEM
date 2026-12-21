@@ -15,6 +15,9 @@ Text-layer pages then pass through ING-006 (`case_intelligence/ingest/chunk.py`)
 ## Images
 OCR (text), caption/scene description via a vision model (capability-checked provider or local VLM), EXIF extraction (timestamps, device) kept as separate metadata, original reference. Output observations are **derived** with extractor confidence.
 
+## OCR fallback pipeline (ING-005)
+Implemented in `backend/yourguilty/case_intelligence/ingest/ocr.py`: `OcrEngine` interface, subprocess-bounded `TesseractOcrEngine` (parses TSV output via `parse_tesseract_tsv` for real per-word confidence, validates language codes against flag injection, enforces timeout and byte limits), lazy `PaddleOcrEngine` placeholder (model-weight licenses remain `UNVERIFIED`), and `run_ocr_fallback` (leaves native text-layer pages untouched as `original`, marks OCR pages `derived`, flags `< low_confidence_threshold` as `LOW_CONFIDENCE`, and marks missing page images `FAILED` without fabricating text). Live Tesseract binary execution remains `UNVERIFIED` until Tesseract 5.x is installed locally.
+
 ## Audio
 faster-whisper transcription with word/segment timestamps; optional speaker diarization (OPTIONAL/RESEARCH; library choice `UNVERIFIED` — requires evaluation, possible gated models); chunks = speaker-turn or ≤30-s segments with `t_start/t_end`; language detection; confidence from ASR (logprob heuristics).
 

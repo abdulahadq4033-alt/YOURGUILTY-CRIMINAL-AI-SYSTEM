@@ -22,6 +22,8 @@ class PlantedContradiction(BaseModel):
 ```
 Hidden-only: `relation_to_truth`, `motive`, `reliability`, `authenticity`, culprit identity, `PlantedContradiction`.
 
+Implemented in `backend/yourguilty/truth/schemas.py` (`TRUTH_SCHEMA_VERSION = "1.0"`, `BUNDLE_SCHEMA_VERSION = "1.0"`, Draft 2020-12 JSON Schema export via `export_truth_json_schemas()` and `export_bundle_json_schemas()`). All models are frozen with `extra="forbid"`; `CaseBundle` and its child models structurally exclude every name in `HIDDEN_ONLY_FIELD_NAMES` (note: `BeliefRecord` uses `holder_character_id` instead of `holder`).
+
 ## Pipeline (see CASE_GENERATION.md)
 1. Seed + case parameters → 2. Truth skeleton (entities, places, events) → 3. Deterministic validation → 4. Character profiles → 5. Knowledge/belief generation through perception filters → 6. Evidence generation (rendered from facts) → 7. Contradiction planting → 8. Consistency validation (deterministic + LLM advisory + round-trip) → 9. Solvability check → 10. Publication (bundle, grants, knowledge sheets) → 11. Seal truth.
 

@@ -130,7 +130,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 
 | ID | Title | Priority | Scope | Complexity | Dependencies | Status |
 |---|---|---|---|---|---|---|
-| [TASK-TRU-001](phase-05-truth-engine/TASK-TRU-001-case-bundle-and-truth-package-schemas.md) | Case Bundle and Truth Package schemas | HIGH | MVP | MEDIUM | FND-007 | NOT_STARTED |
+| [TASK-TRU-001](phase-05-truth-engine/TASK-TRU-001-case-bundle-and-truth-package-schemas.md) | Case Bundle and Truth Package schemas | HIGH | MVP | MEDIUM | FND-007 | COMPLETED |
 | [TASK-TRU-002](phase-05-truth-engine/TASK-TRU-002-truth-store-implementation-and-isolation-tests.md) | Truth store implementation and isolation tests | HIGH | MVP | MEDIUM | DB-007, TRU-001 | NOT_STARTED |
 | [TASK-TRU-003](phase-05-truth-engine/TASK-TRU-003-hand-authored-golden-case-data-files.md) | Hand-authored golden case (data files) | HIGH | MVP | LARGE | TRU-001 | NOT_STARTED |
 | [TASK-TRU-004](phase-05-truth-engine/TASK-TRU-004-timeline-and-world-validators.md) | Timeline and world validators | HIGH | MVP | MEDIUM | TRU-001 | NOT_STARTED |

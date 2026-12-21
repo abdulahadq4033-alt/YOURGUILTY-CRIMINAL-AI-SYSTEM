@@ -10,7 +10,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | 01 foundation | 7 | 6 | 7 | 0 |
 | 02 database | 13 | 12 | 12 | 0 |
 | 03 evidence-ingestion | 15 | 9 | 11 | 0 |
-| 04 rag | 24 | 11 | 21 | 0 |
+| 04 rag | 24 | 12 | 21 | 0 |
 | 05 truth-engine | 17 | 0 | 15 | 0 |
 | 06 agent-harness | 14 | 0 | 13 | 0 |
 | 07 governance | 12 | 0 | 12 | 0 |
@@ -113,7 +113,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | [TASK-RAG-010](phase-04-rag/TASK-RAG-010-temporal-retrieval.md) | Temporal retrieval | HIGH | MVP | MEDIUM | RAG-008, ING-008 | COMPLETED |
 | [TASK-RAG-011](phase-04-rag/TASK-RAG-011-claim-ledger-service.md) | Claim ledger service | HIGH | MVP | MEDIUM | DB-006, DB-008 | COMPLETED |
 | [TASK-RAG-012](phase-04-rag/TASK-RAG-012-claim-oriented-retrieval-support-contradict-contextualize.md) | Claim-oriented retrieval (support/contradict/contextualize) | HIGH | MVP | LARGE | RAG-008, RAG-011 | COMPLETED |
-| [TASK-RAG-013](phase-04-rag/TASK-RAG-013-context-assembly-citations-and-quote-verification.md) | Context assembly, citations and quote verification | HIGH | MVP | MEDIUM | RAG-008 | IN_REVIEW |
+| [TASK-RAG-013](phase-04-rag/TASK-RAG-013-context-assembly-citations-and-quote-verification.md) | Context assembly, citations and quote verification | HIGH | MVP | MEDIUM | RAG-008 | COMPLETED |
 | [TASK-RAG-014](phase-04-rag/TASK-RAG-014-agent-retrieval-policies.md) | Agent retrieval policies | HIGH | MVP | MEDIUM | RAG-012, RAG-013 | NOT_STARTED |
 | [TASK-RAG-015](phase-04-rag/TASK-RAG-015-cross-modal-retrieval-over-observations.md) | Cross-modal retrieval over observations | MEDIUM | POST_MVP | MEDIUM | RAG-008, ING-009 | NOT_STARTED |
 | [TASK-RAG-016](phase-04-rag/TASK-RAG-016-contradiction-detection-deterministic-checks-and-llm-candida.md) | Contradiction detection: deterministic checks and LLM candidates | HIGH | MVP | LARGE | RAG-011, HAR-006 | NOT_STARTED |

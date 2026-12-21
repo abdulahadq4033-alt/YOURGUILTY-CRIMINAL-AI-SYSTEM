@@ -19,9 +19,10 @@ from typing import Any, Literal
 
 CapabilityStatus = Literal["yes", "partial", "no", "unknown"]
 
-# Minimal valid 1x1 PNG (gray pixel) for vision capability probes.
+# Minimal valid 32x32 PNG (gray) for vision capability probes (some providers require >=32px).
 _TINY_PNG_B64 = (
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"
+    "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJklEQVR42u3NMQ0AAAwDoMqu/"
+    "KrYsQQMkB6LQCAQCAQCgUAg+BIMC8SgTOkTvY4AAAAASUVORK5CYII="
 )
 
 
@@ -87,7 +88,7 @@ def _post_chat_completions(
 ) -> tuple[int, dict[str, Any] | None, dict[str, str], int, str | None]:
     url = base_url.rstrip("/") + "/chat/completions"
     body = json.dumps(payload).encode("utf-8")
-    headers = {"Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json", "User-Agent": "yourguilty-probe/1.0"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
 

@@ -1,26 +1,65 @@
 # Model Capability Registry (TASK-AUD-007)
-# All fields remain `unknown` / `null` (UNVERIFIED) until live probes are run
-# with owner-supplied credentials via `scripts/probe_providers.py`.
+# Groq capabilities were live-probed on 2026-12-21 via `scripts/probe_providers.py`.
+# xAI and local llama.cpp remain `unknown` / `null` (UNVERIFIED).
+# API keys are read strictly from environment variables and never stored here.
 schema_version: "1.0"
 models:
-  - id: groq-main
+  - id: groq-reasoning
     provider: groq
     base_url: "https://api.groq.com/openai/v1"
-    model: null
+    model: "openai/gpt-oss-120b"
     api_key_env: GROQ_API_KEY
     context_window: null
     structured:
-      native_schema: unknown
-      json_mode: unknown
-    tools: unknown
-    vision: unknown
+      native_schema: "yes"
+      json_mode: "yes"
+    tools: "yes"
+    vision: "no"
     price_per_mtok:
       in: null
       out: null
     rate_limits:
-      rpm: null
-      tpm: null
-    probe_status: UNVERIFIED
+      rpm: 100
+      tpm: 8000
+    probe_status: VERIFIED_2026_12_21
+
+  - id: groq-multimodal
+    provider: groq
+    base_url: "https://api.groq.com/openai/v1"
+    model: "qwen/qwen3.8-27b"
+    api_key_env: GROQ_API_KEY
+    context_window: null
+    structured:
+      native_schema: "yes"
+      json_mode: "yes"
+    tools: "yes"
+    vision: "yes"
+    price_per_mtok:
+      in: null
+      out: null
+    rate_limits:
+      rpm: 100
+      tpm: 8000
+    probe_status: VERIFIED_2026_12_21
+
+  - id: groq-fast
+    provider: groq
+    base_url: "https://api.groq.com/openai/v1"
+    model: "openai/gpt-oss-20b"
+    api_key_env: GROQ_API_KEY
+    context_window: null
+    structured:
+      native_schema: "yes"
+      json_mode: "yes"
+    tools: "yes"
+    vision: "no"
+    price_per_mtok:
+      in: null
+      out: null
+    rate_limits:
+      rpm: 100
+      tpm: 8000
+    probe_status: VERIFIED_2026_12_21
 
   - id: xai-main
     provider: xai

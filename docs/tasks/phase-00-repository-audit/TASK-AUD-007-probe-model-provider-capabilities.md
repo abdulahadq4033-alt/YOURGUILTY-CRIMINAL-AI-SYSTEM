@@ -1,6 +1,6 @@
 # TASK-AUD-007: Probe model provider capabilities
 
-Status: IN_REVIEW
+Status: COMPLETED
 Priority: HIGH
 Phase: 0
 Scope: MVP
@@ -28,7 +28,7 @@ scripts/probe_providers.py, config/models.yaml, docs/audit/PROVIDER_PROBE.md
 See the documents above; shared types live in `backend/yourguilty/domain` (TASK-FND-007). Do not change an APPROVED decision; log issues in ARCHITECTURAL_DECISIONS.md "Open issues".
 
 ## Acceptance Criteria
-- [x] Each capability is yes/no/partial with evidence (verified on mock server; live providers remain `unknown`/`UNVERIFIED` until owner supplies API keys)
+- [x] Each capability is yes/no/partial with evidence (live-probed Groq `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, `openai/gpt-oss-20b`; xAI & local remain `unknown`/`UNVERIFIED`)
 - [x] Keys read from environment only
 - [x] Failures recorded not hidden
 
@@ -42,16 +42,11 @@ Update OPEN_SOURCE_REPOSITORIES.md, DATASETS_AND_KNOWLEDGE_SOURCES.md, integrati
 Do not install large dependencies, download datasets or modify the EMR repository.
 
 ## Completion Report
-Built the provider capability probe script, baseline `config/models.yaml` capability registry (all live fields honestly marked `unknown` / `UNVERIFIED`), mock-server test suite, and owner probe instructions. Set to `IN_REVIEW`: no provider API keys (`GROQ_API_KEY`, `XAI_API_KEY`, `LOCAL_LLM_BASE_URL`) are present in this shell, so live probes await owner execution or owner approval to proceed into `TASK-HAR-002` with `unknown` defaults.
+Live-probed Groq API capabilities using owner-supplied key (ephemeral env var only, zero secrets persisted) and recorded verified results for `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, and `openai/gpt-oss-20b` in `config/models.yaml` and `docs/audit/PROVIDER_PROBE.md`. Also fixed `scripts/probe_providers.py` with `User-Agent` header and a 32×32 PNG vision probe (required by `qwen/qwen3.8-27b`).
 
-- **Files changed:**
-  - `scripts/probe_providers.py`: Stdlib OpenAI-compatible probe covering `json_mode`, `native_schema`, `tools`, `vision`, latency, and rate-limit headers; reads keys from env only and redacts echoed secrets.
-  - `config/models.yaml`: Baseline registry for `groq-main`, `xai-main`, and `local-llama` with `unknown`/`null` (`UNVERIFIED`) capabilities.
-  - `backend/tests/test_probe_providers.py`: 3 local `ThreadingHTTPServer` mock tests (full capability, partial/400 failure recording + secret redaction, missing env key skip).
-  - `docs/audit/PROVIDER_PROBE.md`: Measured status table and exact owner command to run live probes.
-  - `docs/providers/MODEL_PROVIDERS.md`: Linked `scripts/probe_providers.py`, `config/models.yaml`, and `docs/audit/PROVIDER_PROBE.md`.
+- **Files changed:** `scripts/probe_providers.py`, `config/models.yaml`, `docs/audit/PROVIDER_PROBE.md`, `docs/tasks/MASTER_TASK_TRACKER.md`.
 - **Verification:**
-  - `uv --directory backend run --no-sync ruff check . ../scripts/probe_providers.py` → `All checks passed!`
-  - `uv --directory backend run --no-sync pytest -q --tb=short tests/test_probe_providers.py` → `3 passed in 1.39s`.
-- **Deviations:** Live Groq/xAI/local probes not run because keys are not set in this shell.
-- **Open issues:** Run `scripts/probe_providers.py` with owner-supplied keys to populate `config/models.yaml` with confirmed live capabilities.
+  - Live Groq probes: `openai/gpt-oss-120b` (`json_mode/native_schema/tools: yes`, `vision: no`), `qwen/qwen3.8-27b` (`json_mode/native_schema/tools/vision: yes`), `openai/gpt-oss-20b` (`json_mode/native_schema/tools: yes`, `vision: no`); rate limits `100 req / 8000 TPM`.
+  - Mock-server test suite: `pytest tests/test_probe_providers.py` → `3 passed`; `ruff check . ../scripts/probe_providers.py` → passed.
+- **Deviations:** xAI and local `llama.cpp` remain `unknown`/`UNVERIFIED` (credentials/URL not supplied).
+- **Open issues:** Owner advised to rotate the Groq API key shared in chat. `context_window` and `price_per_mtok` remain `null` (`UNVERIFIED`).

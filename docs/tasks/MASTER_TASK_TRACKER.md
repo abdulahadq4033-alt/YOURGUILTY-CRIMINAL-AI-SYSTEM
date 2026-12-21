@@ -34,7 +34,7 @@ All tasks start `NOT_STARTED`. Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, IN_R
 | [TASK-AUD-004](phase-00-repository-audit/TASK-AUD-004-verify-dataset-access-and-schemas-no-bulk-download.md) | Verify dataset access and schemas (no bulk download) | MEDIUM | RESEARCH | MEDIUM | AUD-001 | NOT_STARTED |
 | [TASK-AUD-005](phase-00-repository-audit/TASK-AUD-005-resolve-the-kaggle-notebook-s-real-data-sources.md) | Resolve the Kaggle notebook's real data sources | LOW | RESEARCH | SMALL | AUD-001 | NOT_STARTED |
 | [TASK-AUD-006](phase-00-repository-audit/TASK-AUD-006-dry-run-agy-workflow-on-the-documentation.md) | Dry-run AGY workflow on the documentation | HIGH | MVP | SMALL | AUD-001 | COMPLETED |
-| [TASK-AUD-007](phase-00-repository-audit/TASK-AUD-007-probe-model-provider-capabilities.md) | Probe model provider capabilities | HIGH | MVP | MEDIUM | AUD-002 | IN_REVIEW |
+| [TASK-AUD-007](phase-00-repository-audit/TASK-AUD-007-probe-model-provider-capabilities.md) | Probe model provider capabilities | HIGH | MVP | MEDIUM | AUD-002 | COMPLETED |
 | [TASK-AUD-008](phase-00-repository-audit/TASK-AUD-008-resolve-blocking-open-decisions-for-the-mvp.md) | Resolve blocking open decisions for the MVP | HIGH | MVP | SMALL | AUD-003, AUD-002 | NOT_STARTED |
 | [TASK-EMR-001](phase-00-repository-audit/TASK-EMR-001-locate-and-inspect-the-emr-repository.md) | Locate and inspect the EMR repository | HIGH | MVP | SMALL | AUD-001 | NOT_STARTED |
 | [TASK-EMR-002](phase-00-repository-audit/TASK-EMR-002-audit-the-existing-rag-pipeline-end-to-end.md) | Audit the existing RAG pipeline end to end *(EMR source needed)* | HIGH | MVP | MEDIUM | EMR-001 | NOT_STARTED |
